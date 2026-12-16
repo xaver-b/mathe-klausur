@@ -42,7 +42,7 @@ In jedem Punkt ist der Funktionswert gleich der Steigung der Tangente. Insbesond
 |---|---|
 | $e^x + c$ | Verschiebung um $c$ in $y$-Richtung |
 | $e^{x - c}$ | Verschiebung um $c$ in positive $x$-Richtung |
-| $a \cdot e^x$ | Streckung in $y$-Richtung mit Faktor $a$ |
+| $a \cdot e^x$ ($a > 0$) | Streckung in $y$-Richtung mit Faktor $a$ |
 | $e^{-x}$ | Spiegelung an der $y$-Achse |
 | $-e^x$ | Spiegelung an der $x$-Achse |
 :::

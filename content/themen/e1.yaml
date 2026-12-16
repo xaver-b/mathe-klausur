@@ -55,7 +55,7 @@ karten:
     antwort: $W(-1 \mid 2)$, $m = f'(-1) = -3$, $t = -1$. Also $y = -3x - 1$.
     quelle: Schulheft
   - frage: Wie entsteht $G_g$ mit $g(x) = a \cdot f(x - c) + d$ aus $G_f$, und wohin wandert ein Punkt $(x \mid y)$?
-    antwort: Um $c$ nach rechts, mit Faktor $a$ in $y$-Richtung strecken, um $d$ nach oben. Aus $(x \mid y)$ wird $(x + c \mid a \cdot y + d)$.
+    antwort: Für $a > 0$ um $c$ nach rechts, mit Faktor $a$ in $y$-Richtung strecken, um $d$ nach oben. Aus $(x \mid y)$ wird $(x + c \mid a \cdot y + d)$. Bei $a < 0$ kommt eine Spiegelung an der $x$-Achse dazu.
   - frage: Wie beurteilt man eine Aussage als wahr oder falsch?
     antwort: Wahr allgemein begründen (Rechnung oder Regel für alle Fälle). Für falsch reicht ein Gegenbeispiel.
   - frage: $f(x) = x^3 - 3x$. Extrem- und Wendepunkte?
@@ -161,7 +161,7 @@ quiz:
     frage: Ist $f''(x) < 0$ für alle $x$ in einem Intervall, so ist $G_f$ dort rechtsgekrümmt und $f'$ streng monoton fallend.
     wahr: true
     gruende:
-      - $f''$ ist die Ableitung von $f'$. Ist sie negativ, fällt $f'$, die Tangenten werden flacher, der Graph macht eine Rechtskurve.
+      - $f''$ ist die Ableitung von $f'$. Ist sie negativ, fällt $f'$, die Steigung nimmt also ab, und der Graph macht eine Rechtskurve.
       - $f''(x) < 0$ heißt, dass $f$ dort negativ ist.
       - Das gilt nur, wenn zusätzlich $f'(x) = 0$ ist.
     grund: 0
