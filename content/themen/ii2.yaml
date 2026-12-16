@@ -41,16 +41,25 @@ karten:
     antwort: $f(x) = (3x - 2x^2)e^{-6x}$, also $f'(x) = e^{-6x}(12x^2 - 22x + 3)$.
     quelle: Buch S. 44/3
   - frage: $g(x) = x \cdot e^{-2x}$. Punkt mit waagrechter Tangente und Grenzwerte?
-    antwort: $g'(x) = e^{-2x}(1 - 2x)$, Punkt $\left(\frac{1}{2} \;\middle|\; \frac{1}{2e}\right)$. Für $x \to +\infty$ gegen $0^+$, für $x \to -\infty$ gegen $-\infty$.
+    antwort: >-
+      $g'(x) = e^{-2x}(1 - 2x)$, Punkt $\left(\frac{1}{2} \;\middle|\; \frac{1}{2e}\right)$.
+      $\lim\limits_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^{-2x}}_{\to 0^+}\big) = 0^+$, weil $e^{-2x}$ dominiert und beide Faktoren positiv sind.
+      $\lim\limits_{x \to -\infty} \big(\underbrace{x}_{\to -\infty} \cdot \underbrace{e^{-2x}}_{\to +\infty}\big) = -\infty$.
     quelle: Buch S. 44/6 (Abitur 2012)
   - frage: Grenzwerte von $e^{4x} - x^4 - 1$ für $x \to \pm\infty$?
-    antwort: $+\infty$ bzw. $-\infty$
+    antwort: >-
+      $\lim\limits_{x \to +\infty} \big(\underbrace{e^{4x}}_{\to +\infty} \underbrace{- x^4}_{\to -\infty} - 1\big) = +\infty$, weil $e^{4x}$ schneller wächst als $x^4$.
+      $\lim\limits_{x \to -\infty} \big(\underbrace{e^{4x}}_{\to 0^+} \underbrace{- x^4}_{\to -\infty} - 1\big) = -\infty$.
     quelle: Buch S. 44/7
   - frage: Grenzwerte von $x^{100} \cdot e^{-0{,}01x}$ für $x \to \pm\infty$?
-    antwort: Für $x \to +\infty$ gegen $0^+$, für $x \to -\infty$ gegen $+\infty$.
+    antwort: >-
+      $\lim\limits_{x \to +\infty} \big(\underbrace{x^{100}}_{\to +\infty} \cdot \underbrace{e^{-0{,}01x}}_{\to 0^+}\big) = 0^+$, weil die e-Funktion dominiert und beide Faktoren positiv sind.
+      $\lim\limits_{x \to -\infty} \big(\underbrace{x^{100}}_{\to +\infty} \cdot \underbrace{e^{-0{,}01x}}_{\to +\infty}\big) = +\infty$.
     quelle: Buch S. 44/7
   - frage: Grenzwerte von $\frac{x^2 + 8x^3}{e^x}$ für $x \to \pm\infty$?
-    antwort: Für $x \to +\infty$ gegen $0^+$, für $x \to -\infty$ gegen $-\infty$.
+    antwort: >-
+      $\lim\limits_{x \to +\infty} \dfrac{\overbrace{x^2 + 8x^3}^{\to +\infty}}{\underbrace{e^x}_{\to +\infty}} = 0^+$, weil der Nenner $e^x$ schneller wächst; Zähler und Nenner sind positiv.
+      $\lim\limits_{x \to -\infty} \dfrac{\overbrace{x^2 + 8x^3}^{\to -\infty}}{\underbrace{e^x}_{\to 0^+}} = -\infty$, denn ein negativer Zähler wird durch eine immer kleinere positive Zahl geteilt.
     quelle: Buch S. 44/7
   - frage: $f(x) = e^x(2x + x^2)$. Nullstellen und eine Stammfunktion?
     antwort: $x = 0$ und $x = -2$. $F(x) = x^2 e^x$, denn $F'(x) = e^x(2x + x^2)$.
@@ -65,7 +74,28 @@ karten:
     antwort: $f_a'(x) = e^{ax}(1 + ax)$ und $1 + 2a = 0$, also $a = -\frac{1}{2}$.
     quelle: Buch S. 45/17 (Abitur 2015)
   - frage: Grenzwerte von $(x^3 - x) \cdot e^{-x}$ für $x \to \pm\infty$?
-    antwort: Für $x \to +\infty$ gegen $0^+$ (Asymptote $y = 0$), für $x \to -\infty$ gegen $-\infty$.
+    antwort: >-
+      $\lim\limits_{x \to +\infty} \big(\underbrace{x^3 - x}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert und beide Faktoren positiv sind. Asymptote $y = 0$.
+      $\lim\limits_{x \to -\infty} \big(\underbrace{x^3 - x}_{\to -\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = -\infty$.
+  - frage: Was muss man bei Grenzwerten aufschreiben?
+    antwort: >-
+      Unter jeden Teil (Faktor, Zähler, Nenner, Summand), wogegen er geht. Dann das Ergebnis mit Begründung, welcher Teil dominiert.
+      Bei $0$ immer $0^+$ oder $0^-$ angeben und über das Vorzeichen begründen. „$\frac{\infty}{\infty}$“, „$0 \cdot \infty$“ und „$\infty - \infty$“ sind keine Ergebnisse.
+  - frage: Buch S. 44/8. Was ist falsch an $\lim\limits_{x \to +\infty} \frac{x^3}{e^x} = \text{„}\tfrac{\infty}{\infty}\text{“} = 1$?
+    antwort: >-
+      „$\frac{\infty}{\infty}$“ ist unbestimmt und nicht $1$. Richtig: $\lim\limits_{x \to +\infty} \dfrac{\overbrace{x^3}^{\to +\infty}}{\underbrace{e^x}_{\to +\infty}} = 0^+$,
+      weil $e^x$ schneller wächst als $x^3$ und Zähler und Nenner positiv sind.
+    quelle: Buch S. 44/8
+  - frage: Buch S. 44/8. Was ist falsch an $\lim\limits_{x \to -\infty} \left(4x^6 \cdot e^x\right) = +\infty$?
+    antwort: >-
+      Die e-Funktion dominiert auch hier. Richtig: $\lim\limits_{x \to -\infty} \big(\underbrace{4x^6}_{\to +\infty} \cdot \underbrace{e^x}_{\to 0^+}\big) = 0^+$,
+      denn $e^x$ geht schneller gegen $0$, als $4x^6$ wächst, und beide Faktoren sind positiv.
+    quelle: Buch S. 44/8
+  - frage: Buch S. 44/8. Was ist falsch an $\lim\limits_{x \to +\infty} \left(3x^2 - e^x\right) = \text{„}\infty - \infty\text{“} = 0$?
+    antwort: >-
+      „$\infty - \infty$“ ist unbestimmt und nicht $0$. Richtig: $\lim\limits_{x \to +\infty} \big(\underbrace{3x^2}_{\to +\infty} \underbrace{- e^x}_{\to -\infty}\big) = -\infty$,
+      weil $e^x$ schneller wächst als $3x^2$.
+    quelle: Buch S. 44/8
 
 quiz:
   - typ: mc
@@ -82,17 +112,17 @@ quiz:
     frage: Wie verhält sich $x \cdot e^{-2x}$ für $x \to +\infty$?
     optionen: ['$+\infty$', '$-\infty$', '$0^+$', '$0^-$']
     richtig: 2
-    erklaerung: $e^{-2x}$ dominiert, und $x > 0$.
+    erklaerung: $\lim\limits_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^{-2x}}_{\to 0^+}\big) = 0^+$, weil $e^{-2x}$ dominiert und beide Faktoren positiv sind.
   - typ: mc
     frage: Wie verhält sich $x \cdot e^{-2x}$ für $x \to -\infty$?
     optionen: ['$0^+$', '$-\infty$', '$+\infty$', '$0^-$']
     richtig: 1
-    erklaerung: $x \to -\infty$ und $e^{-2x} \to +\infty$.
+    erklaerung: $\lim\limits_{x \to -\infty} \big(\underbrace{x}_{\to -\infty} \cdot \underbrace{e^{-2x}}_{\to +\infty}\big) = -\infty$. Hier ist nichts unbestimmt, beide Faktoren werden betragsmäßig groß.
   - typ: mc
     frage: Wie verhält sich $3x^3 - \frac{1}{3}e^x$ für $x \to +\infty$?
     optionen: ['$+\infty$', '$-\infty$', '$0$', '$3$']
     richtig: 1
-    erklaerung: $e^x$ wächst schneller als $x^3$.
+    erklaerung: $\lim\limits_{x \to +\infty} \big(\underbrace{3x^3}_{\to +\infty} \underbrace{- \tfrac{1}{3}e^x}_{\to -\infty}\big) = -\infty$, weil $e^x$ schneller wächst als $x^3$.
   - typ: mc
     frage: $f(x) = x^2 \cdot e^x$. Welche Aussage ist richtig?
     optionen: ['$\lim_{x \to +\infty} f(x) = 0$', '$f$ hat bei $x = -2$ einen Hochpunkt.', '$f$ hat bei $x = 0$ einen Hochpunkt.', '$f$ hat keine Extrempunkte.']
@@ -116,7 +146,9 @@ quiz:
       - ['$\lim\limits_{x \to -\infty} x^3 e^x$', '$0^-$']
       - ['$\lim\limits_{x \to +\infty} \frac{x^3}{e^x}$', '$0^+$ (Asymptote)']
       - ['$\lim\limits_{x \to -\infty} \frac{x^3}{e^x}$', '$-\infty$']
-    erklaerung: Die e-Funktion dominiert, das Vorzeichen kommt von der Potenz.
+    erklaerung: >-
+      Die e-Funktion dominiert, das Vorzeichen kommt von der Potenz. Zum Beispiel
+      $\lim\limits_{x \to -\infty} \big(\underbrace{x^3}_{\to -\infty} \cdot \underbrace{e^x}_{\to 0^+}\big) = 0^-$, weil $e^x$ schneller gegen $0$ geht und $x^3 < 0$, $e^x > 0$.
   - typ: fehler
     frage: Extremstellen von $f(x) = x^2 \cdot e^{-x}$. Wo ist der Fehler?
     schritte:
@@ -155,7 +187,28 @@ quiz:
       - $y$-Werte exakt mit $e$ angeben
   - typ: aufdecken
     frage: Bestimme das Verhalten von $f(x) = (x^3 - x) \cdot e^{-x}$ für $x \to \pm\infty$.
-    loesung: Für $x \to +\infty$ dominiert $e^{-x} \to 0$, also $f(x) \to 0^+$ (Asymptote $y = 0$). Für $x \to -\infty$ gilt $x^3 - x \to -\infty$ und $e^{-x} \to +\infty$, also $f(x) \to -\infty$.
+    loesung: >-
+      $\lim\limits_{x \to +\infty} \big(\underbrace{x^3 - x}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert und beide Faktoren positiv sind; Asymptote $y = 0$.
+      $\lim\limits_{x \to -\infty} \big(\underbrace{x^3 - x}_{\to -\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = -\infty$.
+  - typ: wahrfalsch
+    kontext: Buch S. 44/8
+    frage: $\lim\limits_{x \to -\infty} \left(4x^6 \cdot e^x\right) = +\infty$
+    wahr: false
+    gruende:
+      - $4x^6 \to +\infty$, aber $e^x \to 0^+$ und die e-Funktion dominiert. Beide Faktoren sind positiv, also ist der Grenzwert $0^+$.
+      - Weil $x^6$ einen geraden Exponenten hat, ist der Grenzwert $-\infty$.
+      - „$\infty \cdot 0$“ ergibt immer $0$, ohne dass man etwas begründen muss.
+    grund: 0
+  - typ: fehler
+    frage: Buch S. 44/8. In dieser Grenzwertrechnung steckt ein Fehler. Wo?
+    schritte:
+      - $\lim\limits_{x \to +\infty} \left(3x^2 - e^x\right)$
+      - $3x^2 \to +\infty$ und $-e^x \to -\infty$
+      - „$\infty - \infty$“ $= 0$
+    fehler: 2
+    erklaerung: >-
+      „$\infty - \infty$“ ist unbestimmt. $e^x$ wächst schneller als $3x^2$, also
+      $\lim\limits_{x \to +\infty} \big(\underbrace{3x^2}_{\to +\infty} \underbrace{- e^x}_{\to -\infty}\big) = -\infty$.
   - typ: wahrfalsch
     kontext: Buch S. 45/13. Die Abbildung zeigt den Graphen einer Funktion $f$.
     schaubild: &s4513
@@ -206,8 +259,9 @@ quiz:
     schaubild: *s4513
     frage: Gib einen möglichen Funktionsterm für $f$ an und erläutere deine Überlegungen.
     loesung: >-
-      $f(x) = x^2 \cdot e^{-x}$. Doppelte Nullstelle bei $0$ (Berührpunkt), $f(x) \geq 0$, für $x \to +\infty$ gegen $0^+$
-      ($e^{-x}$ dominiert), für $x \to -\infty$ gegen $+\infty$. Hochpunkt bei $\left(2 \;\middle|\; \frac{4}{e^2}\right)$.
+      $f(x) = x^2 \cdot e^{-x}$. Doppelte Nullstelle bei $0$ (Berührpunkt), $f(x) \geq 0$, Hochpunkt bei $\left(2 \;\middle|\; \frac{4}{e^2}\right)$.
+      $\lim\limits_{x \to +\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert und beide Faktoren positiv sind.
+      $\lim\limits_{x \to -\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = +\infty$.
   - typ: eingabe
     frage: $f(x) = x \cdot e^{-x}$ hat $f''(x) = e^{-x}(x - 2)$. Gib die $y$-Koordinate des Wendepunkts exakt an.
     prefix: $y_W =$
@@ -223,7 +277,7 @@ quiz:
     frage: Der Graph von $f(x) = x \cdot e^{-x}$ hat eine waagrechte Asymptote.
     wahr: true
     gruende:
-      - Für $x \to +\infty$ gilt $x \cdot e^{-x} \to 0$, weil $e^{-x}$ dominiert. Die $x$-Achse ist Asymptote.
+      - $\lim\limits_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert. Also ist $y = 0$ Asymptote.
       - Für $x \to -\infty$ geht $f(x)$ gegen $0$.
       - Jede Funktion mit $e$ hat die Asymptote $y = 0$.
     grund: 0
@@ -235,7 +289,11 @@ uebungen:
       $f(x) = x \cdot e^{-x}$. Untersuche Nullstellen, Grenzverhalten, Monotonie, Extrempunkte, Krümmung und Wendepunkt.
     ansatz: Produkt- und Kettenregel, $e^{-x}$ ausklammern. Weil $e^{-x} > 0$, entscheidet nur der andere Faktor.
     rechnung: |
-      $f(x) = 0 \Rightarrow x = 0$. Für $x \to +\infty$ gegen $0^+$, für $x \to -\infty$ gegen $-\infty$.
+      $f(x) = 0 \Rightarrow x = 0$.
+
+      $\lim\limits_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert und beide Faktoren positiv sind.
+
+      $\lim\limits_{x \to -\infty} \big(\underbrace{x}_{\to -\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = -\infty$.
 
       $f'(x) = e^{-x}(1 - x)$: positiv für $x < 1$, negativ für $x > 1$. $f(1) = \frac{1}{e}$.
 
@@ -260,7 +318,9 @@ uebungen:
     rechnung: >-
       $f'(x) = 2x \cdot e^{-x} - x^2 \cdot e^{-x} = x \cdot e^{-x}(2 - x)$. Nullstellen $x = 0$, $x = 2$.
       Vorzeichen von $f'$: $-\,|\,+\,|\,-$.
-    ergebnis: Tiefpunkt $(0 \mid 0)$, Hochpunkt $\left(2 \;\middle|\; \frac{4}{e^2}\right)$. Für $x \to +\infty$ gegen $0^+$, für $x \to -\infty$ gegen $+\infty$.
+      $\lim\limits_{x \to +\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert und beide Faktoren positiv sind.
+      $\lim\limits_{x \to -\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = +\infty$.
+    ergebnis: Tiefpunkt $(0 \mid 0)$, Hochpunkt $\left(2 \;\middle|\; \frac{4}{e^2}\right)$. Für $x \to +\infty$ gegen $0^+$ (Asymptote $y = 0$), für $x \to -\infty$ gegen $+\infty$.
   - level: schwer
     quelle: Buch S. 45/12 (Abitur 2014)
     aufgabe: $f(x) = e^x \cdot (2x + x^2)$. a) Bestimme die Nullstellen. b) Zeige, dass $F(x) = x^2 \cdot e^x$ eine Stammfunktion ist, und bestimme die Stammfunktion $G$ mit $G(1) = 2e$.
@@ -287,8 +347,38 @@ uebungen:
     quelle: Buch S. 44/6 (Abitur 2012)
     aufgabe: $g(x) = x \cdot e^{-2x}$. a) Bestimme den Punkt mit waagrechter Tangente. b) Gib das Verhalten für $x \to \pm\infty$ an.
     ansatz: $g'(x) = 0$ und $e^{-2x} > 0$.
-    rechnung: $g'(x) = e^{-2x}(1 - 2x) = 0 \Rightarrow x = \frac{1}{2}$, $g\left(\frac{1}{2}\right) = \frac{1}{2}e^{-1}$.
+    rechnung: >-
+      a) $g'(x) = e^{-2x}(1 - 2x) = 0 \Rightarrow x = \frac{1}{2}$, $g\left(\frac{1}{2}\right) = \frac{1}{2}e^{-1}$.
+      b) $\lim\limits_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^{-2x}}_{\to 0^+}\big) = 0^+$, weil $e^{-2x}$ dominiert und beide Faktoren positiv sind.
+      $\lim\limits_{x \to -\infty} \big(\underbrace{x}_{\to -\infty} \cdot \underbrace{e^{-2x}}_{\to +\infty}\big) = -\infty$.
     ergebnis: a) $\left(\frac{1}{2} \;\middle|\; \frac{1}{2e}\right)$. b) Für $x \to +\infty$ gegen $0^+$, für $x \to -\infty$ gegen $-\infty$.
+  - level: mittel
+    quelle: Buch S. 44/8
+    aufgabe: >-
+      Beim Bestimmen der Grenzwerte sind Fehler passiert. Beschreibe die Fehler und gib die richtigen Grenzwerte an.
+      (1) $\lim\limits_{x \to +\infty} \frac{x^3}{e^x} = \text{„}\tfrac{\infty}{\infty}\text{“} = 1$
+      (2) $\lim\limits_{x \to -\infty} \left(4x^6 \cdot e^x\right) = +\infty$
+      (3) $\lim\limits_{x \to +\infty} \left(3x^2 - e^x\right) = \text{„}\infty - \infty\text{“} = 0$
+    ansatz: Für jeden Teil aufschreiben, wogegen er geht. Dann entscheiden, welcher Teil dominiert, und das Vorzeichen begründen.
+    rechnung: |
+      (1) „$\frac{\infty}{\infty}$“ ist unbestimmt, nicht $1$.
+
+      $$\lim_{x \to +\infty} \dfrac{\overbrace{x^3}^{\to +\infty}}{\underbrace{e^x}_{\to +\infty}} = 0^+$$
+
+      Der Nenner $e^x$ wächst schneller als $x^3$, Zähler und Nenner sind positiv.
+
+      (2) Die e-Funktion dominiert auch für $x \to -\infty$.
+
+      $$\lim_{x \to -\infty} \big(\underbrace{4x^6}_{\to +\infty} \cdot \underbrace{e^x}_{\to 0^+}\big) = 0^+$$
+
+      $e^x$ geht schneller gegen $0$, als $4x^6$ wächst, und beide Faktoren sind positiv.
+
+      (3) „$\infty - \infty$“ ist unbestimmt, nicht $0$.
+
+      $$\lim_{x \to +\infty} \big(\underbrace{3x^2}_{\to +\infty} \underbrace{- e^x}_{\to -\infty}\big) = -\infty$$
+
+      $e^x$ wächst schneller als $3x^2$.
+    ergebnis: (1) $0^+$. (2) $0^+$. (3) $-\infty$.
   - level: leicht
     quelle: Buch S. 45/14
     aufgabe: Bestimme $g'$ und $g''$. a) $g_t(x) = e^{2tx}$, b) $g_t(x) = 2t + e^{-3x}$.

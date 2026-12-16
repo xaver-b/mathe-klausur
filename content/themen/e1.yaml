@@ -201,7 +201,9 @@ uebungen:
 
       $f''(x) = -12x(x - 1)$: $x = 0$ und $x = 1$ (jeweils einfach), $f'''(x) = -24x + 12 \neq 0$ dort. $f(1) = 1$.
 
-      Führender Term $-x^4$: für $x \to \pm\infty$ gilt $f(x) \to -\infty$.
+      Ausklammern der höchsten Potenz:
+
+      $$\lim_{x \to \pm\infty} \big(\underbrace{x^4}_{\to +\infty} \cdot \underbrace{\left(-1 + \tfrac{2}{x}\right)}_{\to -1}\big) = -\infty$$
     ergebnis: >-
       $(0 \mid 0)$ ist Schnittpunkt mit der $x$-Achse, Terrassenpunkt und Wendepunkt. $(2 \mid 0)$ ist Schnittpunkt
       mit der $x$-Achse. Hochpunkt $\left(\frac{3}{2} \;\middle|\; \frac{27}{16}\right)$, Wendepunkt $(1 \mid 1)$.

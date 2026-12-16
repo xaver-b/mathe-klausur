@@ -17,7 +17,9 @@ Das Monotonieverhalten von $f$ wird durch das Monotonieverhalten von $v$ bestimm
 ### Grenzwerte
 
 ::: merke Grenzverhalten der e-Funktion
-$$\lim_{x \to -\infty} e^x = 0 \qquad \lim_{x \to +\infty} e^x = +\infty$$
+$$\lim_{x \to -\infty} e^x = 0$$
+
+$$\lim_{x \to +\infty} e^x = +\infty$$
 :::
 
 ::: merke Die e-Funktion dominiert
@@ -32,13 +34,55 @@ Für $x \to +\infty$ wächst $e^x$ schneller als jede Potenz $x^n$ ($n \in \math
 Ein endlicher Grenzwert bedeutet eine waagrechte Asymptote.
 :::
 
+::: regel Grenzwerte richtig aufschreiben
+1. Unter **jeden Teil** (Faktor, Zähler, Nenner, Summand) schreiben, wogegen er geht.
+2. Das Ergebnis angeben und **begründen**, welcher Teil dominiert, z. B. „$e^x$ wächst schneller als jede Potenz“ oder „$e^x$ geht schneller gegen $0$, als $x^3$ wächst“.
+3. Geht das Ergebnis gegen $0$, immer angeben, ob $0^+$ oder $0^-$, und über das **Vorzeichen** begründen: $0^+$, wenn der Term dort positiv ist (Annäherung von oben), $0^-$, wenn er negativ ist (von unten).
+4. „$\frac{\infty}{\infty}$“, „$0 \cdot \infty$“ und „$\infty - \infty$“ sind **keine Ergebnisse**. Hier entscheidet, welcher Teil dominiert.
+
+Beispiel:
+
+$$\lim_{x \to -\infty} \big(\underbrace{x^3}_{\to -\infty} \cdot \underbrace{e^x}_{\to 0^+}\big) = 0^-$$
+
+$e^x$ geht schneller gegen $0$, als $x^3$ betragsmäßig wächst, also geht das Produkt gegen $0$. Für $x < 0$ ist $x^3 < 0$ und $e^x > 0$, das Produkt ist negativ: $0^-$.
+:::
+
 ::: beispiel Grenzwerte von $x^4 e^x$, $x^3 e^x$, $\frac{x^4}{e^x}$ und $\frac{x^3}{e^x}$
-| $f(x)$ | $x \to +\infty$ | $x \to -\infty$ |
-|---|---|---|
-| $x^4 \cdot e^x$ | $+\infty$ | $0^+$ |
-| $x^3 \cdot e^x$ | $+\infty$ | $0^-$ |
-| $\frac{x^4}{e^x}$ | $0^+$ | $+\infty$ |
-| $\frac{x^3}{e^x}$ | $0^+$ | $-\infty$ |
+**Für $x \to +\infty$**
+
+$$\lim_{x \to +\infty} \big(\underbrace{x^4}_{\to +\infty} \cdot \underbrace{e^x}_{\to +\infty}\big) = +\infty$$
+
+$$\lim_{x \to +\infty} \big(\underbrace{x^3}_{\to +\infty} \cdot \underbrace{e^x}_{\to +\infty}\big) = +\infty$$
+
+Beide Faktoren wachsen, das ist nicht unbestimmt.
+
+$$\lim_{x \to +\infty} \frac{\overbrace{x^4}^{\to +\infty}}{\underbrace{e^x}_{\to +\infty}} = 0^+$$
+
+$$\lim_{x \to +\infty} \frac{\overbrace{x^3}^{\to +\infty}}{\underbrace{e^x}_{\to +\infty}} = 0^+$$
+
+Der Nenner $e^x$ wächst schneller als jede Potenz. Zähler und Nenner sind positiv, also $0^+$.
+
+**Für $x \to -\infty$**
+
+$$\lim_{x \to -\infty} \big(\underbrace{x^4}_{\to +\infty} \cdot \underbrace{e^x}_{\to 0^+}\big) = 0^+$$
+
+$e^x$ dominiert. $x^4 > 0$ und $e^x > 0$, also $0^+$.
+
+$$\lim_{x \to -\infty} \big(\underbrace{x^3}_{\to -\infty} \cdot \underbrace{e^x}_{\to 0^+}\big) = 0^-$$
+
+$e^x$ dominiert. $x^3 < 0$ und $e^x > 0$, also $0^-$.
+
+$$\lim_{x \to -\infty} \frac{\overbrace{x^4}^{\to +\infty}}{\underbrace{e^x}_{\to 0^+}} = +\infty$$
+
+$$\lim_{x \to -\infty} \frac{\overbrace{x^3}^{\to -\infty}}{\underbrace{e^x}_{\to 0^+}} = -\infty$$
+
+Der Zähler wird betragsmäßig groß und wird durch eine immer kleinere positive Zahl geteilt. Das Vorzeichen kommt vom Zähler.
+:::
+
+::: beispiel Fehler beim Grenzwert finden (Buch S. 44/8)
+- „$\lim\limits_{x \to +\infty} \frac{x^3}{e^x} = \frac{\infty}{\infty} = 1$“ ist falsch. „$\frac{\infty}{\infty}$“ ist unbestimmt. Der Nenner wächst schneller, richtig ist $0^+$.
+- „$\lim\limits_{x \to -\infty} \left(4x^6 \cdot e^x\right) = +\infty$“ ist falsch. $4x^6 \to +\infty$, aber $e^x \to 0^+$ dominiert. Beide Faktoren sind positiv, richtig ist $0^+$.
+- „$\lim\limits_{x \to +\infty} \left(3x^2 - e^x\right) = \infty - \infty = 0$“ ist falsch. „$\infty - \infty$“ ist unbestimmt. $e^x$ wächst schneller, richtig ist $-\infty$.
 :::
 
 ::: beispiel $f(x) = x \cdot e^{-x}$
@@ -58,7 +102,13 @@ $f''(x) = 0 \Rightarrow x = 2$ mit Vorzeichenwechsel von $-$ nach $+$. Wendepunk
 
 **Krümmung:** rechtsgekrümmt in $]-\infty; 2]$, linksgekrümmt in $[2; \infty[$.
 
-**Grenzwerte:** $x \to +\infty$: $f(x) \to 0^+$, also ist die $x$-Achse waagrechte Asymptote. $x \to -\infty$: $f(x) \to -\infty$.
+**Grenzwerte**
+
+$$\lim_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$$
+
+$e^{-x}$ dominiert, und für $x > 0$ sind beide Faktoren positiv. Die $x$-Achse ist waagrechte Asymptote.
+
+$$\lim_{x \to -\infty} \big(\underbrace{x}_{\to -\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = -\infty$$
 :::
 
 ::: beispiel $f(x) = x^2 \cdot e^{-x}$
@@ -77,10 +127,16 @@ Der Graph von $f$ kommt von links oben, berührt die $x$-Achse im Ursprung, hat 
 - „$x = 0$ ist eine Extremstelle von $f'$“ ist **falsch**: Extremstellen von $f'$ sind Wendestellen von $f$. Bei $x = 0$ hat $G_f$ einen Tiefpunkt und ist dort linksgekrümmt.
 - „$f''(x) > 0$ für $x > 0$“ ist **falsch**: Beim Hochpunkt ist $G_f$ rechtsgekrümmt, dort ist $f''(x) < 0$.
 
-Ein möglicher Term ist $f(x) = x^2 \cdot e^{-x}$: doppelte Nullstelle bei $0$, positiv, für $x \to +\infty$ gegen $0^+$, für $x \to -\infty$ gegen $+\infty$.
+Ein möglicher Term ist $f(x) = x^2 \cdot e^{-x}$: doppelte Nullstelle bei $0$, positiv, und
+
+$$\lim_{x \to +\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$$
+
+$$\lim_{x \to -\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = +\infty$$
 :::
 
 ::: fehler
+- Bei Grenzwerten nur das Ergebnis hinschreiben. Jeder Teil braucht seinen Pfeil, und bei $0$ fehlt sonst $0^+$ oder $0^-$ mit Begründung.
+- „$\frac{\infty}{\infty} = 1$“ oder „$\infty - \infty = 0$“ schreiben. Das sind unbestimmte Ausdrücke.
 - Bei $e^{-x}$ sind die Richtungen vertauscht: $e^{-x} \to 0$ für $x \to +\infty$.
 - Die innere Ableitung im Exponenten nicht vergessen: $\left(e^{-2x}\right)' = -2e^{-2x}$.
 - $e^x$ wird nie null. Bei $f'(x) = 0$ nur den anderen Faktor null setzen.

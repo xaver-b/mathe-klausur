@@ -275,7 +275,10 @@ aufgaben:
         loesung: $f'(x) = x \cdot e^{-x}(2 - x)$. Vorzeichenwechsel von $-$ nach $+$ bei $0$, von $+$ nach $-$ bei $2$. Tiefpunkt $(0 \mid 0)$, Hochpunkt $\left(2 \;\middle|\; \frac{4}{e^2}\right)$.
       - aufgabe: Untersuche das Verhalten von $f$ für $x \to +\infty$ und $x \to -\infty$.
         be: 2
-        loesung: Für $x \to +\infty$ gegen $0^+$ ($e^{-x}$ dominiert), für $x \to -\infty$ gegen $+\infty$.
+        loesung: >-
+          $\lim\limits_{x \to +\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert und beide Faktoren positiv sind.
+          $\lim\limits_{x \to -\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = +\infty$.
+          Volle BE nur mit Pfeil unter jedem Faktor, Angabe $0^+$ und Begründung.
       - aufgabe: Gegeben ist $g(x) = x \cdot e^{-2x}$ (Abitur 2012). Bestimme den Punkt, in dem $G_g$ eine waagrechte Tangente hat.
         be: 3
         loesung: $g'(x) = e^{-2x}(1 - 2x)$, also $\left(\frac{1}{2} \;\middle|\; \frac{1}{2e}\right)$.
@@ -347,7 +350,9 @@ aufgaben:
     teile:
       - aufgabe: Bestimme die Nullstelle und das Verhalten von $f$ für $x \to \pm\infty$.
         be: 3
-        loesung: $x = 0$. Für $x \to +\infty$ gegen $0^+$ ($e^{-x}$ dominiert), für $x \to -\infty$ gegen $-\infty$.
+        loesung: >-
+          $x = 0$. $\lim\limits_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert und beide Faktoren positiv sind.
+          $\lim\limits_{x \to -\infty} \big(\underbrace{x}_{\to -\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = -\infty$.
       - aufgabe: Untersuche das Monotonieverhalten und bestimme den Extrempunkt.
         be: 4
         loesung: $f'(x) = e^{-x}(1 - x)$. Steigend in $]-\infty; 1]$, fallend in $[1; \infty[$, Hochpunkt $\left(1 \;\middle|\; \frac{1}{e}\right)$.
@@ -357,7 +362,7 @@ aufgaben:
       - aufgabe: Beurteile die Aussagen und begründe. (1) $G_f$ hat eine waagrechte Asymptote. (2) Der Graph von $g(x) = f(x) + 1$ hat denselben Hochpunkt wie $G_f$.
         be: 4
         loesung: >-
-          (1) Wahr: Für $x \to +\infty$ gilt $f(x) \to 0$, also ist $y = 0$ Asymptote.
+          (1) Wahr: $\lim\limits_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert, also ist $y = 0$ Asymptote.
           (2) Falsch: Die Hochstelle $x = 1$ bleibt, aber der Hochpunkt wird um $1$ nach oben verschoben, also $\left(1 \;\middle|\; \frac{1}{e} + 1\right)$.
 
   - id: K22

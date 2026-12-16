@@ -1,23 +1,21 @@
-// Screenshots von Startseite und Quiz-Baukasten am iPad: node tests/shot-wf.mjs [baseUrl]
+﻿// Screenshot der Grenzwert-Regel in II.2 am iPad: node tests/shot-wf.mjs [baseUrl]
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 const base = process.argv[2] ?? 'http://localhost:5173/';
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2 });
-await page.addInitScript(() => {
-  if (!sessionStorage.getItem('s')) {
-    const t = new Date();
-    t.setDate(t.getDate() + 9);
-    localStorage.setItem('mathe-klausur-v1', JSON.stringify({ theme: 'tafel', examDate: t.toISOString().slice(0, 10), quizTopics: ['ii1', 'ii2', 'ii3'], quizTypes: ['wahrfalsch', 'mc', 'eingabe'], quizCount: 15 }));
-    sessionStorage.setItem('s', '1');
-  }
-});
 fs.mkdirSync('screenshots', { recursive: true });
-await page.goto(base + '#/');
-await page.waitForSelector('.hero');
-await page.screenshot({ path: 'screenshots/ipad-start-neu.png' });
-await page.goto(base + '#/ueben');
-await page.waitForSelector('.builder');
+await page.goto(base + '#/thema/ii2');
+await page.waitForSelector('.sheet');
+await page.evaluate(() => {
+  const box = [...document.querySelectorAll('.box-regel')].find((b) => b.textContent.includes('aufschreiben'));
+  window.scrollTo(0, box.getBoundingClientRect().top + scrollY - 140);
+});
 await page.waitForTimeout(300);
-await page.screenshot({ path: 'screenshots/ipad-ueben-baukasten.png' });
+await page.screenshot({ path: 'screenshots/ipad-grenzwerte-regel.png' });
+await page.goto(base + '#/karten/ii2/9');
+await page.waitForSelector('.flashcard');
+await page.click('.flashcard');
+await page.waitForTimeout(800);
+await page.screenshot({ path: 'screenshots/ipad-grenzwerte-karte.png' });
 await browser.close();
