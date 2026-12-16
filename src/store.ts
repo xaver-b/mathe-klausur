@@ -35,9 +35,13 @@ interface State {
   results: ExamResult[];
   exam: RunningExam | null;
   bestStreak: number;
+  /** Auswahl im Quiz-Baukasten (null = alle) */
+  quizTopics: string[] | null;
+  quizTypes: string[] | null;
+  quizCount: number;
 }
 
-const fresh = (): State => ({ theme: 'tafel', examDate: '', items: {}, done: {}, results: [], exam: null, bestStreak: 0 });
+const fresh = (): State => ({ theme: 'tafel', examDate: '', items: {}, done: {}, results: [], exam: null, bestStreak: 0, quizTopics: null, quizTypes: null, quizCount: 15 });
 
 export const state: State = (() => {
   try {

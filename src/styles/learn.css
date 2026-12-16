@@ -3,6 +3,99 @@
   padding: 20px 0 22px;
 }
 
+/* ===== Quiz-Baukasten ===== */
+.builder {
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.b-group {
+  margin-top: 18px;
+}
+.b-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.b-head h3 {
+  margin: 0 0 8px;
+  font-size: var(--s0);
+  font-weight: 700;
+}
+.b-quick {
+  display: flex;
+  gap: 4px;
+}
+.b-quick .text-btn {
+  font-size: 0.9375rem;
+}
+.b-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.b-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.25;
+}
+.b-chip[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink-soft);
+  color: var(--ink);
+}
+.b-chip.is-exkurs .b-num {
+  color: var(--marker-strong);
+}
+.b-num {
+  font-size: var(--s-1);
+  font-weight: 700;
+}
+.b-count {
+  min-width: 1.6em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--s-1);
+  text-align: center;
+}
+.b-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.b-summary {
+  margin: 0;
+  color: var(--muted);
+}
+.btn.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.cards-tile {
+  margin-top: 16px;
+  min-height: 0;
+}
+
 /* ===== Üben-Übersicht ===== */
 .mix-row {
   display: flex;

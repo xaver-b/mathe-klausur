@@ -46,14 +46,40 @@ async function context(opts) {
     expect((await page.getAttribute('html', 'data-theme')) === 'tafel', 'Standard-Design ist nicht Tafel');
   });
 
-  await step('Klausurdatum setzen zeigt Countdown und Plan', async () => {
-    const d = new Date(Date.now() + 9 * 86400000).toISOString().slice(0, 10);
+  await step('Klausurdatum setzen zeigt Countdown', async () => {
+    const t = new Date();
+    t.setDate(t.getDate() + 9);
+    const d = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
     await page.fill('#exam-date', d);
     await page.waitForSelector('.hero-num');
     expect((await page.textContent('.hero-num')).trim() === '9', 'Countdown stimmt nicht');
-    await page.click('#plan-toggle');
-    expect((await page.locator('.plan li').count()) === 9, 'Plan hat nicht 9 Tage');
-    expect((await page.locator('.plan li.exam').count()) === 1, 'Probeklausur fehlt im Plan');
+    expect(!(await page.locator('.today-list, #plan-toggle').count()), '„Heute dran“ ist noch da');
+  });
+
+  await step('Lernen-Knopf führt zum Üben', async () => {
+    await page.click('#learn-btn');
+    await page.waitForSelector('.builder');
+  });
+
+  await step('Quiz-Baukasten: Themen und Fragetypen wählen', async () => {
+    await page.goto(base + '#/ueben');
+    await page.click('[data-tq="keine"]');
+    expect((await page.textContent('.b-summary')).includes('Wähle'), 'Hinweis bei leerer Auswahl fehlt');
+    await page.click('[data-t="ii1"]');
+    await page.click('[data-yq="keine"]');
+    await page.click('[data-y="wahrfalsch"]');
+    await page.click('[data-c="0"]');
+    const n = quiz.ii1.filter((q) => q.typ === 'wahrfalsch').length;
+    expect((await page.textContent('.b-summary')).startsWith(`${n} von ${n}`), 'Anzahl passender Fragen stimmt nicht');
+    await page.click('#b-go');
+    await page.waitForSelector('.tf-btn');
+    expect((await page.textContent('.session-count')).trim() === `1 / ${n}`, 'Quiz hat nicht die gewählte Anzahl');
+    // Auswahl bleibt gespeichert
+    await page.goto(base + '#/ueben');
+    expect((await page.getAttribute('[data-y="wahrfalsch"]', 'aria-pressed')) === 'true', 'Auswahl nicht gespeichert');
+    expect((await page.getAttribute('[data-y="mc"]', 'aria-pressed')) === 'false', 'Auswahl nicht gespeichert');
+    await page.click('[data-tq="alle"]');
+    await page.click('[data-yq="alle"]');
   });
 
   await step('Navigation über die Tab-Leiste', async () => {

@@ -61,6 +61,16 @@ export function startRoute(root: HTMLElement, page: string, a?: string, b?: stri
     ids = shuffle(ids);
     title = `Karteikarten: ${t.titleText}`;
     back = `#/thema/${t.id}/karten`;
+  } else if (page === 'quiz' && a === 'eigen') {
+    const tSel = state.quizTopics ?? topics.map((t) => t.id);
+    const qSel = state.quizTypes;
+    const pool = topics
+      .filter((t) => tSel.includes(t.id))
+      .flatMap((t) => t.quiz.map((q, i) => ({ id: `${t.id}:q${i}`, typ: q.typ })))
+      .filter((x) => !qSel || qSel.includes(x.typ))
+      .map((x) => x.id);
+    ids = shuffle(pool).slice(0, state.quizCount > 0 ? state.quizCount : pool.length);
+    title = 'Eigenes Quiz';
   } else if (page === 'quiz' && a === 'mix') {
     const scope = b === 'test' ? topics.filter((t) => TEST_SCOPE.includes(t.id)) : topics;
     ids = shuffle(scope.flatMap(quizIds)).slice(0, 15);
