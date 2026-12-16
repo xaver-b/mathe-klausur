@@ -1,0 +1,182 @@
+﻿# I.1 Funktionenscharen
+# Formeln in $…$ (LaTeX), Brüche mit \frac{…}{…}. Texte mit ": " darin mit >- schreiben.
+
+schaubilder:
+  - titel: $f_a(x) = x^3 - 3a x^2$ und die Ortskurve der Extrempunkte
+    xr: [-4, 5]
+    yr: [-14, 14]
+    params:
+      - { name: a, min: -2, max: 2, step: 0.1, value: 1 }
+    fns:
+      - { f: "x^3 - 3*a*x^2", color: ink, label: $f_a$ }
+      - { f: "-0.5*x^3", color: muted, dash: true, label: 'Ortskurve $y = -\frac{1}{2}x^3$' }
+    pts:
+      - { x: "0", y: "0", color: ink, label: "(0 | 0)" }
+      - { x: "2*a", y: "-4*a^3", color: red, label: "(2a | −4a³)" }
+      - { x: "a", y: "-2*a^3", color: green, label: "W" }
+    info: Für <i>a</i> = {a} liegt der Extrempunkt bei ({2*a} | {-4*a^3}). Er wandert immer auf der Ortskurve.
+
+karten:
+  - frage: $f_a(x) = a x^2 - 1$ mit $a \neq 0$. Scheitel und Art?
+    antwort: Scheitel $(0 \mid -1)$. Für $a > 0$ Tiefpunkt, für $a < 0$ Hochpunkt.
+    quelle: Buch S. 8/1
+  - frage: $f_k(x) = k x^4 - x^2$. Extrempunkte?
+    antwort: >-
+      $f_k'(x) = 2x(2kx^2 - 1)$. Bei $x = 0$ ist $f_k''(0) = -2$, also Hochpunkt $(0 \mid 0)$ für alle $k$.
+      Für $k > 0$ zusätzlich Tiefpunkte $\left(\pm\sqrt{\frac{1}{2k}} \;\middle|\; -\frac{1}{4k}\right)$.
+    quelle: Buch S. 8/5
+  - frage: $f_k(x) = k x^4 - x^2$ mit $k > 0$. Wendepunkte?
+    antwort: $f_k''(x) = 12kx^2 - 2 = 0 \Rightarrow x = \pm\sqrt{\frac{1}{6k}}$, Wendepunkte $\left(\pm\sqrt{\frac{1}{6k}} \;\middle|\; -\frac{5}{36k}\right)$.
+    quelle: Buch S. 8/5
+  - frage: $g_a(x) = a x^3 - x$. Nullstellen?
+    antwort: $x(ax^2 - 1) = 0$, also $x = 0$; für $a > 0$ zusätzlich $x = \pm\sqrt{\frac{1}{a}}$, für $a < 0$ keine weiteren.
+    quelle: Buch S. 8/7
+  - frage: $p_k(x) = k x^2 - 4x - 3$. Für welches $k$ liegt $P(2 \mid -3)$ auf dem Graphen?
+    antwort: $4k - 8 - 3 = -3 \Rightarrow k = 2$.
+    quelle: Buch S. 9/11
+  - frage: $p_k(x) = k x^2 - 4x - 3$. Für welche $k$ gibt es keine Nullstelle?
+    antwort: Diskriminante $16 + 12k < 0 \Rightarrow k < -\frac{4}{3}$.
+    quelle: Buch S. 9/11
+  - frage: $f_t(x) = t^2 x - t x^2$. Ableitung?
+    antwort: $f_t'(x) = t^2 - 2tx$, denn $t$ wird wie eine Zahl behandelt.
+    quelle: Test-Vorbereitung
+  - frage: $f_a(x) = a(x + 3)^2 - 4$. Nullstellen?
+    antwort: Für $a > 0$ ist $x = -3 \pm \frac{2}{\sqrt{a}}$, für $a < 0$ gibt es keine.
+    quelle: AB Aufgabe 3
+  - frage: $f_a(x) = -\frac{1}{2}(x - a)^2 + 2$. Was bewirkt $a$, und wo sind die Nullstellen?
+    antwort: $a$ verschiebt den Graphen in $x$-Richtung ($a > 0$ nach rechts). Nullstellen $x = a \pm 2$.
+    quelle: AB Aufgabe 3
+  - frage: $f_a(x) = x^3 - 3ax^2$. Nullstellen in Abhängigkeit von $a$?
+    antwort: $x^2(x - 3a) = 0$, also $x = 0$ (doppelt) und $x = 3a$ (einfach).
+    quelle: Schulheft
+
+quiz:
+  - typ: mc
+    frage: $f_a(x) = a x^2 - 1$ mit $a > 0$. Der Scheitel ist ein …
+    optionen: ['Hochpunkt $(0 \mid 1)$', 'Tiefpunkt $(0 \mid -1)$', 'Tiefpunkt $(0 \mid 1)$', 'Hochpunkt $(0 \mid -1)$']
+    richtig: 1
+    erklaerung: Nach oben geöffnet, Scheitel bei $(0 \mid -1)$.
+  - typ: mc
+    frage: Wendestelle von $f_a(x) = x^3 - 3a x^2$?
+    optionen: ['$x = 0$', '$x = a$', '$x = 2a$', '$x = 3a$']
+    richtig: 1
+    erklaerung: $f_a''(x) = 6x - 6a = 0$.
+  - typ: mc
+    frage: Ortskurve der Punkte $(2a \mid -4a^3)$?
+    optionen: ['$y = -4x^3$', '$y = -\frac{1}{2}x^3$', '$y = \frac{1}{2}x^3$', '$y = -2x^3$']
+    richtig: 1
+    erklaerung: $a = \frac{x}{2}$ einsetzen, $y = -4\left(\frac{x}{2}\right)^3 = -\frac{1}{2}x^3$.
+  - typ: eingabe
+    frage: $p_k(x) = k x^2 - 4x - 3$. Bestimme $k$ so, dass $P(2 \mid -3)$ auf dem Graphen liegt.
+    prefix: $k =$
+    answer: '2'
+    loesung: $k = 2$
+    erklaerung: $4k - 11 = -3$.
+  - typ: mc
+    frage: $f_k(x) = k x^4 - x^2$. Welche Aussage gilt für alle $k$?
+    optionen: ['$(0 \mid 0)$ ist Tiefpunkt.', '$(0 \mid 0)$ ist Hochpunkt.', 'Es gibt immer 4 Nullstellen.', '$x = 0$ ist Wendestelle.']
+    richtig: 1
+    erklaerung: $f_k''(0) = -2 < 0$, unabhängig von $k$.
+  - typ: eingabe
+    frage: $f_t(x) = t^2 x - t x^2$. Wie lautet $f_t'(x)$?
+    prefix: $f_t'(x) =$
+    answer: t^2-2tx
+    vars: [t, x]
+    loesung: $f_t'(x) = t^2 - 2tx$
+    erklaerung: Nach $x$ ableiten, $t$ bleibt eine Konstante.
+  - typ: zuordnen
+    frage: Ordne die Formen einer quadratischen Funktion zu.
+    paare:
+      - [allgemeine Form, '$a x^2 + b x + c$']
+      - [Nullstellenform, '$a(x - x_1)(x - x_2)$']
+      - [Scheitelform, '$a(x - x_S)^2 + y_S$']
+    erklaerung: Die Scheitelform zeigt den Scheitel, die Nullstellenform die Nullstellen direkt.
+  - typ: reihenfolge
+    frage: So bestimmst du eine Ortskurve. Bringe die Schritte in die richtige Reihenfolge.
+    schritte:
+      - Koordinaten des Punktes in Abhängigkeit vom Parameter berechnen
+      - $x$-Koordinate nach dem Parameter auflösen
+      - Den Parameter in der $y$-Koordinate ersetzen
+      - Ergebnis als Gleichung $y = \dots$ ohne Parameter angeben
+  - typ: fehler
+    frage: Ortskurve der Hochpunkte $\left(\frac{t}{2} \;\middle|\; \frac{t^3}{4}\right)$. Wo ist der Fehler?
+    schritte:
+      - $x = \frac{t}{2} \Rightarrow t = 2x$
+      - $y = \frac{t^3}{4} = \frac{(2x)^3}{4}$
+      - $(2x)^3 = 2x^3$, also $y = \frac{1}{2}x^3$
+    fehler: 2
+    erklaerung: $(2x)^3 = 8x^3$. Richtig ist $y = \frac{8x^3}{4} = 2x^3$.
+  - typ: luecke
+    frage: Ergänze die Lücken.
+    text: Beim Ableiten wird der Parameter wie eine {0} behandelt. Für die Ortskurve löst man die {1}-Koordinate nach dem Parameter auf.
+    luecken:
+      - { optionen: [Variable, Konstante], richtig: 1 }
+      - { optionen: [x, y], richtig: 0 }
+  - typ: eingabe
+    frage: $f_a(x) = x^3 - 3ax^2$ hat den Wendepunkt bei $x = a$. Gib seine $y$-Koordinate an.
+    prefix: $y_W =$
+    answer: -2a^3
+    vars: [a]
+    loesung: $y_W = -2a^3$
+    erklaerung: $f_a(a) = a^3 - 3a^3 = -2a^3$.
+  - typ: aufdecken
+    frage: $f_t(x) = t^2 x - t x^2$ mit $t > 0$. Bestimme den Extrempunkt und die Ortskurve der Extrempunkte.
+    loesung: >-
+      $f_t'(x) = t^2 - 2tx = 0 \Rightarrow x = \frac{t}{2}$, $f_t''(x) = -2t < 0$, also Hochpunkt
+      $\left(\frac{t}{2} \;\middle|\; \frac{t^3}{4}\right)$. Mit $t = 2x$ folgt die Ortskurve $y = 2x^3$.
+
+uebungen:
+  - level: schwer
+    quelle: Buch S. 8/5
+    aufgabe: $f_k(x) = k x^4 - x^2$ mit $k \in \mathbb{R}$. Untersuche Nullstellen, Extrempunkte und Wendepunkte in Abhängigkeit von $k$. Bestimme für $k > 0$ die Ortskurve der Tiefpunkte.
+    ansatz: Ausklammern, dann $f_k'(x) = 0$ und $f_k''(x) = 0$ lösen. Fallunterscheidung nach dem Vorzeichen von $k$.
+    rechnung: |
+      **Nullstellen:** $x^2(kx^2 - 1) = 0 \Rightarrow x = 0$ (doppelt). Für $k > 0$ zusätzlich $x = \pm\sqrt{\frac{1}{k}}$, für $k \le 0$ keine weiteren.
+
+      **Extrema:** $f_k'(x) = 4kx^3 - 2x = 2x(2kx^2 - 1)$, $f_k''(x) = 12kx^2 - 2$. $f_k''(0) = -2 < 0$. Für $k > 0$ ist $x = \pm\sqrt{\frac{1}{2k}}$ und $f_k''\left(\pm\sqrt{\frac{1}{2k}}\right) = 6 - 2 = 4 > 0$.
+
+      **Wendepunkte** ($k > 0$): $12kx^2 = 2 \Rightarrow x = \pm\sqrt{\frac{1}{6k}}$, $f_k'''(x) = 24kx \neq 0$.
+
+      **Ortskurve:** $x^2 = \frac{1}{2k} \Rightarrow k = \frac{1}{2x^2} \Rightarrow y = -\frac{1}{4k} = -\frac{1}{2}x^2$.
+    ergebnis: >-
+      Hochpunkt $(0 \mid 0)$ für alle $k$; für $k > 0$ Tiefpunkte $\left(\pm\sqrt{\frac{1}{2k}} \;\middle|\; -\frac{1}{4k}\right)$
+      und Wendepunkte $\left(\pm\sqrt{\frac{1}{6k}} \;\middle|\; -\frac{5}{36k}\right)$. Ortskurve der Tiefpunkte $y = -\frac{1}{2}x^2$ ($x \neq 0$).
+  - level: schwer
+    quelle: Buch S. 8/7
+    aufgabe: $g_a(x) = a x^3 - x$ mit $a \neq 0$. Bestimme Nullstellen, Extrempunkte und Wendepunkt.
+    ansatz: $x$ ausklammern. Für die Extremstellen $g_a'(x) = 3ax^2 - 1 = 0$, nur für $a > 0$ lösbar.
+    rechnung: |
+      Nullstellen: $x(ax^2 - 1) = 0 \Rightarrow x = 0$; für $a > 0$ zusätzlich $x = \pm\sqrt{\frac{1}{a}}$.
+
+      $g_a'(x) = 3ax^2 - 1 = 0 \Rightarrow x = \pm\sqrt{\frac{1}{3a}}$ (nur $a > 0$). $g_a''(x) = 6ax$ ist bei $+\sqrt{\frac{1}{3a}}$ positiv, bei $-\sqrt{\frac{1}{3a}}$ negativ.
+
+      $g_a''(x) = 0 \Rightarrow x = 0$, $g_a'''(x) = 6a \neq 0$.
+    ergebnis: >-
+      Für $a > 0$: Tiefpunkt $\left(\sqrt{\frac{1}{3a}} \;\middle|\; -\frac{2}{3\sqrt{3a}}\right)$, Hochpunkt
+      $\left(-\sqrt{\frac{1}{3a}} \;\middle|\; \frac{2}{3\sqrt{3a}}\right)$. Für $a < 0$ keine Extrempunkte. Wendepunkt $(0 \mid 0)$ für alle $a$.
+  - level: mittel
+    quelle: Test-Vorbereitung
+    aufgabe: $f_t(x) = t^2 x - t x^2$ mit $t > 0$. Bestimme den Extrempunkt und die Ortskurve der Extrempunkte.
+    ansatz: $f_t'(x) = 0$ lösen, Art mit $f_t''$ bestimmen, dann $t$ durch $x$ ausdrücken.
+    rechnung: >-
+      $f_t'(x) = t^2 - 2tx = 0 \Rightarrow x = \frac{t}{2}$. $f_t''(x) = -2t < 0$.
+      $f_t\left(\frac{t}{2}\right) = \frac{t^3}{2} - \frac{t^3}{4} = \frac{t^3}{4}$. Ortskurve mit $t = 2x$: $y = \frac{(2x)^3}{4}$.
+    ergebnis: Hochpunkt $\left(\frac{t}{2} \;\middle|\; \frac{t^3}{4}\right)$, Ortskurve $y = 2x^3$.
+  - level: mittel
+    quelle: Buch S. 9/11
+    aufgabe: $p_k(x) = k x^2 - 4x - 3$ mit $k \neq 0$. a) Für welches $k$ liegt $P(2 \mid -3)$ auf dem Graphen? b) Für welche $k$ hat $p_k$ keine Nullstelle?
+    ansatz: a) Punkt einsetzen. b) Mitternachtsformel, keine Lösung bei negativer Diskriminante.
+    rechnung: a) $4k - 8 - 3 = -3$. b) $x = \frac{4 \pm \sqrt{16 + 12k}}{2k}$, keine Lösung für $16 + 12k < 0$.
+    ergebnis: a) $k = 2$. b) $k < -\frac{4}{3}$.
+  - level: leicht
+    quelle: Buch S. 9/12
+    aufgabe: Ein Brückenbogen hat die Form einer Parabel durch $(-4 \mid 0)$ und $(4 \mid 0)$ mit Tiefpunkt $(0 \mid -h)$. Bestimme die Funktionsgleichung in Abhängigkeit von $h$.
+    ansatz: Nullstellenform $f(x) = a(x + 4)(x - 4)$ verwenden.
+    rechnung: $f(x) = a(x^2 - 16)$ und $f(0) = -16a = -h \Rightarrow a = \frac{h}{16}$.
+    ergebnis: $f_h(x) = \frac{h}{16}x^2 - h$
+  - level: leicht
+    quelle: Buch S. 8/9
+    aufgabe: Bestimme die ersten drei Ableitungen von $f_a(x) = a x^2$ und $f_k(x) = k x^2 - x^3$.
+    ansatz: Parameter wie eine Zahl behandeln.
+    rechnung: $f_a'(x) = 2ax$, $f_a''(x) = 2a$, $f_a'''(x) = 0$.
+    ergebnis: $f_a'(x) = 2ax$, $f_a''(x) = 2a$, $f_a'''(x) = 0$ sowie $f_k'(x) = 2kx - 3x^2$, $f_k''(x) = 2k - 6x$, $f_k'''(x) = -6$.

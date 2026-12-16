@@ -1,0 +1,101 @@
+# Exkurs: Potenzgesetze und Exponentialfunktionen
+
+schaubilder:
+  - titel: $k^x$ und $\left(\frac{1}{k}\right)^x$ liegen symmetrisch zur $y$-Achse
+    xr: [-3, 3]
+    yr: [-0.5, 8]
+    params:
+      - { name: k, min: 1.1, max: 4, step: 0.1, value: 2 }
+    fns:
+      - { f: "k^x", color: ink, label: $k^x$ }
+      - { f: "(1/k)^x", color: red, label: '$\left(\frac{1}{k}\right)^x$' }
+    pts:
+      - { x: "0", y: "1", color: green, label: "(0 | 1)" }
+    info: Für <i>k</i> = {k} steigt kˣ, und (1/k)ˣ ist sein Spiegelbild an der y-Achse.
+
+karten:
+  - frage: Was bedeuten $a^{-n}$, $a^0$ und $a^{\frac{1}{n}}$?
+    antwort: $\frac{1}{a^n}$, $1$ und $\sqrt[n]{a}$.
+  - frage: Berechne $8^{-\frac{2}{3}}$.
+    antwort: $\frac{1}{\left(\sqrt[3]{8}\right)^2} = \frac{1}{4}$
+  - frage: Vereinfache $2^x \cdot 2^{2x+1}$.
+    antwort: $2^{3x+1}$
+  - frage: Vereinfache $\left(2^x\right)^2$.
+    antwort: $2^{2x} = 4^x$
+  - frage: Wie liegen die Graphen von $k^x$ und $\left(\frac{1}{k}\right)^x$ zueinander?
+    antwort: Symmetrisch zur $y$-Achse, weil $\left(\frac{1}{k}\right)^x = k^{-x}$.
+  - frage: Durch welchen Punkt gehen alle Graphen von $k^x$?
+    antwort: $(0 \mid 1)$, denn $k^0 = 1$.
+  - frage: Vereinfache $\frac{2^x \cdot 4^{x+1}}{8^x}$.
+    antwort: Alles zur Basis $2$, also $2^{x + 2x + 2 - 3x} = 2^2 = 4$.
+
+quiz:
+  - typ: eingabe
+    frage: Vereinfache $\frac{2^x \cdot 4^{x+1}}{8^x}$.
+    answer: '4'
+    loesung: $4$
+    erklaerung: $2^{x + 2x + 2 - 3x} = 2^2$.
+  - typ: mc
+    frage: Vereinfache $\frac{0{,}5^x}{1{,}5^x}$.
+    optionen: ['$1^x$', '$\left(\frac{1}{3}\right)^x$', '$3^x$', '$(-1)^x$']
+    richtig: 1
+    erklaerung: $\left(\frac{0{,}5}{1{,}5}\right)^x$.
+  - typ: mc
+    frage: Für welches $k$ ist $f_k(x) = k^x$ fallend?
+    optionen: ['$k = 3$', '$k = \frac{4}{3}$', '$k = \frac{1}{2}$', '$k = 2$']
+    richtig: 2
+    erklaerung: Fallend für $0 < k < 1$.
+  - typ: mc
+    frage: Welcher Term ist gleich $a^3 \cdot a^2$?
+    optionen: ['$a^6$', '$a^5$', '$2a^5$', '$\left(a^3\right)^2$']
+    richtig: 1
+    erklaerung: Exponenten addieren.
+  - typ: zuordnen
+    frage: Ordne zu.
+    paare:
+      - ['$a^{-n}$', '$\frac{1}{a^n}$']
+      - ['$a^0$', '$1$']
+      - ['$a^{\frac{1}{n}}$', '$\sqrt[n]{a}$']
+      - ['$a^p \cdot a^q$', '$a^{p+q}$']
+  - typ: eingabe
+    frage: Berechne $8^{-\frac{2}{3}}$ ohne Taschenrechner.
+    answer: \frac{1}{4}
+    loesung: $\frac{1}{4}$
+    erklaerung: $\sqrt[3]{8} = 2$, $2^2 = 4$, davon der Kehrwert.
+  - typ: eingabe
+    frage: Berechne $27^{\frac{1}{3}}$.
+    answer: '3'
+    loesung: $3$
+    erklaerung: $3^3 = 27$.
+  - typ: fehler
+    frage: Vereinfache $\frac{2^x \cdot 4^{x+1}}{8^x}$. Wo ist der Fehler?
+    schritte:
+      - $4^{x+1} = 2^{2x+2}$
+      - $8^x = 2^{x+3}$
+      - $\frac{2^x \cdot 2^{2x+2}}{2^{x+3}} = 2^{2x-1}$
+    fehler: 1
+    erklaerung: $8^x = \left(2^3\right)^x = 2^{3x}$. Das Ergebnis ist $4$.
+  - typ: luecke
+    frage: Ergänze.
+    text: Für $k > 1$ ist $k^x$ streng monoton {0}, für $0 < k < 1$ streng monoton {1}. Alle Graphen gehen durch {2}.
+    luecken:
+      - { optionen: [steigend, fallend], richtig: 0 }
+      - { optionen: [steigend, fallend], richtig: 1 }
+      - { optionen: ['$(0 \mid 1)$', '$(1 \mid 0)$', '$(0 \mid 0)$'], richtig: 0 }
+  - typ: aufdecken
+    frage: Vereinfache $\left(2^x\right)^3 \cdot 2^{-x}$ und schreibe das Ergebnis als Potenz mit Exponent $x$.
+    loesung: $2^{3x} \cdot 2^{-x} = 2^{2x} = 4^x$
+
+uebungen:
+  - level: mittel
+    quelle: Schulheft
+    aufgabe: Zeige, dass die Graphen von $f_k(x) = k^x$ und $f_{\frac{1}{k}}(x) = \left(\frac{1}{k}\right)^x$ symmetrisch zur $y$-Achse liegen.
+    ansatz: $\left(\frac{1}{k}\right)^x$ mit einem negativen Exponenten schreiben.
+    rechnung: $f_{\frac{1}{k}}(x) = \left(\frac{1}{k}\right)^x = k^{-x} = f_k(-x)$
+    ergebnis: Der Graph von $f_{\frac{1}{k}}$ entsteht durch Spiegelung von $G_{f_k}$ an der $y$-Achse.
+  - level: leicht
+    quelle: Schulheft
+    aufgabe: Berechne ohne Taschenrechner $8^3$, $8^{-3}$, $8^{\frac{1}{3}}$ und $8^{-\frac{2}{3}}$.
+    ansatz: $8 = 2^3$ benutzen.
+    rechnung: $8^{\frac{1}{3}} = 2$ und $8^{-\frac{2}{3}} = \frac{1}{2^2}$.
+    ergebnis: $512$; $\frac{1}{512}$; $2$; $\frac{1}{4}$

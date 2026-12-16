@@ -1,0 +1,92 @@
+# Exkurs: h-Methode und Differentialquotient
+
+schaubilder:
+  - titel: Die Sekante wird zur Tangente, $f(x) = x^2$ bei $x_0 = 1$
+    xr: [-1, 4]
+    yr: [-1, 9]
+    params:
+      - { name: h, min: 0.1, max: 2, step: 0.1, value: 1.5 }
+    fns:
+      - { f: "x^2", color: ink, label: '$f(x) = x^2$' }
+      - { f: "1 + (2 + h)*(x - 1)", color: red, label: Sekante }
+      - { f: "2*x - 1", color: green, dash: true, label: Tangente }
+    pts:
+      - { x: "1", y: "1", color: ink, label: "P" }
+      - { x: "1 + h", y: "(1 + h)^2", color: red, label: "Q" }
+    info: Für <i>h</i> = {h} hat die Sekante die Steigung 2 + h = {2 + h}. Für h → 0 wird daraus 2 = f′(1).
+
+karten:
+  - frage: Wie lautet der Differentialquotient?
+    antwort: $f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$
+  - frage: h-Methode für $f(x) = x^2$ an der Stelle $x_0 = 3$?
+    antwort: $\frac{(3 + h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h \to 6$
+  - frage: Was liefert die h-Methode für $f(x) = a^x$?
+    antwort: $f'(x) = a^x \cdot \lim_{h \to 0} \frac{a^h - 1}{h} = f(x) \cdot f'(0)$
+  - frage: Was beschreibt der Differenzenquotient geometrisch?
+    antwort: Die Steigung der Sekante durch $P(x_0 \mid f(x_0))$ und $Q(x_0 + h \mid f(x_0 + h))$.
+
+quiz:
+  - typ: mc
+    frage: Was beschreibt der Differenzenquotient geometrisch?
+    optionen: [Tangentensteigung, Sekantensteigung, Flächeninhalt, Krümmung]
+    richtig: 1
+    erklaerung: Erst der Grenzwert $h \to 0$ liefert die Tangentensteigung.
+  - typ: eingabe
+    frage: Bestimme mit der h-Methode $f'(3)$ für $f(x) = x^2$.
+    prefix: "$f'(3) =$"
+    answer: '6'
+    loesung: $f'(3) = 6$
+    erklaerung: $\frac{6h + h^2}{h} = 6 + h \to 6$.
+  - typ: reihenfolge
+    frage: Bringe die Schritte der h-Methode in die richtige Reihenfolge.
+    schritte:
+      - Differenzenquotient $\frac{f(x_0 + h) - f(x_0)}{h}$ aufstellen
+      - Den Zähler ausmultiplizieren und zusammenfassen
+      - $h$ ausklammern und kürzen
+      - $h \to 0$ gehen lassen
+  - typ: fehler
+    frage: h-Methode für $f(x) = x^2$ bei $x_0 = 1$. Wo ist der Fehler?
+    schritte:
+      - $\frac{(1 + h)^2 - 1}{h}$
+      - $= \frac{1 + h^2 - 1}{h} = \frac{h^2}{h} = h$
+      - Für $h \to 0$ folgt $f'(1) = 0$
+    fehler: 1
+    erklaerung: $(1 + h)^2 = 1 + 2h + h^2$. Dann ist der Quotient $2 + h \to 2$.
+  - typ: luecke
+    frage: Ergänze.
+    text: Der Differenzenquotient ist die Steigung der {0}. Der Differentialquotient ist die Steigung der {1}.
+    luecken:
+      - { optionen: [Sekante, Tangente, Normale], richtig: 0 }
+      - { optionen: [Sekante, Tangente, Normale], richtig: 1 }
+  - typ: eingabe
+    frage: Bestimme mit der h-Methode $f'(1)$ für $f(x) = 2x^2$.
+    prefix: "$f'(1) =$"
+    answer: '4'
+    loesung: $f'(1) = 4$
+    erklaerung: $\frac{2(1 + h)^2 - 2}{h} = \frac{4h + 2h^2}{h} = 4 + 2h \to 4$.
+  - typ: zuordnen
+    frage: Ordne jeder Funktion die Ableitung zu, die die h-Methode liefert.
+    paare:
+      - ['$x^2$', '$2x$']
+      - ['$x^3$', '$3x^2$']
+      - ['$5x$', '$5$']
+      - ['$a^x$', "$a^x \\cdot f'(0)$"]
+  - typ: aufdecken
+    frage: Bestimme mit der h-Methode die Ableitung von $f(x) = x^2 + 3x$.
+    loesung: >-
+      $\frac{(x + h)^2 + 3(x + h) - x^2 - 3x}{h} = \frac{2xh + h^2 + 3h}{h} = 2x + h + 3 \to 2x + 3$.
+      Also $f'(x) = 2x + 3$.
+
+uebungen:
+  - level: mittel
+    quelle: Übung
+    aufgabe: Bestimme mit der h-Methode die Ableitung von $f(x) = x^3$.
+    ansatz: $(x + h)^3$ ausmultiplizieren.
+    rechnung: $(x + h)^3 - x^3 = 3x^2h + 3xh^2 + h^3$. Durch $h$ geteilt $3x^2 + 3xh + h^2$.
+    ergebnis: $f'(x) = 3x^2$
+  - level: leicht
+    quelle: Übung
+    aufgabe: Bestimme mit der h-Methode $f'(3)$ für $f(x) = x^2$.
+    ansatz: Differenzenquotient an der Stelle $3$.
+    rechnung: $\frac{(3 + h)^2 - 9}{h} = \frac{6h + h^2}{h} = 6 + h$
+    ergebnis: $f'(3) = 6$

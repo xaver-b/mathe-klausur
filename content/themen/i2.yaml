@@ -1,0 +1,142 @@
+# I.2 Stammfunktionen
+
+schaubilder:
+  - titel: $f(x) = x^2 - 1$ und ihre Stammfunktionen $F(x) = \frac{1}{3}x^3 - x + c$
+    xr: [-3, 3]
+    yr: [-5, 6]
+    params:
+      - { name: c, min: -3, max: 3, step: 0.5, value: 0 }
+    fns:
+      - { f: "x^2 - 1", color: ink, label: $f$ }
+      - { f: "x^3/3 - x + c", color: red, label: $F$ }
+    pts:
+      - { x: "-1", y: "2/3 + c", color: red, label: "Hochpunkt von F" }
+      - { x: "1", y: "-2/3 + c", color: red, label: "Tiefpunkt von F" }
+      - { x: "0", y: "c", color: green, label: "Wendepunkt von F" }
+    info: Für <i>c</i> = {c} verschiebt sich F nur nach oben oder unten. Hoch- und Tiefpunkt bleiben bei x = −1 und x = 1, dort wo f eine Nullstelle hat.
+
+karten:
+  - frage: $F(x) = \frac{1}{2}x^3$ und $f(x) = \frac{3}{2}x^2$. Steigung von $G_F$ im Punkt $P(0{,}8 \mid F(0{,}8))$?
+    antwort: $m = F'(0{,}8) = f(0{,}8) = \frac{3}{2} \cdot 0{,}64 = 0{,}96$.
+    quelle: Buch S. 13/9
+  - frage: $F(x) = \frac{1}{2}x^3$. In welchem zweiten Punkt hat $G_F$ dieselbe Steigung wie bei $x = 0{,}8$?
+    antwort: $f$ ist achsensymmetrisch, also $f(-0{,}8) = f(0{,}8)$. Punkt $Q(-0{,}8 \mid -0{,}256)$.
+    quelle: Buch S. 13/9
+  - frage: Stammfunktion $K$ von $f(x) = \frac{3}{2}x^2$ mit $K(2) = 11$?
+    antwort: $K(x) = \frac{1}{2}x^3 + c$ und $4 + c = 11$, also $K(x) = \frac{1}{2}x^3 + 7$.
+    quelle: Buch S. 13/9
+  - frage: $f(x) = (x + 2)(x - 1)^2$. Stammfunktion $F$ mit $F(-2) = -4$?
+    antwort: $f(x) = x^3 - 3x + 2$, $F(x) = \frac{1}{4}x^4 - \frac{3}{2}x^2 + 2x + c$. $F(-2) = 4 - 6 - 4 + c = -4$, also $c = 2$.
+    quelle: Buch S. 13/11
+  - frage: $F' = f$ ist auf $]0; 2[$ negativ und nur bei $0$ und $2$ null. Was gilt für $G_F$ auf $[0; 2]$?
+    antwort: $G_F$ ist auf $[0; 2]$ streng monoton fallend.
+    quelle: Buch S. 12/6
+  - frage: $f$ hat bei $x = 1$ eine Nullstelle mit Vorzeichenwechsel von $-$ nach $+$. Was hat $F$ dort?
+    antwort: Einen Tiefpunkt.
+    quelle: Buch S. 12/6
+  - frage: Wie gehen die Graphen aller Stammfunktionen von $f$ auseinander hervor?
+    antwort: Durch Verschiebung in $y$-Richtung.
+    quelle: Buch S. 13/9
+  - frage: $f(x) = x^2 - 4$. Stammfunktion mit $F(3) = 0$?
+    antwort: $F(x) = \frac{1}{3}x^3 - 4x + c$, $9 - 12 + c = 0$, also $c = 3$ und $F(x) = \frac{1}{3}x^3 - 4x + 3$.
+
+quiz:
+  - typ: mc
+    frage: $f$ hat bei $x = 2$ einen Hochpunkt. Was hat $F$ bei $x = 2$?
+    optionen: [Hochpunkt, Tiefpunkt, Wendestelle, Nullstelle]
+    richtig: 2
+    erklaerung: Eine Extremstelle von $f = F'$ ist eine Wendestelle von $F$.
+  - typ: mc
+    frage: $f$ hat bei $x = 1$ eine Nullstelle ohne Vorzeichenwechsel. $F$ hat dort …
+    optionen: [ein Extremum, einen Terrassenpunkt, eine Nullstelle, keine waagrechte Tangente]
+    richtig: 1
+    erklaerung: $F' = 0$ ohne Vorzeichenwechsel bedeutet Terrassenpunkt.
+  - typ: mc
+    frage: Welche Funktion ist eine Stammfunktion von $f(x) = x^3 - 3x + 2$?
+    optionen:
+      - $\frac{1}{4}x^4 - \frac{3}{2}x^2 + 2x + 2$
+      - $3x^2 - 3$
+      - $x^4 - 3x^2 + 2x$
+      - $\frac{1}{4}x^4 - 3x^2 + 2x$
+    richtig: 0
+    erklaerung: Ableiten liefert wieder $x^3 - 3x + 2$.
+  - typ: eingabe
+    frage: $f(x) = 6x^2$ und $F(1) = 5$. Bestimme $c$ in $F(x) = 2x^3 + c$.
+    prefix: $c =$
+    answer: '3'
+    loesung: $c = 3$
+    erklaerung: $2 + c = 5$.
+  - typ: eingabe
+    frage: $F(x) = \frac{1}{2}x^3$. Wie groß ist die Steigung von $G_F$ bei $x = 0{,}8$?
+    prefix: $m =$
+    answer: '0.96'
+    loesung: $m = 0{,}96$
+    erklaerung: $f(0{,}8) = \frac{3}{2} \cdot 0{,}64 = 0{,}96$.
+  - typ: zuordnen
+    frage: Ordne jeder Funktion $f$ eine Stammfunktion $F$ zu.
+    paare:
+      - ['$x^3$', '$\frac{1}{4}x^4$']
+      - ['$6x^2$', '$2x^3$']
+      - ['$\cos x$', '$\sin x$']
+      - ['$\sin x$', '$-\cos x$']
+    erklaerung: Probe durch Ableiten der rechten Seite.
+  - typ: luecke
+    frage: Ergänze die Regeln zum graphischen Aufleiten.
+    text: Eine Nullstelle von $f$ mit Vorzeichenwechsel ist eine {0} von $F$. Eine Extremstelle von $f$ ist eine {1} von $F$. Ist $f(x) < 0$, so {2} $G_F$.
+    luecken:
+      - { optionen: [Nullstelle, Extremstelle, Wendestelle], richtig: 1 }
+      - { optionen: [Nullstelle, Extremstelle, Wendestelle], richtig: 2 }
+      - { optionen: [steigt, fällt], richtig: 1 }
+  - typ: fehler
+    frage: Gesucht ist eine Stammfunktion von $f(x) = 3x^2 - 4x + 1$. Wo ist der Fehler?
+    schritte:
+      - $3x^2$ hat die Stammfunktion $x^3$
+      - $-4x$ hat die Stammfunktion $-4x^2$
+      - $1$ hat die Stammfunktion $x$
+      - $F(x) = x^3 - 4x^2 + x + c$
+    fehler: 1
+    erklaerung: $-4x = -4x^1$ wird zu $-4 \cdot \frac{1}{2}x^2 = -2x^2$.
+  - typ: eingabe
+    frage: Gib die Stammfunktion $F$ von $f(x) = 4x^3 - 2x$ mit $F(0) = 0$ an.
+    prefix: $F(x) =$
+    answer: x^4-x^2
+    vars: [x]
+    loesung: $F(x) = x^4 - x^2$
+    erklaerung: Exponent erhöhen und durch den neuen Exponenten teilen. Mit $F(0) = 0$ ist $c = 0$.
+  - typ: reihenfolge
+    frage: So bestimmst du die Stammfunktion durch einen gegebenen Punkt. Bringe die Schritte in die richtige Reihenfolge.
+    schritte:
+      - Summandenweise aufleiten und $+\,c$ ergänzen
+      - Koordinaten des Punktes in $F$ einsetzen
+      - Die Gleichung nach $c$ auflösen
+      - $F$ mit dem berechneten $c$ angeben
+  - typ: aufdecken
+    frage: Bestimme die Stammfunktion von $f(x) = x^2 - 1$, deren Graph durch $P(3 \mid 5)$ geht.
+    loesung: $F(x) = \frac{1}{3}x^3 - x + c$ und $F(3) = 9 - 3 + c = 5$, also $c = -1$ und $F(x) = \frac{1}{3}x^3 - x - 1$.
+
+uebungen:
+  - level: schwer
+    quelle: Buch S. 13/11
+    aufgabe: $f(x) = (x + 2)(x - 1)^2$. a) Bestimme die Stammfunktion $F$ mit $F(-2) = -4$. b) Welche besonderen Punkte hat $G_F$ an den Nullstellen von $f$?
+    ansatz: a) Erst ausmultiplizieren, dann aufleiten. b) Vorzeichenwechsel von $f$ an den Nullstellen untersuchen.
+    rechnung: |
+      a) $f(x) = (x + 2)(x^2 - 2x + 1) = x^3 - 3x + 2$. $F(x) = \frac{1}{4}x^4 - \frac{3}{2}x^2 + 2x + c$ und $F(-2) = -6 + c = -4$.
+
+      b) $x = -2$ ist einfache Nullstelle, $f$ wechselt von $-$ nach $+$. $x = 1$ ist doppelte Nullstelle ohne Vorzeichenwechsel. $F(1) = \frac{1}{4} - \frac{3}{2} + 2 + 2 = \frac{11}{4}$.
+    ergebnis: >-
+      a) $c = 2$, also $F(x) = \frac{1}{4}x^4 - \frac{3}{2}x^2 + 2x + 2$.
+      b) Tiefpunkt $(-2 \mid -4)$ und Terrassenpunkt $\left(1 \;\middle|\; \frac{11}{4}\right)$.
+  - level: mittel
+    quelle: Buch S. 13/9
+    aufgabe: >-
+      $F(x) = \frac{1}{2}x^3$ und $f(x) = \frac{3}{2}x^2$. a) Berechne die Steigung von $G_F$ in $P(0{,}8 \mid F(0{,}8))$.
+      b) In welchem anderen Punkt hat $G_F$ dieselbe Steigung? c) Bestimme die Stammfunktion $K$ von $f$ mit $K(2) = 11$.
+    ansatz: Die Steigung von $G_F$ ist $F'(x) = f(x)$.
+    rechnung: a) $f(0{,}8) = 0{,}96$. b) $f(-0{,}8) = f(0{,}8)$, $F(-0{,}8) = -0{,}256$. c) $K(x) = \frac{1}{2}x^3 + c$ und $4 + c = 11$.
+    ergebnis: a) $m = 0{,}96$. b) $Q(-0{,}8 \mid -0{,}256)$. c) $K(x) = \frac{1}{2}x^3 + 7$.
+  - level: leicht
+    quelle: Übung
+    aufgabe: Bestimme eine Stammfunktion von $f(x) = 3x^2 - 4x + 1$ und die Stammfunktion durch $(1 \mid 5)$.
+    ansatz: Summandenweise aufleiten, dann den Punkt einsetzen.
+    rechnung: $F(x) = x^3 - 2x^2 + x + c$ und $1 - 2 + 1 + c = 5$.
+    ergebnis: $F(x) = x^3 - 2x^2 + x + 5$

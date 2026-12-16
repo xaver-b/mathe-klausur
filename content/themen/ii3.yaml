@@ -1,0 +1,206 @@
+# II.3 Natürlicher Logarithmus, Exponentialgleichungen und e-Funktion
+
+schaubilder:
+  - titel: $e^x = b$ hat die Lösung $x = \ln b$
+    xr: [-3, 3]
+    yr: [-1, 9]
+    params:
+      - { name: b, min: 0.2, max: 8, step: 0.2, value: 5 }
+    fns:
+      - { f: "e^x", color: ink, label: '$e^x$' }
+      - { f: "b", color: red, dash: true, label: '$y = b$' }
+    pts:
+      - { x: "ln(b)", y: "b", color: red, label: "x = ln b" }
+    info: Für b = {b} ist x = ln b ≈ {ln(b)}.
+  - titel: $e^x$ und $\ln x$ sind Spiegelbilder an $y = x$
+    xr: [-3, 6]
+    yr: [-3, 6]
+    fns:
+      - { f: "e^x", color: ink, label: '$e^x$' }
+      - { f: "ln(x)", color: red, label: '$\ln x$' }
+      - { f: "x", color: muted, dash: true, label: '$y = x$' }
+    pts:
+      - { x: "0", y: "1", color: ink, label: "(0 | 1)" }
+      - { x: "1", y: "0", color: red, label: "(1 | 0)" }
+    info: ln x ist nur für x > 0 definiert und hat bei x = 1 seine Nullstelle.
+
+karten:
+  - frage: $\ln e$, $\ln\left(e^3\right)$, $\ln 1$ und $\ln\frac{1}{e^2}$?
+    antwort: $1$; $3$; $0$; $-2$
+    quelle: Buch S. 48/1
+  - frage: $\ln\sqrt{e}$, $e^{\ln 4}$ und $3 \cdot \ln\left(e^2\right)$?
+    antwort: $\frac{1}{2}$; $4$; $6$
+    quelle: Buch S. 48/1
+  - frage: $e^{\ln(2 \cdot 4)}$, $e^{\ln\left(2^4\right)}$ und $e^{4 \cdot \ln 2}$?
+    antwort: $8$; $16$; $16$
+    quelle: Buch S. 48/1
+  - frage: $e^{\frac{1}{2}\ln 9}$ und $\ln\left(e^2 \cdot e\right)$?
+    antwort: $3$; $3$
+    quelle: Buch S. 48/1
+  - frage: $\ln\left(e^{3x-1}\right)$, $\ln\left(e \cdot e^x\right)$, $\ln\left(\frac{1}{e} \cdot e^x\right)$ und $e^{2\ln x}$?
+    antwort: $3x - 1$; $x + 1$; $x - 1$; $x^2$
+    quelle: Buch S. 48/1
+  - frage: Löse $e^{-4x-5} = 1$ und $e^{2x} = \frac{1}{e}$.
+    antwort: $x = -\frac{5}{4}$ und $x = -\frac{1}{2}$.
+    quelle: Buch S. 48/2
+  - frage: Löse $e^{2b-5} = \sqrt[3]{e}$.
+    antwort: $2b - 5 = \frac{1}{3}$, also $b = \frac{8}{3}$.
+    quelle: Buch S. 48/2
+  - frage: Löse $2 \cdot e^{7x-3} = \sqrt{4e}$.
+    antwort: $\sqrt{4e} = 2\sqrt{e}$, also $e^{7x-3} = e^{\frac{1}{2}}$ und $x = \frac{1}{2}$.
+    quelle: Buch S. 48/2
+  - frage: Löse $3 \cdot e^{4y+1} = 16{,}2$ exakt und auf drei Dezimalen.
+    antwort: $e^{4y+1} = 5{,}4$, also $y = \frac{\ln 5{,}4 - 1}{4} \approx 0{,}172$.
+    quelle: Buch S. 48/4
+  - frage: Löse $e^{4-x} - 2 = 3$.
+    antwort: $e^{4-x} = 5$, also $x = 4 - \ln 5 \approx 2{,}391$.
+    quelle: Buch S. 48/4
+  - frage: Löse $2 \cdot e^{6-3z} = 10$.
+    antwort: $e^{6-3z} = 5$, also $z = \frac{6 - \ln 5}{3} \approx 1{,}464$.
+    quelle: Buch S. 48/4
+  - frage: Löse $3 + 2e^{3-4a} = 9$.
+    antwort: $e^{3-4a} = 3$, also $a = \frac{3 - \ln 3}{4} \approx 0{,}475$.
+    quelle: Buch S. 48/4
+  - frage: Extrempunkt von $f(x) = e^{3x} - 6x$?
+    antwort: $f'(x) = 3e^{3x} - 6 = 0 \Rightarrow x = \frac{1}{3}\ln 2$, $f'' > 0$, Tiefpunkt $\left(\frac{1}{3}\ln 2 \;\middle|\; 2 - 2\ln 2\right)$.
+    quelle: Buch S. 48/6
+  - frage: Extrempunkt von $f(x) = \frac{1}{2}e^{2x} - 2e^x$?
+    antwort: $f'(x) = e^x(e^x - 2) = 0 \Rightarrow x = \ln 2$. Tiefpunkt $(\ln 2 \mid -2)$.
+    quelle: Buch S. 48/6
+  - frage: Löse $e^{2x} - 11e^x = -30$.
+    antwort: Mit $u = e^x$ ist $u^2 - 11u + 30 = 0$, also $u = 5$ oder $u = 6$ und $x = \ln 5$ oder $x = \ln 6$.
+    quelle: Buch S. 48/11
+  - frage: Löse $e^x - 9e^{-x} = 0$.
+    antwort: Mal $e^x$ ergibt $e^{2x} = 9$, also $x = \ln 3$.
+    quelle: Buch S. 48/11
+  - frage: Wie lautet die Ableitung von $a^x$?
+    antwort: $\left(a^x\right)' = a^x \cdot \ln a$, denn $a^x = e^{x \ln a}$.
+
+quiz:
+  - typ: eingabe
+    frage: Vereinfache $\ln\frac{1}{e^2}$.
+    answer: '-2'
+    loesung: $-2$
+    erklaerung: $\ln\left(e^{-2}\right) = -2$.
+  - typ: eingabe
+    frage: Vereinfache $e^{\frac{1}{2}\ln 9}$.
+    answer: '3'
+    loesung: $3$
+    erklaerung: $\frac{1}{2}\ln 9 = \ln 3$, also $e^{\ln 3} = 3$.
+  - typ: mc
+    frage: Welche Aussage ist falsch?
+    optionen: ['$\ln(u \cdot v) = \ln u + \ln v$', '$\ln(u + v) = \ln u + \ln v$', '$\ln\left(u^p\right) = p \cdot \ln u$', '$\ln\frac{u}{v} = \ln u - \ln v$']
+    richtig: 1
+    erklaerung: Für Summen gibt es keine Regel.
+  - typ: eingabe
+    frage: Löse $e^{x-1} = \sqrt{e}$.
+    prefix: $x =$
+    answer: \frac{3}{2}
+    loesung: $x = \frac{3}{2}$
+    erklaerung: $x - 1 = \frac{1}{2}$.
+  - typ: mc
+    frage: Löse $3 + 2e^{3-4a} = 9$.
+    optionen: ['$a = \frac{3 - \ln 3}{4}$', '$a = \frac{3 + \ln 3}{4}$', '$a = \frac{2 - \ln 3}{4}$', '$a = 3 - \ln 3$']
+    richtig: 0
+    erklaerung: $e^{3-4a} = 3$, also $3 - 4a = \ln 3$.
+  - typ: eingabe
+    frage: Löse $e^{2x} - 4e^x - 5 = 0$ exakt.
+    prefix: $x =$
+    answer: \ln 5
+    loesung: $x = \ln 5$
+    erklaerung: $u^2 - 4u - 5 = (u - 5)(u + 1) = 0$, und $u = -1$ entfällt.
+  - typ: mc
+    frage: Löse $\frac{15}{e^x} - 1 = 2e^x$.
+    optionen: ['$x = \ln 2{,}5$', '$x = \ln 3$', '$x = \ln 5$', '$x = -\ln 3$']
+    richtig: 0
+    erklaerung: Mit $u = e^x$ ist $15 - u = 2u^2$, also $2u^2 + u - 15 = 0$ und $u = 2{,}5$ ($u = -3$ entfällt).
+  - typ: mc
+    frage: Löse $e^{2x^2} - e^{x^2} - 6 = 0$.
+    optionen: ['$x = \pm\sqrt{\ln 3}$', '$x = \ln 3$', '$x = \pm\ln 3$', '$x = \sqrt{3}$']
+    richtig: 0
+    erklaerung: Mit $u = e^{x^2}$ ist $u^2 - u - 6 = 0$, also $u = 3$ und $x^2 = \ln 3$.
+  - typ: zuordnen
+    frage: Ordne die Werte zu.
+    paare:
+      - ['$\ln\left(e^3\right)$', '$3$']
+      - ['$\ln 1$', '$0$']
+      - ['$e^{\ln 4}$', '$4$']
+      - ['$\ln\frac{1}{e^2}$', '$-2$']
+  - typ: reihenfolge
+    frage: So löst du eine Exponentialgleichung. Bringe die Schritte in die richtige Reihenfolge.
+    schritte:
+      - Die Potenz zur Basis $e$ auf einer Seite isolieren
+      - Beide Seiten logarithmieren
+      - $\ln\left(e^{\ldots}\right) = \ldots$ anwenden
+      - Nach $x$ auflösen und gegebenenfalls runden
+  - typ: fehler
+    frage: Löse $3 + 2e^{3-4a} = 9$. Wo ist der Fehler?
+    schritte:
+      - $2e^{3-4a} = 6$
+      - $e^{3-4a} = 3$
+      - $3 - 4a = \ln 3$
+      - $a = \frac{3 + \ln 3}{4}$
+    fehler: 3
+    erklaerung: Aus $-4a = \ln 3 - 3$ folgt $a = \frac{3 - \ln 3}{4} \approx 0{,}475$.
+  - typ: luecke
+    frage: Ergänze zur Substitution.
+    text: Bei $e^{2x} - 4e^x - 5 = 0$ setzt man $u =$ {0}. Die Lösung $u = -1$ {1}, weil $e^x$ immer positiv ist.
+    luecken:
+      - { optionen: ['$e^x$', '$e^{2x}$', '$x$'], richtig: 0 }
+      - { optionen: [entfällt, liefert eine weitere Lösung], richtig: 0 }
+  - typ: eingabe
+    frage: Löse $2 \cdot e^{3x-1} = e^{-x}$ exakt.
+    prefix: $x =$
+    answer: \frac{1}{4}(1-\ln 2)
+    loesung: $x = \frac{1}{4}(1 - \ln 2) \approx 0{,}077$
+    erklaerung: $e^{4x-1} = \frac{1}{2}$, also $4x - 1 = -\ln 2$.
+  - typ: aufdecken
+    frage: Löse $e^x - 9e^{-x} = 0$.
+    loesung: Mit $e^x$ multiplizieren ergibt $e^{2x} = 9$, also $2x = \ln 9$ und $x = \ln 3$.
+
+uebungen:
+  - level: schwer
+    quelle: Buch S. 48/6
+    aufgabe: Bestimme die Extrempunkte von $f(x) = -e^{-3x} + e^{-x}$.
+    ansatz: $e^{-x}$ ausklammern, dann logarithmieren.
+    rechnung: |
+      $f'(x) = 3e^{-3x} - e^{-x} = e^{-x}\left(3e^{-2x} - 1\right) = 0 \Rightarrow e^{-2x} = \frac{1}{3} \Rightarrow -2x = -\ln 3 \Rightarrow x = \frac{1}{2}\ln 3$.
+
+      $f''(x) = -9e^{-3x} + e^{-x}$ und $f''\left(\frac{1}{2}\ln 3\right) = -9 \cdot 3^{-\frac{3}{2}} + 3^{-\frac{1}{2}} = -2 \cdot 3^{-\frac{1}{2}} < 0$.
+
+      $f\left(\frac{1}{2}\ln 3\right) = -3^{-\frac{3}{2}} + 3^{-\frac{1}{2}} = \frac{2}{3} \cdot 3^{-\frac{1}{2}}$.
+    ergebnis: Hochpunkt $\left(\frac{1}{2}\ln 3 \;\middle|\; \frac{2}{3\sqrt{3}}\right)$
+  - level: schwer
+    quelle: Buch S. 48/11
+    aufgabe: Löse durch Substitution. a) $e^{2x^2} - e^{x^2} - 6 = 0$, b) $\frac{15}{e^x} - 1 = 2e^x$.
+    ansatz: a) $u = e^{x^2}$. b) $u = e^x$ und mit $u$ multiplizieren.
+    rechnung: >-
+      a) $u^2 - u - 6 = 0 \Rightarrow u = 3$ ($u = -2$ entfällt), also $x^2 = \ln 3$.
+      b) $\frac{15}{u} - 1 = 2u \Rightarrow 2u^2 + u - 15 = 0 \Rightarrow u = 2{,}5$ ($u = -3$ entfällt).
+    ergebnis: a) $x = \pm\sqrt{\ln 3} \approx \pm 1{,}048$. b) $x = \ln 2{,}5 \approx 0{,}916$.
+  - level: mittel
+    quelle: Buch S. 48/6
+    aufgabe: Bestimme die Extrempunkte. a) $f(x) = (x^2 - 3)e^x$, b) $f(x) = e^x + e^{-x}$.
+    ansatz: Produktregel bzw. Kettenregel, dann $f'(x) = 0$.
+    rechnung: >-
+      a) $f'(x) = e^x(x^2 + 2x - 3) = e^x(x - 1)(x + 3)$, $f''(x) = e^x(x^2 + 4x - 1)$, $f''(1) = 4e > 0$, $f''(-3) = -4e^{-3} < 0$.
+      b) $f'(x) = e^x - e^{-x} = 0 \Rightarrow x = 0$, $f''(0) = 2 > 0$.
+    ergebnis: a) Tiefpunkt $(1 \mid -2e)$, Hochpunkt $\left(-3 \;\middle|\; 6e^{-3}\right)$. b) Tiefpunkt $(0 \mid 2)$.
+  - level: mittel
+    quelle: Buch S. 48/4
+    aufgabe: Löse exakt und auf drei Dezimalen. a) $2e^{6-3z} = 10$, b) $3 + 2e^{3-4a} = 9$, c) $4e^{-x} = 10$.
+    ansatz: e-Potenz isolieren, logarithmieren.
+    rechnung: a) $e^{6-3z} = 5$. b) $e^{3-4a} = 3$. c) $e^{-x} = 2{,}5$.
+    ergebnis: a) $z = \frac{6 - \ln 5}{3} \approx 1{,}464$. b) $a = \frac{3 - \ln 3}{4} \approx 0{,}475$. c) $x = -\ln 2{,}5 \approx -0{,}916$.
+  - level: leicht
+    quelle: Buch S. 48/2
+    aufgabe: Löse. a) $e^{-4z} = \frac{1}{e^2}$, b) $e^{5a-8} = 1$, c) $e^{x-1} = \sqrt{e}$.
+    ansatz: Beide Seiten als Potenz von $e$ schreiben und Exponenten vergleichen.
+    rechnung: a) $-4z = -2$. b) $5a - 8 = 0$. c) $x - 1 = \frac{1}{2}$.
+    ergebnis: a) $z = \frac{1}{2}$. b) $a = \frac{8}{5}$. c) $x = \frac{3}{2}$.
+  - level: leicht
+    quelle: Buch S. 48/1
+    aufgabe: Vereinfache $\ln\left(e^3\right)$, $\ln\frac{1}{e^2}$, $e^{\ln 4}$, $e^{4 \cdot \ln 2}$ und $\ln\left(e \cdot e^x\right)$.
+    ansatz: $\ln$ und $e$ heben sich auf.
+    rechnung: $e^{4\ln 2} = e^{\ln 16}$ und $\ln\left(e^{1+x}\right) = 1 + x$.
+    ergebnis: $3$; $-2$; $4$; $16$; $x + 1$

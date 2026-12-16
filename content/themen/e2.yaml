@@ -1,0 +1,114 @@
+# Exkurs: Einheitskreis und Bogenmaß
+
+schaubilder:
+  - titel: Einheitskreis mit $\sin\alpha$ (rot) und $\cos\alpha$ (grün)
+    type: circle
+    xr: [-1, 1]
+    yr: [-1, 1]
+    params:
+      - { name: alpha, min: 0, max: 360, step: 15, value: 60 }
+    info: α = {alpha}° entspricht x = {alpha*pi/180} im Bogenmaß. sin α = {sin(alpha*pi/180)}, cos α = {cos(alpha*pi/180)}.
+
+karten:
+  - frage: Was sind $\sin\alpha$ und $\cos\alpha$ am Einheitskreis?
+    antwort: Für $P(\cos\alpha \mid \sin\alpha)$ ist $\cos\alpha$ die $x$-Koordinate und $\sin\alpha$ die $y$-Koordinate.
+  - frage: Wie rechnet man Grad in Bogenmaß um?
+    antwort: $x = \alpha \cdot \frac{\pi}{180^\circ}$. Beispiel $135^\circ = \frac{3\pi}{4}$.
+  - frage: $\sin 30^\circ$, $\sin 45^\circ$, $\sin 60^\circ$?
+    antwort: $\frac{1}{2}$, $\frac{1}{2}\sqrt{2}$, $\frac{1}{2}\sqrt{3}$
+  - frage: Alle $x$ mit $\cos x = 1$?
+    antwort: $x = n \cdot 2\pi$ mit $n \in \mathbb{Z}$.
+  - frage: Alle $x$ mit $\cos x = 0$?
+    antwort: $x = \left(n + \frac{1}{2}\right) \cdot \pi$ mit $n \in \mathbb{Z}$.
+  - frage: $210^\circ$ im Bogenmaß?
+    antwort: $\frac{7\pi}{6}$
+  - frage: Lösungen von $\sin x = \frac{1}{2}$ in $[0; 2\pi]$?
+    antwort: $x = \frac{\pi}{6}$ und $x = \frac{5\pi}{6}$.
+
+quiz:
+  - typ: mc
+    frage: $120^\circ$ im Bogenmaß?
+    optionen: ['$\frac{\pi}{3}$', '$\frac{2\pi}{3}$', '$\frac{3\pi}{4}$', '$\frac{5\pi}{6}$']
+    richtig: 1
+    erklaerung: $120 \cdot \frac{\pi}{180} = \frac{2\pi}{3}$.
+  - typ: mc
+    frage: Wie groß ist $\sin\frac{\pi}{3}$?
+    optionen: ['$\frac{1}{2}$', '$\frac{1}{2}\sqrt{2}$', '$\frac{1}{2}\sqrt{3}$', '$1$']
+    richtig: 2
+    erklaerung: $\sin 60^\circ = \frac{1}{2}\sqrt{3}$.
+  - typ: eingabe
+    frage: Berechne $\cos\pi$.
+    answer: '-1'
+    loesung: $\cos\pi = -1$
+    erklaerung: Der Punkt auf dem Einheitskreis ist $(-1 \mid 0)$.
+  - typ: mc
+    frage: Lösungen von $\sin x = -\frac{1}{2}$ in $[0; 2\pi]$?
+    optionen:
+      - $\frac{7\pi}{6}$ und $\frac{11\pi}{6}$
+      - $\frac{\pi}{6}$ und $\frac{5\pi}{6}$
+      - $\frac{5\pi}{6}$ und $\frac{7\pi}{6}$
+      - $\frac{4\pi}{3}$ und $\frac{5\pi}{3}$
+    richtig: 0
+    erklaerung: Der Sinus ist im 3. und 4. Quadranten negativ.
+  - typ: mc
+    frage: Welcher Taschenrechner-Modus für $\sin 2$, wenn $2$ im Bogenmaß gemeint ist?
+    optionen: [DEG, RAD]
+    richtig: 1
+    erklaerung: RAD steht für Bogenmaß.
+  - typ: zuordnen
+    frage: Ordne Gradmaß und Bogenmaß zu.
+    paare:
+      - ['$30^\circ$', '$\frac{\pi}{6}$']
+      - ['$45^\circ$', '$\frac{\pi}{4}$']
+      - ['$135^\circ$', '$\frac{3\pi}{4}$']
+      - ['$270^\circ$', '$\frac{3\pi}{2}$']
+    erklaerung: Immer mit $\frac{\pi}{180^\circ}$ multiplizieren.
+  - typ: luecke
+    frage: Ergänze.
+    text: Am Einheitskreis ist $\sin\alpha$ die {0}-Koordinate und $\cos\alpha$ die {1}-Koordinate. Im 2. Quadranten ist der Kosinus {2}.
+    luecken:
+      - { optionen: [x, y], richtig: 1 }
+      - { optionen: [x, y], richtig: 0 }
+      - { optionen: [positiv, negativ], richtig: 1 }
+  - typ: eingabe
+    frage: Rechne $210^\circ$ ins Bogenmaß um.
+    prefix: $x =$
+    answer: \frac{7\pi}{6}
+    loesung: $x = \frac{7\pi}{6}$
+    erklaerung: $210 \cdot \frac{\pi}{180} = \frac{7\pi}{6}$.
+  - typ: eingabe
+    frage: Berechne $\cos\frac{\pi}{3}$.
+    answer: \frac{1}{2}
+    loesung: $\frac{1}{2}$
+    erklaerung: $\cos 60^\circ = \frac{1}{2}$.
+  - typ: fehler
+    frage: Gesucht sind alle Lösungen von $\sin x = \frac{1}{2}$ in $[0; 2\pi]$. Wo ist der Fehler?
+    schritte:
+      - $\sin\frac{\pi}{6} = \frac{1}{2}$, also $x_1 = \frac{\pi}{6}$
+      - Die zweite Lösung ist $x_2 = \pi + \frac{\pi}{6} = \frac{7\pi}{6}$
+      - Weitere Lösungen gibt es in $[0; 2\pi]$ nicht
+    fehler: 1
+    erklaerung: Der Sinus ist im 2. Quadranten positiv, also $x_2 = \pi - \frac{\pi}{6} = \frac{5\pi}{6}$.
+  - typ: aufdecken
+    frage: Gib alle Lösungen von $\sin x = 1$ an.
+    loesung: $x = \frac{\pi}{2} + n \cdot 2\pi$ mit $n \in \mathbb{Z}$.
+
+uebungen:
+  - level: mittel
+    quelle: Übung
+    aufgabe: Löse $\cos x = -\frac{1}{2}\sqrt{2}$ im Intervall $[0; 2\pi]$.
+    ansatz: $\cos\frac{\pi}{4} = \frac{1}{2}\sqrt{2}$. Der Kosinus ist im 2. und 3. Quadranten negativ.
+    rechnung: $x_1 = \pi - \frac{\pi}{4}$ und $x_2 = \pi + \frac{\pi}{4}$.
+    ergebnis: $x = \frac{3\pi}{4}$ oder $x = \frac{5\pi}{4}$
+  - level: leicht
+    quelle: Übung
+    aufgabe: Rechne $210^\circ$ und $135^\circ$ ins Bogenmaß um.
+    ansatz: Mit $\frac{\pi}{180^\circ}$ multiplizieren.
+    rechnung: $210 \cdot \frac{\pi}{180} = \frac{7\pi}{6}$ und $135 \cdot \frac{\pi}{180} = \frac{3\pi}{4}$.
+    ergebnis: $\frac{7\pi}{6}$ und $\frac{3\pi}{4}$
+  - level: leicht
+    quelle: Lernzettel
+    aufgabe: Löse $\sin x = \frac{1}{2}$ in $[0; 2\pi]$.
+    ansatz: Wert aus der Tabelle, zweite Lösung im 2. Quadranten.
+    rechnung: $x_1 = \frac{\pi}{6}$, $x_2 = \pi - \frac{\pi}{6}$.
+    ergebnis: $x = \frac{\pi}{6}$ oder $x = \frac{5\pi}{6}$

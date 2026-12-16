@@ -1,0 +1,144 @@
+# I.5 Verkettung von Funktionen
+
+schaubilder:
+  - titel: $u(x) = \sqrt{x}$ und $v(x) = x - c$, also $(u \circ v)(x) = \sqrt{x - c}$
+    xr: [-4, 12]
+    yr: [-1, 5]
+    params:
+      - { name: c, min: -3, max: 6, step: 0.5, value: 4 }
+    fns:
+      - { f: "sqrt(x)", color: muted, dash: true, label: '$u(x) = \sqrt{x}$' }
+      - { f: "sqrt(x - c)", color: ink, label: '$u \circ v$' }
+    pts:
+      - { x: "c", y: "0", color: red, label: "Beginn von D" }
+    info: Für <i>c</i> = {c} beginnt die Definitionsmenge bei x = {c}, weil v(x) = x − c nicht negativ sein darf.
+
+karten:
+  - frage: $u(x) = 3x$ und $v(x) = x - 1$. Bilde $u \circ v$ und $v \circ u$.
+    antwort: $u(v(x)) = 3x - 3$ und $v(u(x)) = 3x - 1$, jeweils $D = \mathbb{R}$.
+    quelle: Buch S. 22/1
+  - frage: $u(x) = \frac{2}{x}$ und $v(x) = x + 5$. Bilde $u \circ v$ und $v \circ u$ mit Definitionsmenge.
+    antwort: $u \circ v = \frac{2}{x + 5}$ mit $D = \mathbb{R}\setminus\{-5\}$ und $v \circ u = \frac{2}{x} + 5$ mit $D = \mathbb{R}\setminus\{0\}$.
+    quelle: Buch S. 22/1
+  - frage: $u(x) = \cos x$ und $v(x) = 4 - x$. Bilde $u \circ v$ und $v \circ u$.
+    antwort: $\cos(4 - x)$ und $4 - \cos x$, jeweils $D = \mathbb{R}$.
+    quelle: Buch S. 22/1
+  - frage: $u(x) = x^2 + x$ und $v(x) = x - 2$. Bilde $u \circ v$, $v \circ u$ und gib $W_u$ an.
+    antwort: $u \circ v = x^2 - 3x + 2$, $v \circ u = x^2 + x - 2$, $W_u = \left[-\frac{1}{4}; \infty\right[$.
+    quelle: Buch S. 22/1
+  - frage: $u(x) = \frac{1}{5}x^2 + x$ und $v(x) = -7x$. Bilde $u \circ v$, $v \circ u$ und gib $W_u$ an.
+    antwort: $u \circ v = 9{,}8x^2 - 7x$, $v \circ u = -1{,}4x^2 - 7x$, $W_u = [-1{,}25; \infty[$.
+    quelle: Buch S. 22/1
+  - frage: $u(x) = \frac{1}{x + 1}$ und $v(x) = \cos x + 1$. Bilde $u \circ v$, $v \circ u$ und gib $W_v$ an.
+    antwort: >-
+      $u \circ v = \frac{1}{\cos x + 2}$ mit $D = \mathbb{R}$, $v \circ u = \cos\frac{1}{x + 1} + 1$ mit
+      $D = \mathbb{R}\setminus\{-1\}$, $W_v = [0; 2]$.
+    quelle: Buch S. 22/1
+  - frage: $u(x) = 1 - 3x$ und $v(x) = 1 + 2x^2$. Berechne $u(u(0))$, $v(u(0))$ und $u(v(1))$.
+    antwort: $-2$, $3$ und $-8$
+    quelle: Buch S. 23/3
+  - frage: $u(x) = 1 - 3x$ und $v(x) = 1 + 2x^2$. Berechne $v(v(2))$, $u(v(3))$, $v(u(3))$ und $u(u(-2))$.
+    antwort: $163$, $-56$, $129$ und $-20$
+    quelle: Buch S. 23/3
+  - frage: $v(x) = \sin x$ und $u(x) = \frac{1}{x}$. Definitionsmenge von $u \circ v$?
+    antwort: $(u \circ v)(x) = \frac{1}{\sin x}$, also $D = \mathbb{R}\setminus\{n\pi \mid n \in \mathbb{Z}\}$.
+    quelle: Schulheft
+
+quiz:
+  - typ: mc
+    frage: Was bedeutet $(u \circ v)(x)$?
+    optionen: ['$v(u(x))$', '$u(v(x))$', '$u(x) \cdot v(x)$', '$u(x) + v(x)$']
+    richtig: 1
+    erklaerung: Erst $v$, dann $u$.
+  - typ: eingabe
+    frage: $u(x) = 1 - 3x$ und $v(x) = 1 + 2x^2$. Berechne $v(u(3))$.
+    answer: '129'
+    loesung: '$129$'
+    erklaerung: $u(3) = -8$ und $v(-8) = 1 + 128$.
+  - typ: eingabe
+    frage: $u(x) = 1 - 3x$. Berechne $u(u(-2))$.
+    answer: '-20'
+    loesung: $-20$
+    erklaerung: $u(-2) = 7$ und $u(7) = -20$.
+  - typ: mc
+    frage: $u(x) = \frac{2}{x}$ und $v(x) = x + 5$. Definitionsmenge von $u \circ v$?
+    optionen: ['$\mathbb{R}$', '$\mathbb{R}\setminus\{0\}$', '$\mathbb{R}\setminus\{-5\}$', '$\mathbb{R}\setminus\{5\}$']
+    richtig: 2
+    erklaerung: $u(v(x)) = \frac{2}{x + 5}$.
+  - typ: mc
+    frage: Wertemenge von $v(x) = \cos x + 1$?
+    optionen: ['$[-1; 1]$', '$[0; 2]$', '$[0; 1]$', '$\mathbb{R}$']
+    richtig: 1
+    erklaerung: $\cos x \in [-1; 1]$, dazu $+1$.
+  - typ: mc
+    frage: Wertemenge von $u(x) = \frac{1}{5}x^2 + x$?
+    optionen: ['$[-2{,}5; \infty[$', '$[-1{,}25; \infty[$', '$[0; \infty[$', '$\mathbb{R}$']
+    richtig: 1
+    erklaerung: Scheitel bei $x = -2{,}5$ mit $u(-2{,}5) = 1{,}25 - 2{,}5 = -1{,}25$.
+  - typ: zuordnen
+    frage: Ordne jeder Verkettung ihre innere Funktion zu.
+    paare:
+      - ['$\sin(2x)$', '$2x$']
+      - ['$(3x + 1)^5$', '$3x + 1$']
+      - ['$\sqrt{x^2 + 1}$', '$x^2 + 1$']
+      - ['$\cos(x^3)$', '$x^3$']
+    erklaerung: Die innere Funktion wird zuerst berechnet.
+  - typ: eingabe
+    frage: $u(x) = x^2$ und $v(x) = x + 3$. Gib $(u \circ v)(x)$ an.
+    prefix: $(u \circ v)(x) =$
+    answer: (x+3)^2
+    vars: [x]
+    loesung: $(x + 3)^2 = x^2 + 6x + 9$
+    erklaerung: $v(x)$ in $u$ einsetzen.
+  - typ: luecke
+    frage: Ergänze.
+    text: Bei $(u \circ v)(x) = u(v(x))$ wird zuerst {0} angewendet, danach {1}. Man nennt $v$ die {2} Funktion.
+    luecken:
+      - { optionen: ['$u$', '$v$'], richtig: 1 }
+      - { optionen: ['$u$', '$v$'], richtig: 0 }
+      - { optionen: [innere, äußere], richtig: 0 }
+  - typ: fehler
+    frage: $u(x) = \sqrt{x}$ und $v(x) = x - 4$. Wo ist der Fehler bei der Definitionsmenge von $u \circ v$?
+    schritte:
+      - $(u \circ v)(x) = \sqrt{x - 4}$
+      - Unter der Wurzel darf nichts Negatives stehen, also $x - 4 \geq 0$
+      - Damit ist $D = [-4; \infty[$
+    fehler: 2
+    erklaerung: Aus $x - 4 \geq 0$ folgt $x \geq 4$, also $D = [4; \infty[$.
+  - typ: eingabe
+    frage: $u(x) = 1 - 3x$ und $v(x) = 1 + 2x^2$. Berechne $(v \circ u)(2)$.
+    answer: '51'
+    loesung: '$51$'
+    erklaerung: $u(2) = -5$ und $v(-5) = 1 + 50 = 51$.
+  - typ: aufdecken
+    frage: $v(x) = \sin x$ und $u(x) = \frac{1}{x}$. Bilde $u \circ v$ und $v \circ u$ und gib jeweils die Definitionsmenge an.
+    loesung: >-
+      $(u \circ v)(x) = \frac{1}{\sin x}$ mit $D = \mathbb{R}\setminus\{n\pi \mid n \in \mathbb{Z}\}$ und
+      $(v \circ u)(x) = \sin\frac{1}{x}$ mit $D = \mathbb{R}\setminus\{0\}$.
+
+uebungen:
+  - level: schwer
+    quelle: Buch S. 22/1f
+    aufgabe: $u(x) = \frac{1}{x + 1}$ und $v(x) = \cos x + 1$. Gib $D$ und $W$ beider Funktionen an, bilde $u \circ v$ und $v \circ u$ und bestimme deren Definitionsmengen.
+    ansatz: Prüfen, ob $W_v$ den Wert $-1$ enthält, der in $u$ verboten ist.
+    rechnung: |
+      $D_u = \mathbb{R}\setminus\{-1\}$, $W_u = \mathbb{R}\setminus\{0\}$, $D_v = \mathbb{R}$, $W_v = [0; 2]$.
+
+      $u \circ v = \frac{1}{\cos x + 2}$. $W_v \subseteq D_u$, denn $-1 \notin [0; 2]$.
+
+      $v \circ u = \cos\frac{1}{x + 1} + 1$.
+    ergebnis: $D_{u \circ v} = \mathbb{R}$ und $D_{v \circ u} = \mathbb{R}\setminus\{-1\}$.
+  - level: mittel
+    quelle: Buch S. 23/3
+    aufgabe: $u(x) = 1 - 3x$ und $v(x) = 1 + 2x^2$. Berechne $v(v(2))$, $(u \circ v)(3)$, $(v \circ u)(3)$, $(u \circ u)(-2)$ und $(u \circ v \circ v)(1)$.
+    ansatz: Immer von innen nach außen rechnen.
+    rechnung: >-
+      $v(2) = 9$, $v(9) = 163$. $v(3) = 19$, $u(19) = -56$. $u(3) = -8$, $v(-8) = 129$.
+      $u(-2) = 7$, $u(7) = -20$. $v(1) = 3$, $v(3) = 19$, $u(19) = -56$.
+    ergebnis: $163$; $-56$; $129$; $-20$; $-56$
+  - level: leicht
+    quelle: Buch S. 22/1
+    aufgabe: $u(x) = x^2 + x$ und $v(x) = x - 2$. Bilde $u \circ v$ und $v \circ u$.
+    ansatz: $v(x)$ in $u$ einsetzen und umgekehrt.
+    rechnung: $u(v(x)) = (x - 2)^2 + (x - 2)$ und $v(u(x)) = x^2 + x - 2$.
+    ergebnis: $u \circ v = x^2 - 3x + 2$ und $v \circ u = x^2 + x - 2$.

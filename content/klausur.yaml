@@ -1,0 +1,332 @@
+# Aufgabenpool für den Klausurmodus.
+# niveau: 1 = Test-Niveau, 2 = Klausur-Niveau (schwerer). minuten: geschätzte Bearbeitungszeit.
+# themen: IDs aus kapitel.yaml. Für "Test-Stoff" zählen nur e1, i1, i2, e2, i3, i4.
+
+aufgaben:
+  - id: K1
+    themen: [e1, i1]
+    niveau: 2
+    minuten: 16
+    einleitung: Gegeben ist die Schar $f_k$ mit $f_k(x) = k x^4 - x^2$, $k \in \mathbb{R}$, $k > 0$.
+    teile:
+      - aufgabe: Bestimme die Nullstellen von $f_k$ und gib ihre Vielfachheit an.
+        be: 3
+        loesung: $x^2(kx^2 - 1) = 0$, also $x = 0$ (doppelt) und $x = \pm\sqrt{\frac{1}{k}}$ (jeweils einfach).
+      - aufgabe: Bestimme Lage und Art der Extrempunkte.
+        be: 5
+        loesung: >-
+          $f_k'(x) = 2x(2kx^2 - 1)$, also $x = 0$ und $x = \pm\sqrt{\frac{1}{2k}}$. $f_k''(x) = 12kx^2 - 2$.
+          $f_k''(0) = -2$, also Hochpunkt $(0 \mid 0)$. $f_k''\left(\pm\sqrt{\frac{1}{2k}}\right) = 4 > 0$, also Tiefpunkte
+          $\left(\pm\sqrt{\frac{1}{2k}} \;\middle|\; -\frac{1}{4k}\right)$.
+      - aufgabe: Bestimme die Wendepunkte.
+        be: 4
+        loesung: $f_k''(x) = 0 \Rightarrow x = \pm\sqrt{\frac{1}{6k}}$, $f_k'''(x) = 24kx \neq 0$. Wendepunkte $\left(\pm\sqrt{\frac{1}{6k}} \;\middle|\; -\frac{5}{36k}\right)$.
+      - aufgabe: Bestimme die Gleichung der Ortskurve, auf der alle Tiefpunkte liegen.
+        be: 3
+        loesung: $x^2 = \frac{1}{2k} \Rightarrow k = \frac{1}{2x^2} \Rightarrow y = -\frac{1}{4k} = -\frac{1}{2}x^2$ ($x \neq 0$).
+
+  - id: K2
+    themen: [e1]
+    niveau: 1
+    minuten: 14
+    einleitung: Gegeben ist die Funktion $f$ mit $f(x) = -x^4 + 2x^3$, $x \in \mathbb{R}$.
+    teile:
+      - aufgabe: Bestimme die Nullstellen von $f$, $f'$ und $f''$ mit Vielfachheit.
+        be: 4
+        loesung: >-
+          $f(x) = -x^3(x - 2)$: $0$ (dreifach), $2$. $f'(x) = -2x^2(2x - 3)$: $0$ (doppelt), $\frac{3}{2}$.
+          $f''(x) = -12x(x - 1)$: $0$ und $1$.
+      - aufgabe: Gib die Koordinaten der zugehörigen Punkte an und ordne zu, ob es sich um Extrempunkt, Schnittpunkt mit der $x$-Achse, Terrassenpunkt oder Wendepunkt handelt.
+        be: 4
+        loesung: >-
+          $(0 \mid 0)$: Schnittpunkt mit der $x$-Achse, Terrassenpunkt und Wendepunkt. $(2 \mid 0)$: Schnittpunkt mit der $x$-Achse.
+          $\left(\frac{3}{2} \;\middle|\; \frac{27}{16}\right)$: Hochpunkt. $(1 \mid 1)$: Wendepunkt.
+      - aufgabe: Beschreibe, wie der Graph von $g(x) = 3 \cdot f(2x)$ aus $G_f$ hervorgeht, und gib den Hochpunkt von $G_g$ an.
+        be: 3
+        loesung: Streckung in $x$-Richtung mit Faktor $\frac{1}{2}$ und in $y$-Richtung mit Faktor $3$. Hochpunkt $\left(\frac{3}{4} \;\middle|\; \frac{81}{16}\right)$.
+
+  - id: K3
+    themen: [i1]
+    niveau: 1
+    minuten: 12
+    einleitung: Gegeben sind $p_k(x) = k x^2 - 4x - 3$ ($k \neq 0$) und $f_t(x) = t^2 x - t x^2$ ($t > 0$).
+    teile:
+      - aufgabe: Bestimme $k$ so, dass der Punkt $P(2 \mid -3)$ auf dem Graphen von $p_k$ liegt.
+        be: 2
+        loesung: $4k - 8 - 3 = -3$, also $k = 2$.
+      - aufgabe: Für welche Werte von $k$ hat $p_k$ keine Nullstelle?
+        be: 3
+        loesung: Diskriminante $16 + 12k < 0$, also $k < -\frac{4}{3}$.
+      - aufgabe: Bestimme den Extrempunkt von $f_t$ und die Ortskurve der Extrempunkte.
+        be: 5
+        loesung: >-
+          $f_t'(x) = t^2 - 2tx = 0 \Rightarrow x = \frac{t}{2}$, $f_t''(x) = -2t < 0$, also Hochpunkt $\left(\frac{t}{2} \;\middle|\; \frac{t^3}{4}\right)$.
+          Mit $t = 2x$ folgt $y = 2x^3$.
+
+  - id: K4
+    themen: [i1]
+    niveau: 2
+    minuten: 12
+    einleitung: Gegeben ist die Schar $g_a(x) = a x^3 - x$, $a \in \mathbb{R}\setminus\{0\}$.
+    teile:
+      - aufgabe: Bestimme die Nullstellen in Abhängigkeit von $a$.
+        be: 3
+        loesung: $x(ax^2 - 1) = 0$, also $x = 0$; für $a > 0$ zusätzlich $x = \pm\sqrt{\frac{1}{a}}$, für $a < 0$ keine weiteren.
+      - aufgabe: Bestimme die Extrempunkte (Fallunterscheidung).
+        be: 5
+        loesung: >-
+          $g_a'(x) = 3ax^2 - 1$. Für $a > 0$: $x = \pm\sqrt{\frac{1}{3a}}$ und $g_a''(x) = 6ax$, also Tiefpunkt
+          $\left(\sqrt{\frac{1}{3a}} \;\middle|\; -\frac{2}{3\sqrt{3a}}\right)$ und Hochpunkt $\left(-\sqrt{\frac{1}{3a}} \;\middle|\; \frac{2}{3\sqrt{3a}}\right)$.
+          Für $a < 0$ keine Extrempunkte.
+      - aufgabe: Zeige, dass alle Graphen denselben Wendepunkt haben.
+        be: 2
+        loesung: $g_a''(x) = 6ax = 0 \Rightarrow x = 0$ und $g_a'''(x) = 6a \neq 0$, also Wendepunkt $(0 \mid 0)$ für alle $a$.
+
+  - id: K5
+    themen: [i2]
+    niveau: 1
+    minuten: 10
+    einleitung: Gegeben ist $f(x) = (x + 2)(x - 1)^2$.
+    teile:
+      - aufgabe: Bestimme die Stammfunktion $F$ von $f$ mit $F(-2) = -4$.
+        be: 4
+        loesung: $f(x) = x^3 - 3x + 2$, $F(x) = \frac{1}{4}x^4 - \frac{3}{2}x^2 + 2x + c$ und $4 - 6 - 4 + c = -4$, also $c = 2$.
+      - aufgabe: Begründe ohne Rechnung, welche besonderen Punkte $G_F$ an den Stellen $x = -2$ und $x = 1$ hat.
+        be: 3
+        loesung: >-
+          $x = -2$ ist Nullstelle von $f$ mit Vorzeichenwechsel von $-$ nach $+$, also Tiefpunkt von $F$.
+          $x = 1$ ist doppelte Nullstelle ohne Vorzeichenwechsel, also Terrassenpunkt von $F$.
+      - aufgabe: Gib zwei verschiedene Stammfunktionen von $i(x) = \frac{\cos x - 2\sin x}{4}$ an.
+        be: 2
+        loesung: Zum Beispiel $\frac{\sin x + 2\cos x}{4} + 1$ und $\frac{\sin x + 2\cos x}{4} + 2$.
+
+  - id: K6
+    themen: [e2, i3]
+    niveau: 2
+    minuten: 14
+    einleitung: Gegeben sind $f(x) = \sin x$ und $g(x) = \cos x$.
+    teile:
+      - aufgabe: Berechne den Schnittpunkt $S$ der Graphen im Intervall $[0; \pi]$.
+        be: 2
+        loesung: $\sin x = \cos x \Rightarrow x = \frac{\pi}{4}$, $S\left(\frac{\pi}{4} \;\middle|\; \frac{1}{2}\sqrt{2}\right)$.
+      - aufgabe: Bestimme die Steigungswinkel der Tangenten an $G_f$ und $G_g$ in $S$.
+        be: 3
+        loesung: $f'\left(\frac{\pi}{4}\right) = \frac{1}{2}\sqrt{2}$, also $\alpha \approx 35{,}3^\circ$. $g'\left(\frac{\pi}{4}\right) = -\frac{1}{2}\sqrt{2}$, also $\beta \approx -35{,}3^\circ$ bzw. $144{,}7^\circ$.
+      - aufgabe: Unter welchem Winkel schneiden sich die beiden Tangenten?
+        be: 2
+        loesung: $2 \cdot 35{,}3^\circ \approx 70{,}5^\circ$
+      - aufgabe: Bestimme $x_1, x_2 \in [0; \pi]$ so, dass die Tangente an $G_f$ bei $x_1$ senkrecht auf der Tangente an $G_g$ bei $x_2$ steht.
+        be: 4
+        loesung: $\cos x_1 \cdot (-\sin x_2) = -1$, also $\cos x_1 \cdot \sin x_2 = 1$. Beide Faktoren müssen $1$ sein, also $x_1 = 0$ und $x_2 = \frac{\pi}{2}$.
+
+  - id: K7
+    themen: [i3]
+    niveau: 1
+    minuten: 10
+    einleitung: Gegeben ist $f(x) = 2\cos x + \frac{x}{3}$ im Intervall $[0; 2\pi]$.
+    teile:
+      - aufgabe: Bestimme Lage und Art der Extremstellen.
+        be: 5
+        loesung: >-
+          $f'(x) = -2\sin x + \frac{1}{3} = 0 \Rightarrow \sin x = \frac{1}{6}$, also $x_1 \approx 0{,}167$ und $x_2 = \pi - x_1 \approx 2{,}974$.
+          $f''(x) = -2\cos x$: $f''(x_1) < 0$ Maximum, $f''(x_2) > 0$ Minimum.
+      - aufgabe: Gib die Koordinaten der Extrempunkte auf drei Dezimalen an.
+        be: 2
+        loesung: Hochpunkt $(0{,}167 \mid 2{,}028)$, Tiefpunkt $(2{,}974 \mid -0{,}981)$.
+
+  - id: K8
+    themen: [i3]
+    niveau: 1
+    minuten: 10
+    einleitung: Gegeben ist $f(x) = x + 2\sin x$.
+    teile:
+      - aufgabe: Bestimme die Gleichung der Tangente an $G_f$ im Punkt $P\left(\frac{\pi}{4} \;\middle|\; f\left(\frac{\pi}{4}\right)\right)$.
+        be: 4
+        loesung: >-
+          $f\left(\frac{\pi}{4}\right) = \frac{\pi}{4} + \sqrt{2}$, $m = 1 + 2\cos\frac{\pi}{4} = 1 + \sqrt{2}$, $t = \sqrt{2}\left(1 - \frac{\pi}{4}\right)$.
+          $y = (1 + \sqrt{2})x + \sqrt{2}\left(1 - \frac{\pi}{4}\right)$.
+      - aufgabe: Bestimme die Gleichung der Normalen in $P$.
+        be: 2
+        loesung: $m_N = -\frac{1}{1 + \sqrt{2}} = 1 - \sqrt{2}$, $t = \sqrt{2}\left(1 + \frac{\pi}{4}\right)$. $y = (1 - \sqrt{2})x + \sqrt{2}\left(1 + \frac{\pi}{4}\right)$.
+      - aufgabe: Berechne den Steigungswinkel der Tangente.
+        be: 1
+        loesung: $\tan\alpha = 1 + \sqrt{2}$, also $\alpha = 67{,}5^\circ$.
+
+  - id: K9
+    themen: [i3]
+    niveau: 1
+    minuten: 10
+    einleitung: Gegeben ist $f(x) = \sin x$.
+    teile:
+      - aufgabe: Bestimme alle Punkte von $G_f$, in denen die Tangente parallel zur Geraden $y = x$ ist.
+        be: 2
+        loesung: $\cos x = 1$, also Punkte $(n \cdot 2\pi \mid 0)$ mit $n \in \mathbb{Z}$.
+      - aufgabe: Bestimme alle Punkte, in denen die Tangente parallel zur $x$-Achse ist.
+        be: 2
+        loesung: $\cos x = 0$, also Punkte $\left(\left(n + \frac{1}{2}\right)\pi \;\middle|\; \pm 1\right)$.
+      - aufgabe: Bestimme alle Punkte, in denen die Tangente parallel zur Geraden $y = \frac{1}{2}x$ ist.
+        be: 3
+        loesung: $\cos x = \frac{1}{2}$, also $x = (6n \pm 1) \cdot \frac{\pi}{3}$ und Punkte $\left((6n \pm 1) \cdot \frac{\pi}{3} \;\middle|\; \pm\frac{1}{2}\sqrt{3}\right)$.
+
+  - id: K10
+    themen: [i4]
+    niveau: 2
+    minuten: 14
+    einleitung: Gegeben ist $f(x) = 2x \cdot \sin x + (1 - x^2) \cdot \cos x$ im Intervall $[-5; 5]$.
+    teile:
+      - aufgabe: Zeige, dass $f'(x) = (1 + x^2) \cdot \sin x$ gilt.
+        be: 3
+        loesung: $f'(x) = 2\sin x + 2x\cos x - 2x\cos x - (1 - x^2)\sin x = (1 + x^2)\sin x$
+      - aufgabe: Bestimme Lage und Art aller Extrempunkte.
+        be: 5
+        loesung: >-
+          $\sin x = 0 \Rightarrow x \in \{-\pi; 0; \pi\}$. $f''(x) = 2x\sin x + (1 + x^2)\cos x$: $f''(0) = 1$, also Tiefpunkt $(0 \mid 1)$;
+          $f''(\pm\pi) = -(1 + \pi^2)$, also Hochpunkte $(\pm\pi \mid \pi^2 - 1)$.
+      - aufgabe: $h(x) = x \cdot g(x)$ mit $g(3) = 5$ und $g'(3) = 2$. Bestimme die Steigung von $G_h$ bei $x = 3$.
+        be: 2
+        loesung: $h'(3) = g(3) + 3 \cdot g'(3) = 11$
+
+  - id: K11
+    themen: [i4, i6]
+    niveau: 1
+    minuten: 12
+    einleitung: Bestimme jeweils einen Term der Ableitungsfunktion.
+    teile:
+      - aufgabe: $f(x) = (5 - 3x) \cdot \sin x$ und $g(x) = \sin x \cdot (x^3 - 17x + 1)$
+        be: 4
+        loesung: $f'(x) = -3\sin x + (5 - 3x)\cos x$ und $g'(x) = \cos x \cdot (x^3 - 17x + 1) + \sin x \cdot (3x^2 - 17)$.
+      - aufgabe: $f(x) = (x^2 + 1)^6$. Bestimme $f'$ und $f''$.
+        be: 4
+        loesung: $f'(x) = 12x(x^2 + 1)^5$ und $f''(x) = 12(x^2 + 1)^5 + 120x^2(x^2 + 1)^4$.
+      - aufgabe: $f(z) = \frac{3}{4}z - \sin(3z - 1)$ und $f_a(x) = \sin\left((ax)^2\right)$
+        be: 3
+        loesung: $f'(z) = \frac{3}{4} - 3\cos(3z - 1)$ und $f_a'(x) = 2a^2x\cos(a^2x^2)$.
+
+  - id: K12
+    themen: [i5]
+    niveau: 1
+    minuten: 10
+    einleitung: Gegeben sind $u(x) = 1 - 3x$ und $v(x) = 1 + 2x^2$ sowie $p(x) = \frac{1}{x + 1}$ und $q(x) = \cos x + 1$.
+    teile:
+      - aufgabe: Berechne $(v \circ u)(3)$ und $(u \circ u)(-2)$.
+        be: 2
+        loesung: $129$ und $-20$
+      - aufgabe: Gib die Terme von $u \circ v$ und $v \circ u$ an.
+        be: 2
+        loesung: $u \circ v = 1 - 3(1 + 2x^2) = -2 - 6x^2$ und $v \circ u = 1 + 2(1 - 3x)^2 = 18x^2 - 12x + 3$.
+      - aufgabe: Bilde $p \circ q$ und $q \circ p$ und gib jeweils die maximale Definitionsmenge an.
+        be: 4
+        loesung: >-
+          $p \circ q = \frac{1}{\cos x + 2}$ mit $D = \mathbb{R}$ ($W_q = [0; 2]$ enthält $-1$ nicht).
+          $q \circ p = \cos\frac{1}{x + 1} + 1$ mit $D = \mathbb{R}\setminus\{-1\}$.
+
+  - id: K13
+    themen: [ii1]
+    niveau: 2
+    minuten: 12
+    einleitung: Gegeben ist $f(x) = \frac{1}{2}e^x + 2$.
+    teile:
+      - aufgabe: Bestimme die Gleichungen der Tangente und der Normalen an $G_f$ im Punkt $P(0 \mid f(0))$.
+        be: 4
+        loesung: Tangente $y = 0{,}5x + 2{,}5$, Normale $y = -2x + 2{,}5$.
+      - aufgabe: Die Tangente schneidet die $x$-Achse in $Q$, die Normale in $R$. Berechne den Flächeninhalt des Dreiecks $PQR$.
+        be: 4
+        loesung: $Q(-5 \mid 0)$, $R(1{,}25 \mid 0)$, $A = \frac{1}{2} \cdot 6{,}25 \cdot 2{,}5 = 7{,}8125$ FE.
+      - aufgabe: Beschreibe, wie $G_f$ aus dem Graphen von $e^x$ entsteht, und gib die Asymptote an.
+        be: 2
+        loesung: Stauchung in $y$-Richtung mit Faktor $\frac{1}{2}$, Verschiebung um $2$ nach oben. Asymptote $y = 2$ für $x \to -\infty$.
+
+  - id: K14
+    themen: [ii1]
+    niveau: 2
+    minuten: 10
+    einleitung: Gegeben ist die Schar $f_a(x) = a \cdot e^{-x} + 3$, $a \in \mathbb{R}\setminus\{0\}$ (Abitur 2022).
+    teile:
+      - aufgabe: Zeige, dass $f_a'(0) = -a$ gilt.
+        be: 2
+        loesung: $f_a'(x) = -a \cdot e^{-x}$, also $f_a'(0) = -a$.
+      - aufgabe: Bestimme alle $a$, für die die Tangente in $(0 \mid f_a(0))$ eine positive Steigung hat und die $x$-Achse in einem Punkt mit $x$-Koordinate größer als $\frac{1}{2}$ schneidet.
+        be: 5
+        loesung: >-
+          $a < 0$. Tangente $y = -ax + a + 3$, Nullstelle $1 + \frac{3}{a} > \frac{1}{2} \Rightarrow \frac{3}{a} > -\frac{1}{2}
+          \Rightarrow 3 < -\frac{1}{2}a$, also $a < -6$.
+
+  - id: K15
+    themen: [ii1, ii2]
+    niveau: 1
+    minuten: 10
+    einleitung: Gegeben sind $f_a(x) = a \cdot e^x + 2$ ($a \neq 0$) und $g(x) = \frac{1}{2}e^x - e \cdot x^2$.
+    teile:
+      - aufgabe: Bestimme $a$ so, dass die Tangente an $G_{f_a}$ im Punkt $P(0 \mid f_a(0))$ die $x$-Achse bei $x = -1{,}5$ schneidet.
+        be: 4
+        loesung: Tangente $y = ax + a + 2$, Nullstelle $\frac{-a - 2}{a} = -1{,}5$, also $a = 4$.
+      - aufgabe: Bestimme die Tangente an $G_g$ bei $x_0 = 1$ und ihren Steigungswinkel auf eine Dezimale.
+        be: 4
+        loesung: $g(1) = -\frac{1}{2}e$, $m = -\frac{3}{2}e$, $t = e$, also $y = -\frac{3}{2}e \cdot x + e$ und $\alpha \approx -76{,}2^\circ$ bzw. $103{,}8^\circ$.
+
+  - id: K16
+    themen: [ii2]
+    niveau: 2
+    minuten: 14
+    einleitung: Gegeben ist $f(x) = x^2 \cdot e^{-x}$.
+    teile:
+      - aufgabe: Bestimme Lage und Art der Extrempunkte.
+        be: 5
+        loesung: $f'(x) = x \cdot e^{-x}(2 - x)$. Vorzeichenwechsel von $-$ nach $+$ bei $0$, von $+$ nach $-$ bei $2$. Tiefpunkt $(0 \mid 0)$, Hochpunkt $\left(2 \;\middle|\; \frac{4}{e^2}\right)$.
+      - aufgabe: Untersuche das Verhalten von $f$ für $x \to +\infty$ und $x \to -\infty$.
+        be: 2
+        loesung: Für $x \to +\infty$ gegen $0^+$ ($e^{-x}$ dominiert), für $x \to -\infty$ gegen $+\infty$.
+      - aufgabe: Gegeben ist $g(x) = x \cdot e^{-2x}$ (Abitur 2012). Bestimme den Punkt, in dem $G_g$ eine waagrechte Tangente hat.
+        be: 3
+        loesung: $g'(x) = e^{-2x}(1 - 2x)$, also $\left(\frac{1}{2} \;\middle|\; \frac{1}{2e}\right)$.
+
+  - id: K17
+    themen: [ii2]
+    niveau: 1
+    minuten: 9
+    einleitung: Gegeben ist $f(x) = e^x \cdot (2x + x^2)$ (Abitur 2014).
+    teile:
+      - aufgabe: Bestimme die Nullstellen von $f$.
+        be: 2
+        loesung: $e^x > 0$, also $x(2 + x) = 0$ und $x = 0$, $x = -2$.
+      - aufgabe: Zeige, dass $F(x) = x^2 \cdot e^x$ eine Stammfunktion von $f$ ist.
+        be: 2
+        loesung: $F'(x) = 2x \cdot e^x + x^2 \cdot e^x = e^x(2x + x^2)$
+      - aufgabe: Gib die Stammfunktion $G$ von $f$ mit $G(1) = 2e$ an.
+        be: 2
+        loesung: $G(x) = x^2 e^x + c$ und $e + c = 2e$, also $G(x) = x^2 \cdot e^x + e$.
+      - aufgabe: $f_a(x) = x \cdot e^{ax}$. Für welches $a$ ist $f_a'(2) = 0$? (Abitur 2015)
+        be: 3
+        loesung: $f_a'(x) = e^{ax}(1 + ax)$ und $1 + 2a = 0$, also $a = -\frac{1}{2}$.
+
+  - id: K18
+    themen: [ii3]
+    niveau: 2
+    minuten: 14
+    einleitung: Löse die Gleichungen exakt.
+    teile:
+      - aufgabe: $3 + 2e^{3-4a} = 9$, zusätzlich auf drei Dezimalen
+        be: 3
+        loesung: $e^{3-4a} = 3$, also $a = \frac{3 - \ln 3}{4} \approx 0{,}475$.
+      - aufgabe: $e^{2x} - 11e^x + 30 = 0$
+        be: 3
+        loesung: Mit $u = e^x$ ist $u^2 - 11u + 30 = 0$, also $u = 5$ oder $u = 6$ und $x = \ln 5$ oder $x = \ln 6$.
+      - aufgabe: $\frac{15}{e^x} - 1 = 2e^x$
+        be: 3
+        loesung: $2u^2 + u - 15 = 0$, $u = 2{,}5$ ($u = -3$ entfällt), also $x = \ln 2{,}5$.
+      - aufgabe: Bestimme den Extrempunkt von $f(x) = -e^{-3x} + e^{-x}$.
+        be: 4
+        loesung: $f'(x) = e^{-x}\left(3e^{-2x} - 1\right) = 0 \Rightarrow x = \frac{1}{2}\ln 3$, $f'' < 0$, also Hochpunkt $\left(\frac{1}{2}\ln 3 \;\middle|\; \frac{2}{3\sqrt{3}}\right)$.
+
+  - id: K19
+    themen: [ii3]
+    niveau: 1
+    minuten: 9
+    einleitung: Vereinfache bzw. löse.
+    teile:
+      - aufgabe: Vereinfache $\ln\frac{1}{e^2}$, $e^{\frac{1}{2}\ln 9}$, $\ln\left(e \cdot e^x\right)$ und $e^{2\ln x}$.
+        be: 4
+        loesung: $-2$; $3$; $x + 1$; $x^2$
+      - aufgabe: Löse $2e^{7x-3} = \sqrt{4e}$ und $e^{2b-5} = \sqrt[3]{e}$.
+        be: 4
+        loesung: $x = \frac{1}{2}$ und $b = \frac{8}{3}$.

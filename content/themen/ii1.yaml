@@ -1,0 +1,204 @@
+# II.1 Die natürliche Exponentialfunktion und ihre Ableitung
+
+schaubilder:
+  - titel: $f(x) = a \cdot e^{x - c} + d$
+    xr: [-4, 4]
+    yr: [-5, 8]
+    params:
+      - { name: a, min: -3, max: 3, step: 0.5, value: 1 }
+      - { name: c, min: -3, max: 3, step: 0.5, value: 0 }
+      - { name: d, min: -3, max: 3, step: 0.5, value: 0 }
+    asym: d
+    fns:
+      - { f: "e^x", color: muted, dash: true, label: '$e^x$' }
+      - { f: "a*e^(x - c) + d", color: ink, label: $f$ }
+    info: Asymptote y = {d}. Streckfaktor {a}, Verschiebung um {c} in x-Richtung und um {d} in y-Richtung. Bei negativem a wird an der x-Achse gespiegelt.
+  - titel: Tangente an $e^x$ im Punkt $(u \mid e^u)$
+    xr: [-3, 3]
+    yr: [-2, 9]
+    params:
+      - { name: u, min: -2, max: 2, step: 0.1, value: 1 }
+    fns:
+      - { f: "e^x", color: ink, label: '$e^x$' }
+      - { f: "e^u*(x - u + 1)", color: red, label: Tangente }
+    pts:
+      - { x: "u", y: "e^u", color: red, label: "P" }
+      - { x: "u - 1", y: "0", color: green, label: "Q" }
+    info: Die Tangente schneidet die x-Achse immer bei x = u − 1 = {u - 1}, genau eine Einheit links vom Berührpunkt.
+
+karten:
+  - frage: $e^{0{,}25}$, $e^{-3}$ und $e^{\sqrt{2}}$ auf vier Dezimalen?
+    antwort: $1{,}2840$; $0{,}0498$; $4{,}1133$
+    quelle: Buch S. 38/1
+  - frage: $e^{-\sqrt{5}}$, $e^e$ und $e^{\frac{1}{e}}$ auf vier Dezimalen?
+    antwort: $0{,}1069$; $15{,}1543$; $1{,}4447$
+    quelle: Buch S. 38/1
+  - frage: Wie entsteht der Graph von $g(x) = 2e^x - 3$ aus $G_{e^x}$?
+    antwort: Streckung in $y$-Richtung mit Faktor $2$, dann Verschiebung um $3$ nach unten.
+    quelle: Buch S. 38/5
+  - frage: Wie entsteht der Graph von $g(x) = 3e^{x-1} + 2$?
+    antwort: Verschiebung um $1$ nach rechts, Streckung mit Faktor $3$ in $y$-Richtung, Verschiebung um $2$ nach oben.
+    quelle: Buch S. 38/5
+  - frage: Wie entsteht der Graph von $g(x) = -4e^{-x+2}$?
+    antwort: >-
+      $-x + 2 = -(x - 2)$. Spiegelung an der $y$- und an der $x$-Achse, Streckung mit Faktor $4$ und
+      Verschiebung um $2$ in positive $x$-Richtung.
+    quelle: Buch S. 38/5
+  - frage: $f(x) = e^x - 2x^2$. Bestimme $f'$, $f''$ und eine Stammfunktion.
+    antwort: $f'(x) = e^x - 4x$, $f''(x) = e^x - 4$ und $F(x) = e^x - \frac{2}{3}x^3 + c$.
+    quelle: Buch S. 38/4
+  - frage: $f(x) = -\frac{1}{2}(e^x - x^4)$. Bestimme $f'$ und eine Stammfunktion.
+    antwort: $f'(x) = -\frac{1}{2}e^x + 2x^3$ und $F(x) = -\frac{1}{2}e^x + \frac{1}{10}x^5 + c$.
+    quelle: Buch S. 38/4
+  - frage: $f(x) = 2\sin x - e^x - 1$. Bestimme $f'$ und eine Stammfunktion.
+    antwort: $f'(x) = 2\cos x - e^x$ und $F(x) = -2\cos x - e^x - x + c$.
+    quelle: Buch S. 38/4
+  - frage: Wahr oder falsch? Für $x < 0$ gilt $e^x < 0$.
+    antwort: Falsch. $e^x > 0$ für alle $x$; für $x < 0$ gilt $0 < e^x < 1$.
+    quelle: Buch S. 39/10
+  - frage: Wahr oder falsch? Wegen $f''(x) = e^x > 0$ ist der Graph rechtsgekrümmt.
+    antwort: Falsch. $f'' > 0$ bedeutet linksgekrümmt.
+    quelle: Buch S. 39/10
+  - frage: Tangente an $f(x) = 4e^x$ bei $x_0 = -2$ und Steigungswinkel?
+    antwort: $m = 4e^{-2}$, $f(-2) = 4e^{-2}$, $t = 12e^{-2}$. Also $y = 4e^{-2} x + 12e^{-2}$ und $\alpha \approx 28{,}4^\circ$.
+    quelle: Buch S. 39/11
+  - frage: Tangente an $f(x) = -3e^x$ bei $x_0 = 0{,}5$ und Steigungswinkel?
+    antwort: $m = -3\sqrt{e}$, $t = -\frac{3}{2}\sqrt{e}$. Also $y = -3\sqrt{e} \cdot x - \frac{3}{2}\sqrt{e}$ und $\alpha \approx -78{,}6^\circ$ bzw. $101{,}4^\circ$.
+    quelle: Buch S. 39/11
+  - frage: Haben $f(x) = e^x + 2x$ und $g(x) = 2x - 1$ gemeinsame Punkte?
+    antwort: $e^x + 2x = 2x - 1$ führt auf $e^x = -1$. Das hat keine Lösung, also keine gemeinsamen Punkte.
+    quelle: Buch S. 40/14
+  - frage: $f_{a,b}(x) = a \cdot e^x + b$ geht durch $P(0 \mid 1)$ mit Steigung $2$. Bestimme $a$ und $b$.
+    antwort: $a + b = 1$ und $a = 2$, also $b = -1$ und $f(x) = 2e^x - 1$.
+    quelle: Buch S. 40/16
+  - frage: Normale an $f(x) = e^x$ im Punkt $(1 \mid e)$?
+    antwort: $m_N = -\frac{1}{e}$ und $t = e + \frac{1}{e}$, also $y = -\frac{1}{e}x + e + \frac{1}{e}$.
+
+quiz:
+  - typ: mc
+    frage: Welche Gleichung hat keine Lösung?
+    optionen: ['$e^x = 5$', '$e^x = 1$', '$e^x = -1$', '$e^x = 0{,}1$']
+    richtig: 2
+    erklaerung: $e^x > 0$ für alle $x$.
+  - typ: mc
+    frage: Wertemenge von $g(x) = 3 - e^x$?
+    optionen: ['$\left]-\infty; 3\right[$', '$\left]3; \infty\right[$', '$\left]0; 3\right[$', '$\mathbb{R}$']
+    richtig: 0
+    erklaerung: Spiegelung an der $x$-Achse und $3$ nach oben.
+  - typ: eingabe
+    frage: Bestimme die Tangente an $f(x) = e^x$ im Punkt $(1 \mid e)$.
+    prefix: $y =$
+    answer: e x
+    vars: [x]
+    loesung: $y = e \cdot x$
+    erklaerung: $m = e$ und $t = 0$.
+  - typ: mc
+    frage: Tangente an $f(x) = \frac{1}{2}e^x - e \cdot x^2$ bei $x_0 = 1$?
+    optionen: ['$y = -\frac{3}{2}e \cdot x + e$', '$y = -\frac{3}{2}e \cdot x - e$', '$y = \frac{3}{2}e \cdot x - 2e$', '$y = -\frac{1}{2}e \cdot x$']
+    richtig: 0
+    erklaerung: $f(1) = -\frac{1}{2}e$, $f'(1) = \frac{1}{2}e - 2e = -\frac{3}{2}e$ und $t = -\frac{1}{2}e + \frac{3}{2}e = e$.
+  - typ: mc
+    frage: Wahr oder falsch? Die Graphen von $e^x$ und $e^{-x}$ sind zueinander symmetrisch.
+    optionen: ['wahr, zur y-Achse', 'wahr, zur x-Achse', falsch]
+    richtig: 0
+    erklaerung: $e^{-x} = f(-x)$ ist die Spiegelung an der $y$-Achse.
+  - typ: mc
+    frage: $f_a(x) = a \cdot e^x + 2$. Für welches $a$ schneidet die Tangente in $P(0 \mid f_a(0))$ die $x$-Achse bei $x = -1{,}5$?
+    optionen: ['$a = 2$', '$a = 4$', '$a = -4$', '$a = 1{,}5$']
+    richtig: 1
+    erklaerung: Tangente $y = a x + a + 2$, Nullstelle $\frac{-a - 2}{a} = -1{,}5$, also $a = 4$.
+  - typ: eingabe
+    frage: Berechne $e^{-3}$ auf vier Dezimalen.
+    answer: '0.0498'
+    loesung: $e^{-3} \approx 0{,}0498$
+    erklaerung: $e^{-3} = 0{,}049787\ldots$
+  - typ: zuordnen
+    frage: Ordne jedem Term die Veränderung von $G_{e^x}$ zu.
+    paare:
+      - ['$e^x + 2$', '2 nach oben']
+      - ['$e^{x-2}$', '2 nach rechts']
+      - ['$-e^x$', 'Spiegelung an der x-Achse']
+      - ['$e^{-x}$', 'Spiegelung an der y-Achse']
+  - typ: luecke
+    frage: Ergänze die Eigenschaften der e-Funktion.
+    text: Es gilt $(e^x)' =$ {0}. Der Graph ist streng monoton {1} und {2}gekrümmt. Für $x \to -\infty$ ist {3} Asymptote.
+    luecken:
+      - { optionen: ['$e^x$', '$x e^{x-1}$', '$1$'], richtig: 0 }
+      - { optionen: [steigend, fallend], richtig: 0 }
+      - { optionen: [links, rechts], richtig: 0 }
+      - { optionen: [die x-Achse, die y-Achse, die Gerade y = 1], richtig: 0 }
+  - typ: fehler
+    frage: Tangente an $f(x) = e^x$ bei $x_0 = 1$. Wo ist der Fehler?
+    schritte:
+      - $f(1) = e$
+      - $m = f'(1) = e$
+      - $e = e \cdot 1 + t \Rightarrow t = e$
+      - Tangente $y = e x + e$
+    fehler: 2
+    erklaerung: $e = e + t$ ergibt $t = 0$. Die Tangente ist $y = e \cdot x$.
+  - typ: eingabe
+    frage: Welche Steigung hat die Normale an $f(x) = e^x$ im Punkt $(1 \mid e)$?
+    prefix: $m_N =$
+    answer: -\frac{1}{e}
+    loesung: $m_N = -\frac{1}{e}$
+    erklaerung: $m_T = e$, also $m_N = -\frac{1}{e}$.
+  - typ: eingabe
+    frage: Bestimme die Tangente an $f(x) = 4e^x$ bei $x_0 = -2$. Rechne exakt mit $e$.
+    prefix: $y =$
+    answer: 4e^{-2}x+12e^{-2}
+    vars: [x]
+    loesung: $y = 4e^{-2} x + 12e^{-2}$
+    erklaerung: $m = f(-2) = 4e^{-2}$ und $4e^{-2} = 4e^{-2} \cdot (-2) + t$, also $t = 12e^{-2}$.
+  - typ: aufdecken
+    frage: $f(x) = \frac{1}{2}e^x + 2$. Bestimme Tangente und Normale im Punkt $P(0 \mid f(0))$.
+    loesung: $f(0) = \frac{5}{2}$, $m = \frac{1}{2}$. Tangente $y = \frac{1}{2}x + \frac{5}{2}$, Normale $y = -2x + \frac{5}{2}$.
+
+uebungen:
+  - level: schwer
+    quelle: Buch S. 39/13
+    aufgabe: >-
+      $f(x) = \frac{1}{2}e^x + 2$. a) Bestimme Tangente und Normale in $P(0 \mid f(0))$.
+      b) Die Tangente schneidet die $x$-Achse in $Q$, die Normale in $R$. Berechne den Flächeninhalt des Dreiecks $PQR$.
+    ansatz: Die Grundseite $\overline{QR}$ liegt auf der $x$-Achse, die Höhe ist $f(0)$.
+    rechnung: |
+      a) $f(0) = 2{,}5$, $f'(x) = \frac{1}{2}e^x$, also $m = 0{,}5$. $m_N = -2$.
+
+      b) $0{,}5x + 2{,}5 = 0 \Rightarrow Q(-5 \mid 0)$. $-2x + 2{,}5 = 0 \Rightarrow R(1{,}25 \mid 0)$. Grundseite $6{,}25$, Höhe $2{,}5$.
+    ergebnis: a) Tangente $y = 0{,}5x + 2{,}5$, Normale $y = -2x + 2{,}5$. b) $A = \frac{1}{2} \cdot 6{,}25 \cdot 2{,}5 = 7{,}8125$ FE.
+  - level: schwer
+    quelle: Buch S. 40/17 (Abitur 2022)
+    aufgabe: >-
+      $f_a(x) = a \cdot e^{-x} + 3$ mit $a \neq 0$. a) Zeige $f_a'(0) = -a$. b) Bestimme alle $a$, für die die Tangente in
+      $(0 \mid f_a(0))$ eine positive Steigung hat und die $x$-Achse in einem Punkt schneidet, dessen $x$-Koordinate größer als $\frac{1}{2}$ ist.
+    ansatz: Positive Steigung heißt $-a > 0$. Nullstelle der Tangente berechnen.
+    rechnung: >-
+      a) $f_a'(x) = -a \cdot e^{-x}$, also $f_a'(0) = -a$.
+      b) Tangente $y = -a x + a + 3$, Nullstelle $x = \frac{a + 3}{a} = 1 + \frac{3}{a}$.
+      $1 + \frac{3}{a} > \frac{1}{2} \Rightarrow \frac{3}{a} > -\frac{1}{2}$. Mal $a$ mit $a < 0$ dreht das Zeichen: $3 < -\frac{1}{2}a$.
+    ergebnis: b) $a < -6$
+  - level: mittel
+    quelle: Buch S. 39/11
+    aufgabe: Bestimme Tangente und Steigungswinkel (eine Dezimale). a) $f(x) = \frac{1}{2}e^x - e \cdot x^2$ bei $x_0 = 1$. b) $f(x) = 4e^x - 3x^e$ bei $x_0 = 0$.
+    ansatz: $m = f'(x_0)$, exakt mit $e$ rechnen.
+    rechnung: >-
+      a) $f(1) = -\frac{1}{2}e$, $f'(x) = \frac{1}{2}e^x - 2ex$, $m = -\frac{3}{2}e$, $t = -\frac{1}{2}e + \frac{3}{2}e = e$.
+      b) $f(0) = 4$, $f'(x) = 4e^x - 3e \cdot x^{e-1}$, $m = f'(0) = 4$, $t = 4$.
+    ergebnis: a) $y = -\frac{3}{2}e \cdot x + e$, $\alpha \approx -76{,}2^\circ$ bzw. $103{,}8^\circ$. b) $y = 4x + 4$, $\alpha \approx 76{,}0^\circ$.
+  - level: mittel
+    quelle: Buch S. 40/18
+    aufgabe: Die Tangente an $G_{e^x}$ im Punkt $P(a \mid e^a)$ schneidet die $x$-Achse in $Q$. Berechne $Q$ und erkläre, wie man damit die Tangente zeichnen kann.
+    ansatz: Tangentengleichung aufstellen und $y = 0$ setzen.
+    rechnung: $y = e^a(x - a) + e^a = e^a(x - a + 1)$ und $y = 0 \Rightarrow x = a - 1$.
+    ergebnis: $Q(a - 1 \mid 0)$. Vom Fußpunkt $(a \mid 0)$ eine Einheit nach links gehen und $Q$ mit $P$ verbinden.
+  - level: leicht
+    quelle: Buch S. 38/4
+    aufgabe: Bestimme $f'$, $f''$ und eine Stammfunktion. a) $f(x) = 3x + e^x$, b) $f(x) = \frac{1}{3}e^x - \cos x$.
+    ansatz: $(e^x)' = e^x$, Stammfunktion $e^x$.
+    rechnung: a) $f'(x) = 3 + e^x$, $f''(x) = e^x$. b) $f'(x) = \frac{1}{3}e^x + \sin x$, $f''(x) = \frac{1}{3}e^x + \cos x$.
+    ergebnis: a) $F(x) = \frac{3}{2}x^2 + e^x$. b) $F(x) = \frac{1}{3}e^x - \sin x$.
+  - level: leicht
+    quelle: Buch S. 40/16
+    aufgabe: $f_{a,b}(x) = a \cdot e^x + b$. Für welche $a, b$ geht der Graph durch $P(0 \mid 1)$ und hat dort die Steigung $2$?
+    ansatz: $f(0) = 1$ und $f'(0) = 2$.
+    rechnung: $a + b = 1$ und $a = 2$.
+    ergebnis: $a = 2$, $b = -1$, also $f(x) = 2e^x - 1$.

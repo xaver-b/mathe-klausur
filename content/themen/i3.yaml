@@ -1,0 +1,201 @@
+# I.3 Ableitung von Sinus und Kosinus
+
+schaubilder:
+  - titel: $\sin x$ mit Tangente, ihre Steigung ist $\cos x_0$
+    xr: [-1.2, 7.2]
+    yr: [-1.8, 1.8]
+    params:
+      - { name: x0, min: -1, max: 7, step: 0.1, value: 1 }
+    fns:
+      - { f: "sin(x)", color: ink, label: $\sin x$ }
+      - { f: "cos(x)", color: red, dash: true, label: "$\\cos x = (\\sin x)'$" }
+      - { f: "sin(x0) + cos(x0)*(x - x0)", color: green, label: Tangente }
+    pts:
+      - { x: "x0", y: "sin(x0)", color: green, label: "P" }
+      - { x: "x0", y: "cos(x0)", color: red, label: "Steigung" }
+    info: Bei x₀ = {x0} ist die Steigung m = cos x₀ ≈ {cos(x0)}. Der rote Punkt zeigt genau diesen Wert.
+
+karten:
+  - frage: $f(x) = x^2 - \frac{1}{2}\cos x$. Bestimme $f'\left(\frac{\pi}{2}\right)$.
+    antwort: $f'(x) = 2x + \frac{1}{2}\sin x$, also $f'\left(\frac{\pi}{2}\right) = \pi + \frac{1}{2}$.
+    quelle: Buch S. 15/1
+  - frage: Leite ab, $f(x) = \frac{1}{2}(\sin x - \cos x)$.
+    antwort: $f'(x) = \frac{1}{2}(\cos x + \sin x)$
+    quelle: Buch S. 15/2
+  - frage: Leite ab, $f(x) = 3(x^2 - \cos x)$.
+    antwort: $f'(x) = 3(2x + \sin x)$
+    quelle: Buch S. 15/2
+  - frage: Leite ab, $f(x) = x^2 + \cos\pi$.
+    antwort: $f'(x) = 2x$, denn $\cos\pi = -1$ ist eine Konstante.
+    quelle: Buch S. 15/2
+  - frage: In welchen Punkten ist die Tangente an $G_{\sin}$ parallel zu $y = x$?
+    antwort: $\cos x = 1$, also $x = n \cdot 2\pi$. Punkte $(n \cdot 2\pi \mid 0)$ mit $n \in \mathbb{Z}$.
+    quelle: Buch S. 16/3
+  - frage: In welchen Punkten ist die Tangente an $G_{\sin}$ parallel zur $x$-Achse?
+    antwort: $\cos x = 0$, also $x = \left(n + \frac{1}{2}\right)\pi$. Punkte $\left(\left(n + \frac{1}{2}\right)\pi \;\middle|\; \pm 1\right)$.
+    quelle: Buch S. 16/3
+  - frage: Wo ist die Tangente an $G_{\sin}$ parallel zu $y = \frac{1}{2}x$?
+    antwort: $\cos x = \frac{1}{2}$, also $x = (6n \pm 1) \cdot \frac{\pi}{3}$. Punkte $\left((6n \pm 1) \cdot \frac{\pi}{3} \;\middle|\; \pm\frac{1}{2}\sqrt{3}\right)$.
+    quelle: Buch S. 16/3
+  - frage: Zwei verschiedene Stammfunktionen von $f(x) = 3\sin x$?
+    antwort: Zum Beispiel $-3\cos x + 4$ und $-3\cos x + 2$.
+    quelle: Buch S. 16/6
+  - frage: Stammfunktion von $h(x) = \frac{1}{2}x - \sin x$?
+    antwort: $H(x) = \frac{1}{4}x^2 + \cos x + c$
+    quelle: Buch S. 16/6
+  - frage: Stammfunktion von $i(x) = \frac{\cos x - 2\sin x}{4}$?
+    antwort: $I(x) = \frac{\sin x + 2\cos x}{4} + c$
+    quelle: Buch S. 16/6
+  - frage: Tangente an $f(x) = \sin x$ in $P(0 \mid 0)$ und Steigungswinkel?
+    antwort: $m = \cos 0 = 1$ und $t = 0$, also $y = x$ und $\alpha = 45^\circ$.
+    quelle: Buch S. 17/14
+  - frage: Tangente an $f(x) = 3\sin x$ bei $x = \frac{\pi}{3}$ und Steigungswinkel?
+    antwort: >-
+      $m = 3\cos\frac{\pi}{3} = \frac{3}{2}$ und $f\left(\frac{\pi}{3}\right) = \frac{3}{2}\sqrt{3}$, also
+      $y = \frac{3}{2}x + \frac{3}{2}\sqrt{3} - \frac{\pi}{2}$ und $\alpha \approx 56{,}3^\circ$.
+    quelle: Buch S. 17/16
+
+quiz:
+  - typ: mc
+    frage: Wie lautet $(2\cos x)'$?
+    optionen: ['$2\sin x$', '$-2\sin x$', '$-\sin x$', '$2\cos x$']
+    richtig: 1
+    erklaerung: $(\cos x)' = -\sin x$, der Faktor $2$ bleibt.
+  - typ: mc
+    frage: $f(x) = 2\cos x - 5\sin x$. Wie lautet $f'(x)$?
+    optionen: ['$-2\sin x - 5\cos x$', '$2\sin x - 5\cos x$', '$-2\sin x + 5\cos x$', '$-2\cos x - 5\sin x$']
+    richtig: 0
+    erklaerung: Summandenweise ableiten.
+  - typ: eingabe
+    frage: Bestimme die Tangente an $f(x) = \sin x$ im Punkt $P(0 \mid 0)$.
+    prefix: $y =$
+    answer: x
+    vars: [x]
+    loesung: $y = x$
+    erklaerung: $m = \cos 0 = 1$ und $t = 0$.
+  - typ: eingabe
+    frage: Die Tangente hat die Steigung $\frac{1}{2}$. Welche Steigung hat die Normale?
+    prefix: $m_N =$
+    answer: '-2'
+    loesung: $m_N = -2$
+    erklaerung: $m_N = -\frac{1}{m_T} = -\frac{1}{\frac{1}{2}} = -2$.
+  - typ: mc
+    frage: Steigungswinkel bei $m = -\frac{1}{2}\sqrt{2}$, gemessen zur positiven $x$-Achse?
+    optionen: ['$35{,}3^\circ$', '$-35{,}3^\circ$ bzw. $144{,}7^\circ$', '$45^\circ$', '$135^\circ$']
+    richtig: 1
+    erklaerung: $\arctan\left(-\frac{1}{2}\sqrt{2}\right) \approx -35{,}3^\circ$, also $180^\circ - 35{,}3^\circ = 144{,}7^\circ$.
+  - typ: mc
+    frage: Wo hat $G_{\sin}$ eine zur $x$-Achse parallele Tangente?
+    optionen: ['$x = n \cdot 2\pi$', '$x = \left(n + \frac{1}{2}\right)\pi$', '$x = n \cdot \pi$', '$x = (2n + 1) \cdot \pi$']
+    richtig: 1
+    erklaerung: Dort ist $\cos x = 0$.
+  - typ: eingabe
+    frage: $f(x) = x^2 - \frac{1}{2}\cos x$. Berechne $f'\left(\frac{\pi}{2}\right)$ exakt.
+    answer: \pi+\frac{1}{2}
+    loesung: $\pi + \frac{1}{2}$
+    erklaerung: $f'(x) = 2x + \frac{1}{2}\sin x$.
+  - typ: zuordnen
+    frage: Ordne jeder Funktion ihre Ableitung zu.
+    paare:
+      - ['$\sin x$', '$\cos x$']
+      - ['$\cos x$', '$-\sin x$']
+      - ['$-\sin x$', '$-\cos x$']
+      - ['$-\cos x$', '$\sin x$']
+    erklaerung: Das ist der Kreislauf $\sin \to \cos \to -\sin \to -\cos \to \sin$.
+  - typ: reihenfolge
+    frage: So stellst du eine Tangentengleichung auf. Bringe die Schritte in die richtige Reihenfolge.
+    schritte:
+      - $f'(x)$ bilden
+      - Steigung $m = f'(x_0)$ berechnen
+      - $f(x_0)$ berechnen
+      - $P(x_0 \mid f(x_0))$ in $y = m \cdot x + t$ einsetzen
+      - Nach $t$ auflösen und die Gleichung angeben
+  - typ: fehler
+    frage: $f(x) = x^2 - \frac{1}{2}\cos x$. Wo ist der Fehler?
+    schritte:
+      - $(x^2)' = 2x$
+      - $\left(-\frac{1}{2}\cos x\right)' = -\frac{1}{2}\sin x$
+      - $f'\left(\frac{\pi}{2}\right) = \pi - \frac{1}{2}$
+    fehler: 1
+    erklaerung: $(\cos x)' = -\sin x$, also $\left(-\frac{1}{2}\cos x\right)' = +\frac{1}{2}\sin x$ und $f'\left(\frac{\pi}{2}\right) = \pi + \frac{1}{2}$.
+  - typ: luecke
+    frage: Ergänze.
+    text: Für die Normale gilt $m_N =$ {0}. Den Steigungswinkel berechnet man mit $\tan\alpha =$ {1}, der Taschenrechner steht dabei auf {2}.
+    luecken:
+      - { optionen: ['$-\frac{1}{m_T}$', '$\frac{1}{m_T}$', '$-m_T$'], richtig: 0 }
+      - { optionen: ["$f'(x_0)$", '$f(x_0)$'], richtig: 0 }
+      - { optionen: [DEG, RAD], richtig: 0 }
+  - typ: eingabe
+    frage: $f(x) = 3\sin x$. Berechne die Steigung bei $x_0 = \frac{\pi}{3}$.
+    prefix: $m =$
+    answer: \frac{3}{2}
+    loesung: $m = \frac{3}{2}$
+    erklaerung: $f'(x) = 3\cos x$ und $\cos\frac{\pi}{3} = \frac{1}{2}$.
+  - typ: aufdecken
+    frage: Bestimme die Tangente an $f(x) = \cos x$ im Punkt $P\left(\frac{\pi}{2} \;\middle|\; f\left(\frac{\pi}{2}\right)\right)$.
+    loesung: >-
+      $f\left(\frac{\pi}{2}\right) = 0$ und $m = -\sin\frac{\pi}{2} = -1$. Aus $0 = -\frac{\pi}{2} + t$ folgt
+      $t = \frac{\pi}{2}$, also $y = -x + \frac{\pi}{2}$.
+
+uebungen:
+  - level: schwer
+    quelle: Buch S. 16/13
+    aufgabe: >-
+      $f(x) = \sin x$ und $g(x) = \cos x$. a) Berechne den Schnittpunkt $S$ der Graphen in $[0; \pi]$.
+      b) Bestimme die Steigungswinkel der Tangenten in $S$. c) Unter welchem Winkel schneiden sich die Tangenten?
+      d) Bestimme $x_1, x_2 \in [0; \pi]$, sodass die Tangente an $G_f$ bei $x_1$ senkrecht auf der Tangente an $G_g$ bei $x_2$ steht.
+    ansatz: a) $\sin x = \cos x$. b) $\tan\alpha = f'(x_S)$. d) $f'(x_1) \cdot g'(x_2) = -1$.
+    rechnung: |
+      a) $\sin x = \cos x \Rightarrow x = \frac{\pi}{4}$, $\sin\frac{\pi}{4} = \frac{1}{2}\sqrt{2}$.
+
+      b) $f'\left(\frac{\pi}{4}\right) = \frac{1}{2}\sqrt{2}$, also $\alpha \approx 35{,}3^\circ$. $g'\left(\frac{\pi}{4}\right) = -\frac{1}{2}\sqrt{2}$, also $\beta \approx -35{,}3^\circ$ bzw. $144{,}7^\circ$.
+
+      c) $35{,}3^\circ + 35{,}3^\circ = 70{,}5^\circ$ (der Winkel unter $90^\circ$).
+
+      d) $\cos x_1 \cdot (-\sin x_2) = -1 \Rightarrow \cos x_1 \cdot \sin x_2 = 1$. In $[0; \pi]$ müssen beide Faktoren $1$ sein.
+    ergebnis: a) $S\left(\frac{\pi}{4} \;\middle|\; \frac{1}{2}\sqrt{2}\right)$. b) $35{,}3^\circ$ und $144{,}7^\circ$. c) $70{,}5^\circ$. d) $x_1 = 0$, $x_2 = \frac{\pi}{2}$.
+  - level: schwer
+    quelle: Buch S. 16/10
+    aufgabe: Bestimme Lage und Art der Extremstellen von $f(x) = 2\cos x + \frac{x}{3}$ im Intervall $[0; 2\pi]$.
+    ansatz: $f'(x) = 0$ führt auf $\sin x = \frac{1}{6}$. Zwei Lösungen in $[0; \pi]$.
+    rechnung: >-
+      $f'(x) = -2\sin x + \frac{1}{3} = 0 \Rightarrow \sin x = \frac{1}{6}$, also $x_1 = \arcsin\frac{1}{6} \approx 0{,}167$ und
+      $x_2 = \pi - x_1 \approx 2{,}974$. $f''(x) = -2\cos x$ ist bei $x_1$ negativ, bei $x_2$ positiv.
+    ergebnis: Hochpunkt $(\approx 0{,}167 \mid \approx 2{,}028)$, Tiefpunkt $(\approx 2{,}974 \mid \approx -0{,}981)$.
+  - level: mittel
+    quelle: Buch S. 17/15b
+    aufgabe: Bestimme Tangente und Normale an $f(x) = x + 2\sin x$ im Punkt $P\left(\frac{\pi}{4} \;\middle|\; f\left(\frac{\pi}{4}\right)\right)$.
+    ansatz: $f\left(\frac{\pi}{4}\right) = \frac{\pi}{4} + \sqrt{2}$ und $m = f'\left(\frac{\pi}{4}\right) = 1 + 2\cos\frac{\pi}{4}$.
+    rechnung: |
+      $m = 1 + \sqrt{2}$ und $t = \frac{\pi}{4} + \sqrt{2} - (1 + \sqrt{2}) \cdot \frac{\pi}{4} = \sqrt{2}\left(1 - \frac{\pi}{4}\right)$.
+
+      $m_N = -\frac{1}{1 + \sqrt{2}} = 1 - \sqrt{2}$ und $t_N = \sqrt{2}\left(1 + \frac{\pi}{4}\right)$.
+    ergebnis: >-
+      Tangente $y = (1 + \sqrt{2})x + \sqrt{2}\left(1 - \frac{\pi}{4}\right)$,
+      Normale $y = (1 - \sqrt{2})x + \sqrt{2}\left(1 + \frac{\pi}{4}\right)$.
+  - level: mittel
+    quelle: Buch S. 17/14b
+    aufgabe: Bestimme die Tangente an $f(x) = 2\cos x - 5\sin x$ im Punkt $P\left(\frac{3\pi}{4} \;\middle|\; f\left(\frac{3\pi}{4}\right)\right)$ und den Steigungswinkel.
+    ansatz: $\sin\frac{3\pi}{4} = \frac{1}{2}\sqrt{2}$ und $\cos\frac{3\pi}{4} = -\frac{1}{2}\sqrt{2}$.
+    rechnung: >-
+      $f\left(\frac{3\pi}{4}\right) = -\sqrt{2} - \frac{5}{2}\sqrt{2} = -\frac{7}{2}\sqrt{2}$.
+      $f'(x) = -2\sin x - 5\cos x$, also $m = -\sqrt{2} + \frac{5}{2}\sqrt{2} = \frac{3}{2}\sqrt{2}$.
+      $t = -\frac{7}{2}\sqrt{2} - \frac{3}{2}\sqrt{2} \cdot \frac{3\pi}{4} = -\frac{1}{2}\sqrt{2}\left(7 + \frac{9\pi}{4}\right) \approx -9{,}948$.
+    ergebnis: $y = \frac{3}{2}\sqrt{2} \cdot x - \frac{1}{2}\sqrt{2}\left(7 + \frac{9\pi}{4}\right)$ und $\alpha \approx 64{,}8^\circ$.
+  - level: leicht
+    quelle: Buch S. 17/16
+    aufgabe: Bestimme Tangente und Steigungswinkel. a) $f(x) = 3\sin x$ bei $x_0 = \frac{\pi}{3}$. b) $f(x) = \cos x$ bei $x_0 = \frac{3\pi}{4}$.
+    ansatz: $m = f'(x_0)$, Punkt einsetzen, $t$ ausrechnen.
+    rechnung: >-
+      a) $m = 3\cos\frac{\pi}{3} = \frac{3}{2}$, $f\left(\frac{\pi}{3}\right) = \frac{3}{2}\sqrt{3}$, $t = \frac{3}{2}\sqrt{3} - \frac{\pi}{2}$.
+      b) $m = -\sin\frac{3\pi}{4} = -\frac{1}{2}\sqrt{2}$, $f\left(\frac{3\pi}{4}\right) = -\frac{1}{2}\sqrt{2}$, $t = \frac{1}{2}\sqrt{2}\left(\frac{3\pi}{4} - 1\right) \approx 0{,}959$.
+    ergebnis: >-
+      a) $y = \frac{3}{2}x + \frac{3}{2}\sqrt{3} - \frac{\pi}{2}$, $\alpha \approx 56{,}3^\circ$.
+      b) $y = -\frac{1}{2}\sqrt{2} \cdot x + \frac{1}{2}\sqrt{2}\left(\frac{3\pi}{4} - 1\right)$, $\alpha \approx -35{,}3^\circ$ bzw. $144{,}7^\circ$.
+  - level: leicht
+    quelle: Buch S. 16/3
+    aufgabe: In welchen Punkten ist die Tangente an $G_{\sin}$ parallel a) zu $y = x$, b) zur $x$-Achse, c) zu $y = -x$?
+    ansatz: Die Steigung ist $\cos x$. Sie muss $1$, $0$ bzw. $-1$ sein.
+    rechnung: a) $\cos x = 1$. b) $\cos x = 0$. c) $\cos x = -1$.
+    ergebnis: >-
+      a) $(n \cdot 2\pi \mid 0)$. b) $\left(\left(n + \frac{1}{2}\right)\pi \;\middle|\; \pm 1\right)$. c) $((2n + 1)\pi \mid 0)$, jeweils $n \in \mathbb{Z}$.

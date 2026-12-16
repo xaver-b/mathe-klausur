@@ -1,0 +1,168 @@
+﻿# Exkurs: Wiederholung Untersuchung ganzrationaler Funktionen
+
+schaubilder:
+  - titel: $f(x) = x^3 + 3x^2$ mit $f'$ und der Wendetangente
+    xr: [-4, 2]
+    yr: [-3, 8]
+    fns:
+      - { f: "x^3 + 3*x^2", color: ink, label: $f$ }
+      - { f: "3*x^2 + 6*x", color: red, dash: true, label: $f'$ }
+      - { f: "-3*x - 1", color: green, dash: true, label: Wendetangente $y = -3x - 1$ }
+    pts:
+      - { x: "-2", y: "4", color: red, label: "H(−2 | 4)" }
+      - { x: "-1", y: "2", color: green, label: "W(−1 | 2)" }
+      - { x: "0", y: "0", color: ink, label: "T(0 | 0)" }
+    info: Wo f′ (rot) die x-Achse mit Vorzeichenwechsel schneidet, hat f einen Extrempunkt.
+
+karten:
+  - frage: $f(x) = -x^4 + 2x^3$. Nullstellen mit Vielfachheit?
+    antwort: $f(x) = -x^3(x - 2)$, also $x = 0$ (dreifach) und $x = 2$ (einfach).
+    quelle: AB Aufgabe 1
+  - frage: $f(x) = -x^4 + 2x^3$. Nullstellen von $f'$ und ihre Bedeutung?
+    antwort: >-
+      $f'(x) = -4x^3 + 6x^2 = -2x^2(2x - 3)$. $x = 0$ doppelt, also Terrassenpunkt $(0 \mid 0)$;
+      $x = \frac{3}{2}$ einfach, also Hochpunkt $\left(\frac{3}{2} \;\middle|\; \frac{27}{16}\right)$.
+    quelle: AB Aufgabe 1
+  - frage: $f(x) = -x^4 + 2x^3$. Nullstellen von $f''$?
+    antwort: $f''(x) = -12x^2 + 12x = -12x(x - 1)$, also $x = 0$ und $x = 1$. Wendepunkte $(0 \mid 0)$ und $(1 \mid 1)$.
+    quelle: AB Aufgabe 1
+  - frage: Wie entsteht der Graph von $g(x) = 3 \cdot f(2x)$ aus $G_f$?
+    antwort: Streckung in $x$-Richtung mit Faktor $\frac{1}{2}$ und in $y$-Richtung mit Faktor $3$. Aus $(x \mid y)$ wird $\left(\frac{x}{2} \;\middle|\; 3y\right)$.
+    quelle: AB Aufgabe 1c
+  - frage: Hinreichende Bedingungen für einen Wendepunkt, formuliert mit $f'$ und mit $f''$?
+    antwort: $f'$ hat dort eine Extremstelle; $f''$ hat dort eine Nullstelle mit Vorzeichenwechsel.
+    quelle: AB Aufgabe 2c
+  - frage: $f''$ ist auf einem Intervall negativ. Was folgt für $f'$ und für $G_f$?
+    antwort: $f'$ ist dort streng monoton fallend, $G_f$ ist rechtsgekrümmt.
+    quelle: AB Aufgabe 2d
+  - frage: Wann liegt ein Terrassenpunkt vor?
+    antwort: $f'(x_0) = 0$, $f''(x_0) = 0$ und $f'''(x_0) \neq 0$. Waagrechte Tangente, aber kein Extremum.
+  - frage: Wendetangente von $f(x) = x^3 + 3x^2$?
+    antwort: $W(-1 \mid 2)$, $m = f'(-1) = -3$, $t = -1$. Also $y = -3x - 1$.
+    quelle: Schulheft
+  - frage: $f(x) = x^3 - 3x$. Extrem- und Wendepunkte?
+    antwort: $f'(x) = 3x^2 - 3 = 0 \Rightarrow x = \pm 1$, $f''(x) = 6x$. Hochpunkt $(-1 \mid 2)$, Tiefpunkt $(1 \mid -2)$, Wendepunkt $(0 \mid 0)$.
+
+quiz:
+  - typ: mc
+    frage: $f(x) = x^3 + 3x^2$. Welcher Punkt ist der Hochpunkt?
+    optionen:
+      - $(0 \mid 0)$
+      - $(-2 \mid 4)$
+      - $(-1 \mid 2)$
+      - $(-3 \mid 0)$
+    richtig: 1
+    erklaerung: $f'(x) = 3x(x + 2) = 0$ und $f''(-2) = -6 < 0$.
+  - typ: mc
+    frage: $f'(x_0) = 0$ und $f''(x_0) > 0$. Was liegt bei $x_0$ vor?
+    optionen: [Hochpunkt, Tiefpunkt, Wendepunkt, Terrassenpunkt]
+    richtig: 1
+    erklaerung: $f'' > 0$ bedeutet linksgekrümmt, also Tiefpunkt.
+  - typ: mc
+    frage: Eine doppelte Nullstelle von $f$ bedeutet …
+    optionen:
+      - Der Graph schneidet die x-Achse.
+      - Der Graph berührt die x-Achse.
+      - Dort liegt ein Wendepunkt auf der x-Achse.
+      - Dort hat der Graph eine Lücke.
+    richtig: 1
+    erklaerung: Kein Vorzeichenwechsel, also ein Berührpunkt.
+  - typ: eingabe
+    frage: $f(x) = -x^4 + 2x^3$. Gib die $y$-Koordinate des Hochpunkts bei $x = \frac{3}{2}$ exakt an.
+    answer: \frac{27}{16}
+    loesung: $f\left(\frac{3}{2}\right) = \frac{27}{16}$
+    erklaerung: $-\frac{81}{16} + \frac{108}{16} = \frac{27}{16}$.
+  - typ: mc
+    frage: $g(x) = 3 \cdot f(2x)$. Aus dem Punkt $(2 \mid 1)$ von $G_f$ wird …
+    optionen: ['$(4 \mid 3)$', '$(1 \mid 3)$', '$\left(1 \;\middle|\; \frac{1}{2}\right)$', '$(2 \mid 3)$']
+    richtig: 1
+    erklaerung: $x$ halbieren, $y$ mal $3$.
+  - typ: zuordnen
+    frage: Ordne jeder Bedingung die Art des Punktes zu.
+    paare:
+      - ["$f'(x_0) = 0$ und $f''(x_0) < 0$", Hochpunkt]
+      - ["$f'(x_0) = 0$ und $f''(x_0) > 0$", Tiefpunkt]
+      - ["$f''(x_0) = 0$ und $f'''(x_0) \\neq 0$", Wendepunkt]
+      - ["$f'(x_0) = f''(x_0) = 0$ und $f'''(x_0) \\neq 0$", Terrassenpunkt]
+    erklaerung: Ein Terrassenpunkt ist ein Wendepunkt mit waagrechter Tangente.
+  - typ: reihenfolge
+    frage: Bringe die Schritte zur Bestimmung der Extrempunkte in die richtige Reihenfolge.
+    schritte:
+      - $f'(x)$ bilden
+      - $f'(x) = 0$ lösen
+      - Vorzeichen von $f''$ an diesen Stellen prüfen
+      - $y$-Koordinate durch Einsetzen in $f$ berechnen
+    erklaerung: Erst die Kandidaten, dann die Art, zuletzt die $y$-Koordinate aus $f$.
+  - typ: fehler
+    frage: In dieser Rechnung zu $f(x) = x^3 + 3x^2$ steckt ein Fehler. Wo?
+    schritte:
+      - $f'(x) = 3x^2 + 6x = 3x(x + 2)$
+      - $f'(x) = 0 \Rightarrow x = 0$ oder $x = -2$
+      - $f''(-2) = 6 \cdot (-2) + 6 = -6 < 0$, also Hochpunkt
+      - $y$-Koordinate $f'(-2) = 0$, also Hochpunkt $(-2 \mid 0)$
+    fehler: 3
+    erklaerung: Die $y$-Koordinate gehört aus $f$, nicht aus $f'$. Richtig ist $f(-2) = 4$, also $H(-2 \mid 4)$.
+  - typ: luecke
+    frage: Ergänze die Lücken.
+    text: Bei einer doppelten Nullstelle {0} der Graph die x-Achse. Ist $f''(x_0) < 0$, so ist der Graph bei $x_0$ {1}gekrümmt.
+    luecken:
+      - { optionen: [schneidet, berührt], richtig: 1 }
+      - { optionen: [links, rechts], richtig: 1 }
+    erklaerung: Doppelt heißt berühren ohne Vorzeichenwechsel; $f'' < 0$ heißt rechtsgekrümmt.
+  - typ: eingabe
+    frage: Bestimme die Wendetangente von $f(x) = x^3 + 3x^2$.
+    prefix: $y =$
+    answer: -3x-1
+    vars: [x]
+    loesung: $y = -3x - 1$
+    erklaerung: $W(-1 \mid 2)$ und $m = f'(-1) = -3$, also $2 = 3 + t$ und $t = -1$.
+  - typ: aufdecken
+    frage: $f(x) = x^3 - 3x$. Bestimme alle Extrem- und Wendepunkte.
+    loesung: >-
+      $f'(x) = 3x^2 - 3 = 0 \Rightarrow x = \pm 1$. $f''(x) = 6x$: $f''(-1) = -6 < 0$, also
+      Hochpunkt $(-1 \mid 2)$; $f''(1) = 6 > 0$, also Tiefpunkt $(1 \mid -2)$.
+      $f''(x) = 0 \Rightarrow x = 0$, $f'''(0) = 6 \neq 0$, also Wendepunkt $(0 \mid 0)$.
+
+uebungen:
+  - level: schwer
+    quelle: AB Aufgabe 1
+    aufgabe: >-
+      $f(x) = -x^4 + 2x^3$. Bestimme die Nullstellen von $f$, $f'$ und $f''$ mit Vielfachheit, die zugehörigen
+      Punkte und benenne sie (Extrempunkt, Schnittpunkt mit der $x$-Achse, Terrassenpunkt, Wendepunkt).
+      Gib das Verhalten für $x \to \pm\infty$ an.
+    ansatz: Jeweils ausklammern. Die Art der Punkte ergibt sich aus der Vielfachheit der Nullstellen von $f'$ und $f''$.
+    rechnung: |
+      $f(x) = -x^3(x - 2)$: $x = 0$ (dreifach), $x = 2$ (einfach).
+
+      $f'(x) = -2x^2(2x - 3)$: $x = 0$ (doppelt, kein Vorzeichenwechsel), $x = \frac{3}{2}$ (einfach). $f\left(\frac{3}{2}\right) = \frac{27}{16}$.
+
+      $f''(x) = -12x(x - 1)$: $x = 0$ und $x = 1$ (jeweils einfach), $f'''(x) = -24x + 12 \neq 0$ dort. $f(1) = 1$.
+
+      Führender Term $-x^4$: für $x \to \pm\infty$ gilt $f(x) \to -\infty$.
+    ergebnis: >-
+      $(0 \mid 0)$ ist Schnittpunkt mit der $x$-Achse, Terrassenpunkt und Wendepunkt. $(2 \mid 0)$ ist Schnittpunkt
+      mit der $x$-Achse. Hochpunkt $\left(\frac{3}{2} \;\middle|\; \frac{27}{16}\right)$, Wendepunkt $(1 \mid 1)$.
+      $f(x) \to -\infty$ für $x \to \pm\infty$.
+  - level: mittel
+    quelle: AB Aufgabe 1c
+    aufgabe: Beschreibe, wie $G_g$ mit $g(x) = 3 \cdot f(2x)$ aus $G_f$ hervorgeht ($f$ wie oben), und gib den Hochpunkt von $G_g$ an.
+    ansatz: $x$-Koordinaten halbieren, $y$-Koordinaten verdreifachen.
+    rechnung: $\left(\frac{3}{2} \;\middle|\; \frac{27}{16}\right) \to \left(\frac{3}{4} \;\middle|\; \frac{81}{16}\right)$
+    ergebnis: Streckung in $x$-Richtung mit Faktor $\frac{1}{2}$, in $y$-Richtung mit Faktor $3$. Hochpunkt $\left(\frac{3}{4} \;\middle|\; \frac{81}{16}\right)$.
+  - level: mittel
+    quelle: Schulheft
+    aufgabe: $f(x) = x^3 + 3x^2$. Untersuche Monotonie und Krümmung und stelle die Gleichung der Wendetangente auf.
+    ansatz: Vorzeichen von $f'$ und $f''$ untersuchen, dann $m = f'(-1)$.
+    rechnung: >-
+      $f'(x) = 3x(x + 2)$ ist positiv für $x < -2$ und $x > 0$, negativ dazwischen.
+      $f''(x) = 6(x + 1)$ ist negativ für $x < -1$, positiv für $x > -1$.
+      $W(-1 \mid 2)$, $m = -3$, $2 = 3 + t \Rightarrow t = -1$.
+    ergebnis: >-
+      Streng monoton steigend in $\left]-\infty; -2\right]$ und $\left[0; \infty\right[$, fallend in $[-2; 0]$.
+      Rechtsgekrümmt in $\left]-\infty; -1\right]$, linksgekrümmt in $\left[-1; \infty\right[$. Wendetangente $y = -3x - 1$.
+  - level: leicht
+    quelle: Schulheft
+    aufgabe: $f(x) = x^3 + 3x^2$. Bestimme die Nullstellen und gib an, ob der Graph die $x$-Achse schneidet oder berührt.
+    ansatz: $x^2$ ausklammern.
+    rechnung: $x^2(x + 3) = 0$
+    ergebnis: $x = -3$ (einfach, schneidet), $x = 0$ (doppelt, berührt).

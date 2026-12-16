@@ -1,0 +1,61 @@
+# Reihenfolge der Kapitel und Themen. Ein neues Thema hier eintragen und dann
+# content/themen/<id>.md (Hefteintrag) und content/themen/<id>.yaml (Üben) anlegen.
+kapitel:
+  - id: I
+    titel: Funktionenscharen, Stammfunktionen und weitere Ableitungsregeln
+    themen:
+      - id: e1
+        exkurs: true
+        titel: Wiederholung Untersuchung ganzrationaler Funktionen
+        kurz: Nullstellen, Extrem-, Wende- und Terrassenpunkte mit $f'$, $f''$ und $f'''$.
+      - id: i1
+        num: I.1
+        titel: Funktionenscharen
+        kurz: Ein Parameter beschreibt viele Funktionen auf einmal.
+      - id: i2
+        num: I.2
+        titel: Stammfunktionen
+        kurz: Aufleiten als Umkehrung des Ableitens.
+      - id: e2
+        exkurs: true
+        titel: Einheitskreis und Bogenmaß
+        kurz: $\sin$ und $\cos$ am Einheitskreis, Grad- und Bogenmaß.
+      - id: i3
+        num: I.3
+        titel: Ableitung von Sinus und Kosinus
+        kurz: Tangenten, Normalen und Steigungswinkel.
+      - id: i4
+        num: I.4
+        titel: Produktregel
+        kurz: $(u\cdot v)' = u'\cdot v + u\cdot v'$
+      - id: i5
+        num: I.5
+        titel: Verkettung von Funktionen
+        kurz: Erst die innere, dann die äußere Funktion.
+      - id: i6
+        num: I.6
+        titel: Kettenregel
+        kurz: Äußere Ableitung mal innere Ableitung.
+  - id: II
+    titel: Natürliche Exponentialfunktion
+    themen:
+      - id: e3
+        exkurs: true
+        titel: Potenzgesetze und Exponentialfunktionen
+        kurz: Rechnen mit Potenzen und die Familie $k^x$.
+      - id: e4
+        exkurs: true
+        titel: h-Methode
+        kurz: Ableiten mit dem Differentialquotienten.
+      - id: ii1
+        num: II.1
+        titel: Natürliche Exponentialfunktion
+        kurz: Die Basis $e$, für die $(e^x)' = e^x$ gilt.
+      - id: ii2
+        num: II.2
+        titel: Ableitung und Grenzwerte mit $e$
+        kurz: Produkt- und Kettenregel mit $e^x$, die e-Funktion dominiert.
+      - id: ii3
+        num: II.3
+        titel: Natürlicher Logarithmus und Exponentialgleichungen
+        kurz: $\ln$ als Umkehrung von $e^x$, Substitution.
