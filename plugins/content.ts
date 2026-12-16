@@ -70,7 +70,7 @@ type Dict = Record<string, any>;
 
 // Alle Textfelder mit $…$ in HTML umwandeln. Felder, die Rohdaten sind
 // (Ausdrücke für Schaubilder, Antworten für den Vergleich), bleiben unverändert.
-const RAW_KEYS = new Set(['id', 'f', 'expr', 'x', 'y', 'answer', 'accept', 'vars', 'info', 'color', 'dash', 'typ', 'type', 'name', 'min', 'max', 'step', 'value', 'xr', 'yr', 'level', 'be', 'minuten', 'themen', 'niveau', 'kind', 'richtig', 'asym', 'domain', 'when']);
+const RAW_KEYS = new Set(['id', 'f', 'expr', 'x', 'y', 'answer', 'accept', 'vars', 'wahr', 'grund', 'info', 'color', 'dash', 'typ', 'type', 'name', 'min', 'max', 'step', 'value', 'xr', 'yr', 'level', 'be', 'minuten', 'themen', 'niveau', 'kind', 'richtig', 'asym', 'domain', 'when']);
 
 function renderDeep(md: ReturnType<typeof makeMd>, v: any, key = ''): any {
   if (typeof v === 'string') {
@@ -96,6 +96,7 @@ const REQUIRED: Record<string, string[]> = {
   luecke: ['frage', 'text', 'luecken'],
   fehler: ['frage', 'schritte', 'fehler'],
   aufdecken: ['frage', 'loesung'],
+  wahrfalsch: ['frage', 'wahr', 'gruende', 'grund'],
 };
 function validate(id: string, d: Dict) {
   const err = (m: string) => {
@@ -109,6 +110,10 @@ function validate(id: string, d: Dict) {
     if (q.typ === 'mc' && !(q.richtig >= 0 && q.richtig < q.optionen.length)) err(`Quizfrage ${i + 1}: richtig zeigt auf keine Option`);
     if (q.typ === 'fehler' && !(q.fehler >= 0 && q.fehler < q.schritte.length)) err(`Quizfrage ${i + 1}: fehler zeigt auf keine Zeile`);
     if (q.typ === 'zuordnen' && q.paare.some((p: any) => !Array.isArray(p) || p.length !== 2)) err(`Quizfrage ${i + 1}: paare müssen Zweierlisten sein`);
+    if (q.typ === 'wahrfalsch') {
+      if (typeof q.wahr !== 'boolean') err(`Quizfrage ${i + 1}: wahr muss true oder false sein`);
+      if (!(q.grund >= 0 && q.grund < q.gruende.length)) err(`Quizfrage ${i + 1}: grund zeigt auf keine Begründung`);
+    }
     if (q.typ === 'luecke') {
       const n = (String(q.text).match(/\{\d+\}/g) ?? []).length;
       if (n !== q.luecken.length) err(`Quizfrage ${i + 1}: ${n} Lücken im Text, aber ${q.luecken.length} in luecken`);
@@ -141,7 +146,7 @@ export function loadContent(root: string) {
         exkurs: !!t.exkurs,
         chapter: ch.id,
         title: md.renderInline(t.titel),
-        titleText: t.titel.replace(/\$[^$]*\$/g, '').trim(),
+        titleText: t.titel.replace(/\$([^$]*)\$/g, (_: string, m: string) => m.replace(/\\[a-zA-Z]+\s*/g, '').replace(/[{}]/g, '')).trim(),
         short: t.kurz ? md.renderInline(t.kurz) : '',
         heft,
         karten: rendered.karten ?? [],

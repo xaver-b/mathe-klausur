@@ -115,6 +115,22 @@ quiz:
     loesung: >-
       $(u \circ v)(x) = \frac{1}{\sin x}$ mit $D = \mathbb{R}\setminus\{n\pi \mid n \in \mathbb{Z}\}$ und
       $(v \circ u)(x) = \sin\frac{1}{x}$ mit $D = \mathbb{R}\setminus\{0\}$.
+  - typ: wahrfalsch
+    frage: Für alle Funktionen $u$ und $v$ gilt $u \circ v = v \circ u$.
+    wahr: false
+    gruende:
+      - Gegenbeispiel $u(x) = 3x$ und $v(x) = x - 1$. Dann ist $u(v(x)) = 3x - 3$, aber $v(u(x)) = 3x - 1$.
+      - Das gilt nur, wenn beide Definitionsmengen $\mathbb{R}$ sind.
+      - Die Verkettung ist immer kommutativ wie die Multiplikation.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Ist die Wertemenge $W_v$ in der Definitionsmenge $D_u$ enthalten, so gilt $D_{u \circ v} = D_v$.
+    wahr: true
+    gruende:
+      - Dann darf jeder Wert $v(x)$ in $u$ eingesetzt werden, also fällt kein $x \in D_v$ weg.
+      - $D_{u \circ v}$ ist immer gleich $D_u$.
+      - Das gilt nur, wenn $u$ und $v$ gleich sind.
+    grund: 0
 
 uebungen:
   - level: schwer

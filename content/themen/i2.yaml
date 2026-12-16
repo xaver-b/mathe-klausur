@@ -113,6 +113,48 @@ quiz:
   - typ: aufdecken
     frage: Bestimme die Stammfunktion von $f(x) = x^2 - 1$, deren Graph durch $P(3 \mid 5)$ geht.
     loesung: $F(x) = \frac{1}{3}x^3 - x + c$ und $F(3) = 9 - 3 + c = 5$, also $c = -1$ und $F(x) = \frac{1}{3}x^3 - x - 1$.
+  - typ: wahrfalsch
+    kontext: >-
+      Buch S. 12/6. Über $f$ ist bekannt: $f$ ist auf $]0; 2[$ negativ und nur bei $x = 0$ und $x = 2$ gleich null.
+      Bei $x \approx 1{,}2$ hat $G_f$ einen Tiefpunkt. Bei $x = -1$ wechselt $f$ das Vorzeichen von $-$ nach $+$.
+      $F$ ist eine Stammfunktion von $f$.
+    frage: $G_F$ ist im Intervall $[0; 2]$ streng monoton fallend.
+    wahr: true
+    gruende:
+      - $F'(x) = f(x) < 0$ in $]0; 2[$, und nur an den Rändern ist $f = 0$. Also fällt $G_F$ auf ganz $[0; 2]$.
+      - $f$ fällt im Intervall $[0; 2]$, also fällt auch $F$.
+      - $F$ hat bei $0$ und $2$ Nullstellen, dazwischen ist $F$ negativ.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: >-
+      Buch S. 12/6. $f$ ist auf $]0; 2[$ negativ und nur bei $0$ und $2$ gleich null, bei $x \approx 1{,}2$ hat $G_f$ einen Tiefpunkt.
+      $F$ ist eine Stammfunktion von $f$.
+    frage: $G_F$ hat bei $x \approx 1{,}2$ einen Extrempunkt.
+    wahr: false
+    gruende:
+      - Bei $x \approx 1{,}2$ hat $f = F'$ keine Nullstelle mit Vorzeichenwechsel, sondern ein Extremum. Dort hat $G_F$ eine Wendestelle.
+      - Bei $x \approx 1{,}2$ hat $f$ seinen kleinsten Wert, also hat auch $F$ dort einen Tiefpunkt.
+      - $F$ hat dort einen Hochpunkt, weil $f$ negativ ist.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: Buch S. 12/6. Bei $x = -1$ wechselt $f$ das Vorzeichen von $-$ nach $+$. $F$ ist eine Stammfunktion von $f$.
+    frage: $G_F$ hat bei $x = -1$ einen Tiefpunkt.
+    wahr: true
+    gruende:
+      - $F' = f$ hat bei $x = -1$ eine Nullstelle mit Vorzeichenwechsel von $-$ nach $+$, $F$ fällt erst und steigt dann.
+      - Weil $f(-1) = 0$ ist, gilt auch $F(-1) = 0$.
+      - Ein Vorzeichenwechsel von $f$ bedeutet einen Wendepunkt von $F$.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: Buch S. 12/6. $f$ ist auf $]0; 2[$ negativ. $F$ ist eine Stammfunktion von $f$.
+    frage: Alle Funktionswerte von $F$ im Intervall $[0; 2]$ sind negativ.
+    wahr: false
+    gruende:
+      - $F$ ist nur bis auf eine Konstante $c$ festgelegt. Durch Verschiebung in $y$-Richtung können die Werte von $F$ dort auch positiv sein.
+      - Weil $f$ dort negativ ist, ist auch $F$ dort negativ.
+      - $F$ fällt dort, und fallende Funktionen haben negative Werte.
+    grund: 0
+    erklaerung: Aus dem Vorzeichen von $f$ folgt nur, ob $F$ steigt oder fällt, nicht, welche Werte $F$ hat.
 
 uebungen:
   - level: schwer

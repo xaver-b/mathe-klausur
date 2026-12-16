@@ -38,10 +38,17 @@ const HINT: Record<string, string> = {
   fehler: 'Tippe die Zeile an, in der der Fehler steckt.',
   aufdecken: 'Rechne auf Papier, dann deck die Lösung auf und bewerte dich selbst.',
   eingabe: 'Gib die Antwort mit der Mathe-Tastatur ein. Gleichwertige Terme zählen als richtig.',
+  wahrfalsch: 'Ist die Aussage wahr oder falsch? Danach wählst du die passende Begründung.',
 };
 
 export function renderQuestion(el: HTMLElement, q: QuizItem, done: (o: Outcome) => void) {
-  el.innerHTML = `<div class="q-text">${q.frage}</div><p class="q-hint">${HINT[q.typ] ?? ''}</p><div class="q-body"></div>`;
+  el.innerHTML = `${q.kontext ? `<div class="q-context">${q.kontext}</div>` : ''}${q.schaubild ? '<div class="q-plot"></div>' : ''}
+    <div class="q-text">${q.typ === 'wahrfalsch' ? `<span class="claim-label">Aussage</span>` : ''}${q.frage}</div>
+    <p class="q-hint">${HINT[q.typ] ?? ''}</p><div class="q-body"></div>`;
+  if (q.schaubild) {
+    const host = el.querySelector('.q-plot') as HTMLElement;
+    import('../plot').then(({ mountPlot }) => mountPlot(host, q.schaubild));
+  }
   const body = el.querySelector('.q-body') as HTMLElement;
   const fns: Record<string, (b: HTMLElement, q: QuizItem, d: (o: Outcome) => void) => void> = {
     mc,
@@ -51,6 +58,7 @@ export function renderQuestion(el: HTMLElement, q: QuizItem, done: (o: Outcome) 
     fehler,
     aufdecken,
     eingabe,
+    wahrfalsch,
   };
   (fns[q.typ] ?? mc)(body, q, done);
 }
@@ -284,6 +292,57 @@ function aufdecken(b: HTMLElement, q: QuizItem, done: (o: Outcome) => void) {
       rev.querySelector('.self-rate')!.remove();
       rev.querySelector('.q-hint')!.remove();
       done({ ok: x.dataset.ok === '1', self: true });
+    }),
+  );
+}
+
+// ===== Wahr oder falsch, mit Begründung =====
+export const wfSolution = (q: QuizItem) => `<b>${q.wahr ? 'Wahr' : 'Falsch'}</b>, denn ${q.gruende[q.grund]}`;
+
+function wahrfalsch(b: HTMLElement, q: QuizItem, done: (o: Outcome) => void) {
+  const order: number[] = shuffle(q.gruende.map((_: string, k: number) => k));
+  b.innerHTML = `<div class="tf" role="group" aria-label="Wahr oder falsch">
+      <button class="tf-btn" type="button" data-v="1">${icons.check} Wahr</button>
+      <button class="tf-btn" type="button" data-v="0">${icons.cross} Falsch</button>
+    </div>
+    <div class="reasons" hidden><p class="reasons-label">Warum?</p>
+      <div class="options">${order.map((k) => `<button class="opt reason" type="button" data-k="${k}">${q.gruende[k]}</button>`).join('')}</div>
+    </div>`;
+  let pick: boolean | null = null;
+  const reasons = b.querySelector('.reasons') as HTMLElement;
+  b.querySelectorAll<HTMLButtonElement>('.tf-btn').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      pick = btn.dataset.v === '1';
+      b.querySelectorAll('.tf-btn').forEach((x) => x.classList.toggle('on', x === btn));
+      if (reasons.hidden) {
+        reasons.hidden = false;
+        reasons.classList.add('appear');
+        reasons.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }),
+  );
+  b.querySelectorAll<HTMLButtonElement>('.reason').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (pick === null) return;
+      const k = +btn.dataset.k!;
+      const tfOk = pick === q.wahr;
+      const ok = tfOk && k === q.grund;
+      b.querySelectorAll<HTMLButtonElement>('.tf-btn').forEach((x) => {
+        x.disabled = true;
+        const v = x.dataset.v === '1';
+        if (v === q.wahr) x.classList.add('good');
+        else if (x.classList.contains('on')) x.classList.add('bad');
+      });
+      b.querySelectorAll<HTMLButtonElement>('.reason').forEach((x) => {
+        x.disabled = true;
+        if (+x.dataset.k! === q.grund) x.classList.add('good');
+        else if (x === btn) x.classList.add('bad');
+      });
+      done({
+        ok,
+        given: `${pick ? 'wahr' : 'falsch'}: ${q.gruende[k]}`,
+        solution: ok ? undefined : (tfOk ? 'Wahr/Falsch stimmt, aber die Begründung passt nicht. ' : '') + wfSolution(q),
+      });
     }),
   );
 }

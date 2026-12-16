@@ -157,6 +157,22 @@ quiz:
   - typ: aufdecken
     frage: Löse $e^x - 9e^{-x} = 0$.
     loesung: Mit $e^x$ multiplizieren ergibt $e^{2x} = 9$, also $2x = \ln 9$ und $x = \ln 3$.
+  - typ: wahrfalsch
+    frage: Für alle $u, v > 0$ gilt $\ln(u + v) = \ln u + \ln v$.
+    wahr: false
+    gruende:
+      - Gegenbeispiel $u = v = 1$. Dann ist $\ln 2 \approx 0{,}69$, aber $\ln 1 + \ln 1 = 0$. Die Regel gilt nur für Produkte.
+      - Das gilt nur für $u = v$.
+      - Das ist das Logarithmengesetz für Summen.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Die Gleichung $e^{2x} - 4e^x - 5 = 0$ hat zwei Lösungen.
+    wahr: false
+    gruende:
+      - Mit $u = e^x$ ist $u = 5$ oder $u = -1$. Weil $e^x > 0$, entfällt $u = -1$. Es gibt nur $x = \ln 5$.
+      - Quadratische Gleichungen haben immer zwei Lösungen.
+      - Es gibt gar keine Lösung, weil $e^x$ nie negativ ist.
+    grund: 0
 
 uebungen:
   - level: schwer

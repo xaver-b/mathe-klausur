@@ -156,8 +156,103 @@ quiz:
   - typ: aufdecken
     frage: Bestimme das Verhalten von $f(x) = (x^3 - x) \cdot e^{-x}$ für $x \to \pm\infty$.
     loesung: Für $x \to +\infty$ dominiert $e^{-x} \to 0$, also $f(x) \to 0^+$ (Asymptote $y = 0$). Für $x \to -\infty$ gilt $x^3 - x \to -\infty$ und $e^{-x} \to +\infty$, also $f(x) \to -\infty$.
+  - typ: wahrfalsch
+    kontext: Buch S. 45/13. Die Abbildung zeigt den Graphen einer Funktion $f$.
+    schaubild: &s4513
+      titel: Graph von $f$
+      xr: [-1.2, 7]
+      yr: [-0.3, 1.6]
+      fns:
+        - { f: "x^2*e^(-x)", color: ink, label: '$G_f$' }
+    frage: $f(x) = x^2 \cdot e^x$
+    wahr: false
+    gruende:
+      - Für $x \to +\infty$ ginge $x^2 \cdot e^x$ gegen $+\infty$, der Graph geht aber gegen $0$.
+      - $x^2 \cdot e^x$ hätte keine Nullstelle, der Graph hat aber eine.
+      - Für $x < 0$ wäre $x^2 \cdot e^x$ negativ.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: Buch S. 45/13. Die Abbildung zeigt den Graphen einer Funktion $f$.
+    schaubild: *s4513
+    frage: $f(x) = x^3 \cdot e^{-x}$
+    wahr: false
+    gruende:
+      - Für $x < 0$ wäre $x^3 \cdot e^{-x}$ negativ, weil der Exponent ungerade ist. Der Graph liegt aber oberhalb der $x$-Achse.
+      - Für $x \to +\infty$ ginge $x^3 \cdot e^{-x}$ gegen $+\infty$.
+      - $x^3 \cdot e^{-x}$ hat keinen Hochpunkt.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: Buch S. 45/13. Die Abbildung zeigt den Graphen einer Funktion $f$.
+    schaubild: *s4513
+    frage: $x = 0$ ist eine Extremstelle von $f'$.
+    wahr: false
+    gruende:
+      - Extremstellen von $f'$ sind Wendestellen von $f$. Bei $x = 0$ hat $G_f$ aber einen Tiefpunkt und ist dort linksgekrümmt.
+      - Bei $x = 0$ ist $f(0) = 0$, also ist dort keine Extremstelle.
+      - $f'$ hat überhaupt keine Extremstellen.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: Buch S. 45/13. Die Abbildung zeigt den Graphen einer Funktion $f$.
+    schaubild: *s4513
+    frage: $f''(x) > 0$ für alle $x > 0$.
+    wahr: false
+    gruende:
+      - $G_f$ hat für $x > 0$ einen Hochpunkt. Dort ist der Graph rechtsgekrümmt, also $f''(x) < 0$.
+      - Für $x > 0$ ist $f(x) > 0$, daraus folgt nichts über $f''$, also ist die Aussage wahr.
+      - $f''$ ist für $x > 0$ immer $0$.
+    grund: 0
+  - typ: aufdecken
+    kontext: Buch S. 45/13
+    schaubild: *s4513
+    frage: Gib einen möglichen Funktionsterm für $f$ an und erläutere deine Überlegungen.
+    loesung: >-
+      $f(x) = x^2 \cdot e^{-x}$. Doppelte Nullstelle bei $0$ (Berührpunkt), $f(x) \geq 0$, für $x \to +\infty$ gegen $0^+$
+      ($e^{-x}$ dominiert), für $x \to -\infty$ gegen $+\infty$. Hochpunkt bei $\left(2 \;\middle|\; \frac{4}{e^2}\right)$.
+  - typ: eingabe
+    frage: $f(x) = x \cdot e^{-x}$ hat $f''(x) = e^{-x}(x - 2)$. Gib die $y$-Koordinate des Wendepunkts exakt an.
+    prefix: $y_W =$
+    answer: \frac{2}{e^2}
+    loesung: $y_W = \frac{2}{e^2}$
+    erklaerung: $f''(x) = 0$ bei $x = 2$, und $f(2) = 2e^{-2}$.
+  - typ: mc
+    frage: Wo ist der Graph von $f(x) = x \cdot e^{-x}$ rechtsgekrümmt?
+    optionen: ['$]-\infty; 2]$', '$[2; \infty[$', '$]-\infty; 1]$', '$\mathbb{R}$']
+    richtig: 0
+    erklaerung: $f''(x) = e^{-x}(x - 2) < 0$ genau für $x < 2$.
+  - typ: wahrfalsch
+    frage: Der Graph von $f(x) = x \cdot e^{-x}$ hat eine waagrechte Asymptote.
+    wahr: true
+    gruende:
+      - Für $x \to +\infty$ gilt $x \cdot e^{-x} \to 0$, weil $e^{-x}$ dominiert. Die $x$-Achse ist Asymptote.
+      - Für $x \to -\infty$ geht $f(x)$ gegen $0$.
+      - Jede Funktion mit $e$ hat die Asymptote $y = 0$.
+    grund: 0
 
 uebungen:
+  - level: schwer
+    quelle: Unterricht
+    aufgabe: >-
+      $f(x) = x \cdot e^{-x}$. Untersuche Nullstellen, Grenzverhalten, Monotonie, Extrempunkte, Krümmung und Wendepunkt.
+    ansatz: Produkt- und Kettenregel, $e^{-x}$ ausklammern. Weil $e^{-x} > 0$, entscheidet nur der andere Faktor.
+    rechnung: |
+      $f(x) = 0 \Rightarrow x = 0$. Für $x \to +\infty$ gegen $0^+$, für $x \to -\infty$ gegen $-\infty$.
+
+      $f'(x) = e^{-x}(1 - x)$: positiv für $x < 1$, negativ für $x > 1$. $f(1) = \frac{1}{e}$.
+
+      $f''(x) = e^{-x}(x - 2)$: negativ für $x < 2$, positiv für $x > 2$. $f(2) = \frac{2}{e^2}$.
+    ergebnis: >-
+      Nullstelle $x = 0$, Asymptote $y = 0$ für $x \to +\infty$. Streng monoton steigend in $]-\infty; 1]$, fallend in $[1; \infty[$,
+      Hochpunkt $\left(1 \;\middle|\; \frac{1}{e}\right)$. Rechtsgekrümmt in $]-\infty; 2]$, linksgekrümmt in $[2; \infty[$,
+      Wendepunkt $\left(2 \;\middle|\; \frac{2}{e^2}\right)$.
+  - level: schwer
+    quelle: Buch S. 45/13 (Fortsetzung)
+    aufgabe: Bestimme die Wendestellen von $f(x) = x^2 \cdot e^{-x}$ und das Krümmungsverhalten.
+    ansatz: $f'(x) = e^{-x}(2x - x^2)$ noch einmal mit Produkt- und Kettenregel ableiten.
+    rechnung: >-
+      $f''(x) = -e^{-x}(2x - x^2) + e^{-x}(2 - 2x) = e^{-x}(x^2 - 4x + 2)$. $x^2 - 4x + 2 = 0 \Rightarrow x = 2 \pm \sqrt{2}$.
+    ergebnis: >-
+      Wendestellen $x = 2 - \sqrt{2} \approx 0{,}59$ und $x = 2 + \sqrt{2} \approx 3{,}41$. Linksgekrümmt für $x \leq 2 - \sqrt{2}$
+      und $x \geq 2 + \sqrt{2}$, rechtsgekrümmt dazwischen.
   - level: schwer
     quelle: Buch S. 45/13
     aufgabe: $f(x) = x^2 \cdot e^{-x}$. Bestimme die Extrempunkte und das Verhalten für $x \to \pm\infty$ und skizziere den Graphen.

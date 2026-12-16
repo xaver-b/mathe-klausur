@@ -97,11 +97,61 @@ quiz:
     optionen: ['$y = -\frac{3}{2}e \cdot x + e$', '$y = -\frac{3}{2}e \cdot x - e$', '$y = \frac{3}{2}e \cdot x - 2e$', '$y = -\frac{1}{2}e \cdot x$']
     richtig: 0
     erklaerung: $f(1) = -\frac{1}{2}e$, $f'(1) = \frac{1}{2}e - 2e = -\frac{3}{2}e$ und $t = -\frac{1}{2}e + \frac{3}{2}e = e$.
-  - typ: mc
-    frage: Wahr oder falsch? Die Graphen von $e^x$ und $e^{-x}$ sind zueinander symmetrisch.
-    optionen: ['wahr, zur y-Achse', 'wahr, zur x-Achse', falsch]
-    richtig: 0
-    erklaerung: $e^{-x} = f(-x)$ ist die Spiegelung an der $y$-Achse.
+  - typ: wahrfalsch
+    kontext: Buch S. 39/10, Aussagen über $f(x) = e^x$.
+    frage: Die Definitionsmenge von $f$ ist $\mathbb{R}$.
+    wahr: true
+    gruende:
+      - Für $x$ darf jede beliebige reelle Zahl eingesetzt werden, $e^x$ ist überall definiert.
+      - Weil $e^x$ nie null wird.
+      - Weil die Wertemenge $\mathbb{R}$ ist.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: Buch S. 39/10, Aussagen über $f(x) = e^x$.
+    frage: Die Wertemenge von $f$ ist $\mathbb{R}$.
+    wahr: false
+    gruende:
+      - Es gilt $e^x > 0$ für alle $x \in \mathbb{R}$, also ist $W = \mathbb{R}^+$.
+      - Für große negative $x$ wird $e^x$ negativ, aber nie $0$.
+      - $W = [1; \infty[$, weil $e^0 = 1$ ist.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: Buch S. 39/10, Aussagen über $f(x) = e^x$.
+    frage: Für $x < 0$ gilt $e^x < 0$.
+    wahr: false
+    gruende:
+      - Es ist $e^x > 0$ für alle $x$. Für $x < 0$ gilt $0 < e^x < 1$.
+      - Für $x < 0$ ist $e^x = 0$.
+      - Das gilt nur für $x < -1$.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: Buch S. 39/10
+    frage: Die Graphen von $f_1(x) = e^x$ und $f_2(x) = e^{-x}$ liegen symmetrisch zur $y$-Achse.
+    wahr: true
+    gruende:
+      - Es gilt $f_1(x) = f_2(-x)$. Der eine Graph ist das Spiegelbild des anderen an der $y$-Achse.
+      - Beide Graphen gehen durch $(0 \mid 1)$, das reicht als Begründung.
+      - Es gilt $f_2(x) = -f_1(x)$, also Spiegelung an der $y$-Achse.
+    grund: 0
+    erklaerung: Ein gemeinsamer Punkt allein beweist keine Symmetrie. $-f_1(x)$ wäre die Spiegelung an der $x$-Achse.
+  - typ: wahrfalsch
+    kontext: Buch S. 39/10, Aussagen über $f(x) = e^x$.
+    frage: Wegen $f''(x) = e^x > 0$ ist $G_f$ rechtsgekrümmt.
+    wahr: false
+    gruende:
+      - $f''(x) > 0$ bedeutet linksgekrümmt. $G_f$ ist überall linksgekrümmt.
+      - $G_f$ ist gar nicht gekrümmt, weil $e^x$ keine Wendepunkte hat.
+      - Rechtsgekrümmt wäre richtig, aber die Begründung muss mit $f'$ erfolgen.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Der Graph von $g(x) = e^{x-2}$ entsteht aus $G_{e^x}$ durch Verschiebung um $2$ nach links.
+    wahr: false
+    gruende:
+      - $x - 2$ bedeutet Verschiebung um $2$ nach rechts, denn $g(2) = e^0 = 1$, der Punkt $(0 \mid 1)$ wandert zu $(2 \mid 1)$.
+      - $e^{x-2} = e^x - 2$, also Verschiebung um $2$ nach unten.
+      - $e^{x-2} = \frac{e^x}{2}$, also eine Stauchung.
+    grund: 0
+    erklaerung: Es gilt auch $e^{x-2} = \frac{1}{e^2} \cdot e^x$. Dieselbe Kurve kann man also auch als Stauchung mit Faktor $\frac{1}{e^2}$ sehen.
   - typ: mc
     frage: $f_a(x) = a \cdot e^x + 2$. Für welches $a$ schneidet die Tangente in $P(0 \mid f_a(0))$ die $x$-Achse bei $x = -1{,}5$?
     optionen: ['$a = 2$', '$a = 4$', '$a = -4$', '$a = 1{,}5$']

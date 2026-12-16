@@ -136,6 +136,23 @@ quiz:
   - typ: aufdecken
     frage: Leite ab, $f(x) = \cos(6x^4)$.
     loesung: $f'(x) = -\sin(6x^4) \cdot 24x^3 = -24x^3\sin(6x^4)$
+  - typ: wahrfalsch
+    frage: Es gilt $(\sin(3x))' = \cos(3x)$.
+    wahr: false
+    gruende:
+      - Die innere Ableitung fehlt. Richtig ist $(\sin(3x))' = 3\cos(3x)$.
+      - Richtig wäre $-\cos(3x)$.
+      - Richtig wäre $\cos(3)$, weil $3x$ abgeleitet $3$ ergibt.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Für $g(x) = f(x + c)$ gilt $g'(x) = f'(x + c)$.
+    wahr: true
+    gruende:
+      - Kettenregel mit der inneren Funktion $x + c$, deren Ableitung $1$ ist. Also $g'(x) = f'(x + c) \cdot 1$.
+      - Konstanten fallen beim Ableiten weg, also $g'(x) = f'(x)$.
+      - Das gilt nur für $c = 0$.
+    grund: 0
+    erklaerung: Geometrisch ist $G_g$ nur verschoben, also ist auch der Graph der Ableitung nur verschoben.
 
 uebungen:
   - level: schwer

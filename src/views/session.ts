@@ -3,7 +3,7 @@ import { topicById, topics, type Karte, type QuizItem, type Topic } from '../con
 import { cardIds, cardQueues, itemState, NEW_PER_DAY, quizIds, record, save, state } from '../store';
 import { icons } from '../icons';
 import { onLeave } from '../nav';
-import { fillGaps, renderQuestion, type Outcome } from './questions';
+import { fillGaps, renderQuestion, wfSolution, type Outcome } from './questions';
 
 interface Item {
   id: string;
@@ -333,6 +333,8 @@ function solutionText(q: QuizItem): string {
       return q.schritte.map((s: string, k: number) => `${k + 1}. ${s}`).join('<br>');
     case 'luecke':
       return fillGaps(q);
+    case 'wahrfalsch':
+      return wfSolution(q);
     case 'fehler':
       return `Fehler in Zeile ${q.fehler + 1}: ${q.erklaerung ?? ''}`;
     default:

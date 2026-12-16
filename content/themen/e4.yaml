@@ -76,6 +76,14 @@ quiz:
     loesung: >-
       $\frac{(x + h)^2 + 3(x + h) - x^2 - 3x}{h} = \frac{2xh + h^2 + 3h}{h} = 2x + h + 3 \to 2x + 3$.
       Also $f'(x) = 2x + 3$.
+  - typ: wahrfalsch
+    frage: Im Differenzenquotienten darf man $h = 0$ sofort einsetzen.
+    wahr: false
+    gruende:
+      - Vor dem Kürzen erhält man $\frac{0}{0}$, das ist nicht definiert. Erst $h$ ausklammern und kürzen, dann $h \to 0$.
+      - Man darf, weil $h$ sowieso gegen $0$ geht.
+      - Man darf, das Ergebnis ist dann immer $0$.
+    grund: 0
 
 uebungen:
   - level: mittel

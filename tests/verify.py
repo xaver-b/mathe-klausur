@@ -196,6 +196,46 @@ f = -exp(-3*x) + exp(-x)
 xm = log(3)/2
 check('II3 S.48/6 HoP', simplify(diff(f, x).subs(x, xm)) == 0 and simplify(f.subs(x, xm) - 2/(3*sqrt(3))) == 0)
 
+# ===== Ergänzungen: Kurvendiskussion, Veränderungen, Wahr/Falsch =====
+f = x**3 - 3*x
+g = 2*f.subs(x, x - 1) + 3
+check('Veränd. g HoP (0|7)', g.subs(x, 0) == 7 and diff(g, x).subs(x, 0) == 0 and diff(g, x, 2).subs(x, 0) < 0)
+check('Veränd. g TiP (2|-1)', g.subs(x, 2) == -1 and diff(g, x).subs(x, 2) == 0 and diff(g, x, 2).subs(x, 2) > 0)
+check('Veränd. g(1)=3', g.subs(x, 1) == 3)
+same('f(-x) = -f(x)', f.subs(x, -x), -f)
+check('H(1|3) -> 2f(x-3)-1: (4|5)', (1 + 3, 2*3 - 1) == (4, 5))
+check('f_a(x)=a(x+3)^2-4 Scheitel', diff(a*(x + 3)**2 - 4, x).subs(x, -3) == 0 and (a*(x + 3)**2 - 4).subs(x, -3) == -4)
+check('cos gerade', simplify(cos(-x) - cos(x)) == 0)
+check('sin WP bei pi', diff(sin(x), x, 2).subs(x, pi) == 0 and diff(sin(x), x, 3).subs(x, pi) != 0)
+f = sin(x) + x/2
+check('sin+x/2 Extremstellen', set(solveset(diff(f, x), x, Interval(0, 2*pi))) == {2*pi/3, 4*pi/3})
+same('sin+x/2 HoP y', f.subs(x, 2*pi/3), sqrt(3)/2 + pi/3)
+same('sin+x/2 TiP y', f.subs(x, 4*pi/3), -sqrt(3)/2 + 2*pi/3)
+check('sin+x/2 Art', diff(f, x, 2).subs(x, 2*pi/3) < 0 and diff(f, x, 2).subs(x, 4*pi/3) > 0)
+check('sin+x/2 WP', set(solveset(diff(f, x, 2), x, Interval.open(0, 2*pi))) == {pi} and f.subs(x, pi) == pi/2 and diff(f, x, 3).subs(x, pi) != 0)
+check('sin+x/2 monoton fallend', diff(f, x).subs(x, pi) < 0 and diff(f, x).subs(x, 1) > 0 and diff(f, x).subs(x, 5) > 0)
+gS = f.subs(x, x - pi) + 1
+check('K20 g WP (2pi | pi/2+1)', simplify(gS.subs(x, 2*pi) - (pi/2 + 1)) == 0 and simplify(diff(gS, x, 2).subs(x, 2*pi)) == 0)
+f = x*exp(-x)
+same('x e^-x f\'\'', diff(f, x, 2), exp(-x)*(x - 2))
+same('x e^-x WP', f.subs(x, 2), 2/E**2)
+check('x e^-x Krümmung', diff(f, x, 2).subs(x, 0) < 0 and diff(f, x, 2).subs(x, 3) > 0)
+check('x e^-x Asymptote', limit(f, x, oo) == 0 and limit(f, x, -oo) == -oo)
+f = x**2*exp(-x)
+same('x^2 e^-x f\'\'', diff(f, x, 2), exp(-x)*(x**2 - 4*x + 2))
+check('x^2 e^-x Wendestellen', set(solve(x**2 - 4*x + 2, x)) == {2 - sqrt(2), 2 + sqrt(2)})
+check('S.45/13 (A) x^2 e^x -> oo', limit(x**2*exp(x), x, oo) == oo)
+check('S.45/13 (B) x^3 e^-x < 0 für x<0', (x**3*exp(-x)).subs(x, -1) < 0)
+check('S.45/13 (C) f\'\'(0) != 0', diff(f, x, 2).subs(x, 0) == 2)
+check('S.45/13 (D) f\'\'(2) < 0', diff(f, x, 2).subs(x, 2) < 0)
+check('e^(x-2) bei 2', exp(x - 2).subs(x, 2) == 1)
+gE = -exp(x + 1) + 2
+check('K22 Asymptote 2, W<2', limit(gE, x, -oo) == 2 and limit(gE, x, oo) == -oo)
+check('ln(1+1) != 0', log(2) != log(1) + log(1))
+check('e^2x-4e^x-5 nur ln5', solve(exp(2*x) - 4*exp(x) - 5, x) == [log(5)])
+check('sin x = 1/2 zwei Lösungen', len(solveset(sin(x) - R(1, 2), x, Interval(0, 2*pi))) == 2)
+same('(x*f)\'(2) Produktregel', diff(x*symbols('F', cls=__import__('sympy').Function)(x), x).subs(x, 2), symbols('F', cls=__import__('sympy').Function)(2) + 2*diff(symbols('F', cls=__import__('sympy').Function)(x), x).subs(x, 2))
+
 # ===== Klausur (Stichproben) =====
 check('K13 Fläche', R(1, 2) * R(25, 4) * R(5, 2) == R(125, 16))
 check('K14 a<-6', simplify((1 + 3/a).subs(a, -6) - R(1, 2)) == 0)

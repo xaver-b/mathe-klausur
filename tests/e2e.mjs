@@ -250,6 +250,25 @@ async function context(opts) {
     await page.click(`.line-btn[data-k="${q.fehler}"]`);
     await expectGood();
   });
+  await step('Quiz: Wahr/Falsch mit Begründung', async () => {
+    const q = await openQ('wahrfalsch');
+    await page.click(`.tf-btn[data-v="${q.wahr ? 1 : 0}"]`);
+    await page.click(`.reason[data-k="${q.grund}"]`);
+    await expectGood();
+  });
+  await step('Quiz: Wahr/Falsch mit falscher Begründung zählt als falsch', async () => {
+    const q = await openQ('wahrfalsch');
+    await page.click(`.tf-btn[data-v="${q.wahr ? 1 : 0}"]`);
+    await page.click(`.reason[data-k="${q.grund === 0 ? 1 : 0}"]`);
+    await page.waitForSelector('.fb.bad');
+  });
+  await step('Quiz: Wahr/Falsch mit Schaubild (Buch S. 45/13)', async () => {
+    const n = quiz.ii2.findIndex((q) => q.schaubild);
+    await page.goto(base + '#/ueben');
+    await page.goto(base + `#/quiz/ii2/${n}`);
+    await page.waitForSelector('.q-plot svg path.curve');
+  });
+
   await step('Quiz: Aufdecken und selbst bewerten', async () => {
     await openQ('aufdecken');
     await page.click('[data-reveal]');
@@ -323,7 +342,10 @@ async function context(opts) {
       await page.waitForSelector('.q-body, .summary');
       if (await page.locator('.summary').count()) break;
       const typ = await page.evaluate(() => document.querySelector('.q-hint')?.textContent ?? '');
-      if (await page.locator('.opt').count()) await page.locator('.opt').first().click();
+      if (await page.locator('.tf-btn').count()) {
+        await page.locator('.tf-btn').first().click();
+        await page.locator('.reason').first().click();
+      } else if (await page.locator('.opt').count()) await page.locator('.opt').first().click();
       else if (await page.locator('.line-btn').count()) await page.locator('.line-btn').first().click();
       else if (await page.locator('[data-reveal]').count()) {
         await page.click('[data-reveal]');

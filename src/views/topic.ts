@@ -115,6 +115,7 @@ const TYPE_NAMES: Record<string, string> = {
   fehler: 'Fehler finden',
   aufdecken: 'Aufdecken',
   eingabe: 'Mathe-Tastatur',
+  wahrfalsch: 'Wahr oder falsch',
 };
 
 function renderLaunch(body: HTMLElement, t: Topic, tab: string) {

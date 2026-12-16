@@ -318,6 +318,83 @@ aufgaben:
         be: 4
         loesung: $f'(x) = e^{-x}\left(3e^{-2x} - 1\right) = 0 \Rightarrow x = \frac{1}{2}\ln 3$, $f'' < 0$, also Hochpunkt $\left(\frac{1}{2}\ln 3 \;\middle|\; \frac{2}{3\sqrt{3}}\right)$.
 
+  - id: K20
+    themen: [i3, e1]
+    niveau: 1
+    minuten: 14
+    einleitung: Gegeben ist $f(x) = \sin x + \frac{1}{2}x$ im Intervall $[0; 2\pi]$.
+    teile:
+      - aufgabe: Bestimme Lage und Art der Extrempunkte.
+        be: 5
+        loesung: >-
+          $f'(x) = \cos x + \frac{1}{2} = 0 \Rightarrow x = \frac{2\pi}{3}$ oder $x = \frac{4\pi}{3}$. $f''(x) = -\sin x$:
+          Hochpunkt $\left(\frac{2\pi}{3} \;\middle|\; \frac{1}{2}\sqrt{3} + \frac{\pi}{3}\right)$, Tiefpunkt $\left(\frac{4\pi}{3} \;\middle|\; -\frac{1}{2}\sqrt{3} + \frac{2\pi}{3}\right)$.
+      - aufgabe: Gib das Monotonieverhalten von $G_f$ an.
+        be: 2
+        loesung: Streng monoton steigend in $\left[0; \frac{2\pi}{3}\right]$ und $\left[\frac{4\pi}{3}; 2\pi\right]$, fallend in $\left[\frac{2\pi}{3}; \frac{4\pi}{3}\right]$.
+      - aufgabe: Bestimme den Wendepunkt und das Krümmungsverhalten.
+        be: 3
+        loesung: $f''(x) = -\sin x = 0$ in $]0; 2\pi[$ nur bei $\pi$, $f'''(\pi) = 1 \neq 0$. Wendepunkt $\left(\pi \;\middle|\; \frac{\pi}{2}\right)$, rechtsgekrümmt in $[0; \pi]$, linksgekrümmt in $[\pi; 2\pi]$.
+      - aufgabe: Beschreibe, wie der Graph von $g(x) = f(x - \pi) + 1$ aus $G_f$ hervorgeht, und gib den Wendepunkt von $G_g$ ohne Rechnung an.
+        be: 3
+        loesung: Verschiebung um $\pi$ nach rechts und um $1$ nach oben. Wendepunkt $\left(2\pi \;\middle|\; \frac{\pi}{2} + 1\right)$.
+
+  - id: K21
+    themen: [ii2]
+    niveau: 2
+    minuten: 16
+    einleitung: Gegeben ist $f(x) = x \cdot e^{-x}$, $x \in \mathbb{R}$.
+    teile:
+      - aufgabe: Bestimme die Nullstelle und das Verhalten von $f$ für $x \to \pm\infty$.
+        be: 3
+        loesung: $x = 0$. Für $x \to +\infty$ gegen $0^+$ ($e^{-x}$ dominiert), für $x \to -\infty$ gegen $-\infty$.
+      - aufgabe: Untersuche das Monotonieverhalten und bestimme den Extrempunkt.
+        be: 4
+        loesung: $f'(x) = e^{-x}(1 - x)$. Steigend in $]-\infty; 1]$, fallend in $[1; \infty[$, Hochpunkt $\left(1 \;\middle|\; \frac{1}{e}\right)$.
+      - aufgabe: Bestimme den Wendepunkt und das Krümmungsverhalten.
+        be: 4
+        loesung: $f''(x) = e^{-x}(x - 2)$. Wendepunkt $\left(2 \;\middle|\; \frac{2}{e^2}\right)$, rechtsgekrümmt in $]-\infty; 2]$, linksgekrümmt in $[2; \infty[$.
+      - aufgabe: Beurteile die Aussagen und begründe. (1) $G_f$ hat eine waagrechte Asymptote. (2) Der Graph von $g(x) = f(x) + 1$ hat denselben Hochpunkt wie $G_f$.
+        be: 4
+        loesung: >-
+          (1) Wahr: Für $x \to +\infty$ gilt $f(x) \to 0$, also ist $y = 0$ Asymptote.
+          (2) Falsch: Die Hochstelle $x = 1$ bleibt, aber der Hochpunkt wird um $1$ nach oben verschoben, also $\left(1 \;\middle|\; \frac{1}{e} + 1\right)$.
+
+  - id: K22
+    themen: [ii1]
+    niveau: 1
+    minuten: 10
+    einleitung: Gegeben ist die natürliche Exponentialfunktion $f(x) = e^x$ (nach Buch S. 39/10).
+    teile:
+      - aufgabe: Beurteile die Aussagen und begründe. (1) Die Wertemenge von $f$ ist $\mathbb{R}$. (2) Für $x < 0$ gilt $e^x < 0$.
+        be: 4
+        loesung: (1) Falsch, $W = \mathbb{R}^+$, da $e^x > 0$ für alle $x$. (2) Falsch, für $x < 0$ gilt $0 < e^x < 1$.
+      - aufgabe: Beurteile die Aussagen und begründe. (3) Die Graphen von $e^x$ und $e^{-x}$ liegen symmetrisch zur $y$-Achse. (4) Wegen $f''(x) = e^x > 0$ ist $G_f$ rechtsgekrümmt.
+        be: 4
+        loesung: (3) Wahr, denn $e^{-x} = f(-x)$. (4) Falsch, $f''(x) > 0$ bedeutet linksgekrümmt.
+      - aufgabe: Beschreibe, wie der Graph von $g(x) = -e^{x+1} + 2$ aus $G_f$ entsteht, und gib die Wertemenge und die Asymptote von $G_g$ an.
+        be: 3
+        loesung: Verschiebung um $1$ nach links, Spiegelung an der $x$-Achse, Verschiebung um $2$ nach oben. $W = ]-\infty; 2[$, Asymptote $y = 2$ für $x \to -\infty$.
+
+  - id: K23
+    themen: [e1]
+    niveau: 1
+    minuten: 12
+    einleitung: Gegeben ist $f(x) = x^3 - 3x$ mit dem Hochpunkt $H(-1 \mid 2)$ und dem Tiefpunkt $T(1 \mid -2)$.
+    teile:
+      - aufgabe: Beschreibe, wie der Graph von $g(x) = 2 \cdot f(x - 1) + 3$ aus $G_f$ hervorgeht.
+        be: 3
+        loesung: Verschiebung um $1$ nach rechts, Streckung mit Faktor $2$ in $y$-Richtung, Verschiebung um $3$ nach oben.
+      - aufgabe: Gib die Extrempunkte von $G_g$ ohne Rechnung an.
+        be: 2
+        loesung: Hochpunkt $(0 \mid 7)$, Tiefpunkt $(2 \mid -1)$.
+      - aufgabe: Beurteile die Aussage „$g$ hat dieselben Nullstellen wie $f$“.
+        be: 2
+        loesung: Falsch. Gegenbeispiel $f(0) = 0$, aber $g(1) = 2f(0) + 3 = 3 \neq 0$.
+      - aufgabe: Zeige, dass $f(-x) = -f(x)$ gilt, und erkläre, was das für $G_f$ bedeutet.
+        be: 3
+        loesung: $f(-x) = -x^3 + 3x = -(x^3 - 3x) = -f(x)$. $G_f$ ist punktsymmetrisch zum Ursprung, Spiegelung an der $y$-Achse und an der $x$-Achse ergeben denselben Graphen.
+
   - id: K19
     themen: [ii3]
     niveau: 1

@@ -122,6 +122,23 @@ quiz:
   - typ: aufdecken
     frage: Leite ab, $f(x) = (2x - 1) \cdot \cos x$.
     loesung: $f'(x) = 2\cos x + (2x - 1)(-\sin x) = 2\cos x - (2x - 1)\sin x$
+  - typ: wahrfalsch
+    frage: Für differenzierbare Funktionen gilt $(u \cdot v)' = u' \cdot v'$.
+    wahr: false
+    gruende:
+      - Gegenbeispiel $u(x) = v(x) = x$. Dann ist $(x \cdot x)' = (x^2)' = 2x$, aber $u' \cdot v' = 1 \cdot 1 = 1$.
+      - Das gilt nur, wenn $u$ und $v$ Polynome sind.
+      - Das gilt, weil man Produkte faktorweise ableitet.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Gilt $f(2) = 0$ und $f'(2) = 0$, so hat auch $g(x) = x \cdot f(x)$ bei $x = 2$ eine waagrechte Tangente.
+    wahr: true
+    gruende:
+      - Produktregel $g'(2) = f(2) + 2 \cdot f'(2) = 0 + 0 = 0$.
+      - $g$ ist nur eine Streckung von $f$, also bleibt alles gleich.
+      - $g'(2) = 1 \cdot f'(2) = 0$.
+    grund: 0
+    erklaerung: Die dritte Begründung hat das richtige Ergebnis, aber eine falsche Rechnung. In der Klausur zählt die Begründung.
 
 uebungen:
   - level: schwer

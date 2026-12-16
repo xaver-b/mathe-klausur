@@ -92,6 +92,23 @@ quiz:
   - typ: aufdecken
     frage: Gib alle Lösungen von $\sin x = 1$ an.
     loesung: $x = \frac{\pi}{2} + n \cdot 2\pi$ mit $n \in \mathbb{Z}$.
+  - typ: wahrfalsch
+    frage: Die Gleichung $\sin x = \frac{1}{2}$ hat im Intervall $[0; 2\pi]$ genau eine Lösung.
+    wahr: false
+    gruende:
+      - Der Sinus ist im 1. und 2. Quadranten positiv. Es gibt zwei Lösungen, $\frac{\pi}{6}$ und $\frac{5\pi}{6}$.
+      - Die Sinusfunktion nimmt jeden Wert genau einmal an.
+      - Es gibt unendlich viele Lösungen im Intervall $[0; 2\pi]$.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Für alle $x$ gilt $\cos(-x) = \cos x$.
+    wahr: true
+    gruende:
+      - Der Winkel $-x$ gehört zum an der $x$-Achse gespiegelten Punkt auf dem Einheitskreis. Die $x$-Koordinate, also der Kosinus, bleibt gleich.
+      - Das gilt nur für $x = 0$.
+      - Das Minus zieht man immer vor die Funktion, also $\cos(-x) = -\cos x$.
+    grund: 0
+    erklaerung: Der Graph des Kosinus ist achsensymmetrisch zur $y$-Achse. Beim Sinus gilt dagegen $\sin(-x) = -\sin x$.
 
 uebungen:
   - level: mittel

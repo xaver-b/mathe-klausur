@@ -580,6 +580,66 @@ body.kb-open main {
   box-shadow: inset 4px 0 0 var(--red);
 }
 
+/* Wahr oder falsch */
+.claim-label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--ui);
+  font-size: var(--s-1);
+  font-weight: 700;
+  color: var(--marker-strong);
+}
+.q-context {
+  margin-bottom: 12px;
+  font-family: var(--serif);
+  font-size: var(--s1);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.q-context p {
+  margin: 0;
+}
+.q-plot {
+  margin-bottom: 14px;
+}
+.q-plot .plot-title {
+  display: none;
+}
+.tf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tf-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 64px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--s1);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tf-btn.on {
+  border-color: var(--ink);
+  background: var(--ink-soft);
+  color: var(--ink);
+}
+.reasons {
+  margin-top: 18px;
+}
+.reasons-label {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.reasons .options {
+  grid-template-columns: 1fr;
+}
+
 /* Aufdecken */
 .paper-note {
   display: flex;

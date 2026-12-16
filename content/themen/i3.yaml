@@ -136,8 +136,58 @@ quiz:
     loesung: >-
       $f\left(\frac{\pi}{2}\right) = 0$ und $m = -\sin\frac{\pi}{2} = -1$. Aus $0 = -\frac{\pi}{2} + t$ folgt
       $t = \frac{\pi}{2}$, also $y = -x + \frac{\pi}{2}$.
+  - typ: wahrfalsch
+    frage: Der Graph der Sinusfunktion hat bei $x = \pi$ einen Wendepunkt.
+    wahr: true
+    gruende:
+      - $(\sin x)'' = -\sin x$ ist bei $\pi$ null und wechselt dort das Vorzeichen, denn $(\sin x)''' = -\cos\pi = 1 \neq 0$.
+      - Bei $x = \pi$ ist $\sin x = 0$, und jede Nullstelle ist ein Wendepunkt.
+      - Bei $x = \pi$ ist die Tangente waagrecht.
+    grund: 0
+    erklaerung: Dass Nullstelle und Wendestelle hier zusammenfallen, ist Zufall der Sinusfunktion. Begründet wird immer über $f''$.
+  - typ: wahrfalsch
+    frage: Der Graph von $g(x) = \sin x + 1$ hat dieselben Extremstellen wie der Graph von $\sin x$.
+    wahr: true
+    gruende:
+      - Die Verschiebung um $1$ in $y$-Richtung ändert die Ableitung nicht, $g'(x) = \cos x$. Die $x$-Werte der Extrempunkte bleiben gleich.
+      - Die Extrempunkte bleiben gleich, also auch ihre $y$-Koordinaten.
+      - $g$ hat keine Extremstellen, weil $g$ immer positiv ist.
+    grund: 0
+    erklaerung: Die Extremstellen ($x$-Werte) bleiben, die Extrempunkte rutschen um $1$ nach oben.
+  - typ: eingabe
+    frage: $f(x) = \sin x + \frac{1}{2}x$ im Intervall $[0; 2\pi]$. An welcher Stelle hat $G_f$ einen Wendepunkt?
+    prefix: $x =$
+    answer: \pi
+    loesung: $x = \pi$
+    erklaerung: $f''(x) = -\sin x = 0$ in $]0; 2\pi[$ nur bei $\pi$, und $f'''(\pi) = -\cos\pi = 1 \neq 0$.
+  - typ: mc
+    frage: $f(x) = \sin x + \frac{1}{2}x$ in $[0; 2\pi]$. Wo ist $G_f$ streng monoton fallend?
+    optionen: ['$\left[\frac{2\pi}{3}; \frac{4\pi}{3}\right]$', '$\left[0; \frac{2\pi}{3}\right]$', '$[\pi; 2\pi]$', 'nirgends']
+    richtig: 0
+    erklaerung: $f'(x) = \cos x + \frac{1}{2} < 0$ genau dann, wenn $\cos x < -\frac{1}{2}$, also zwischen $\frac{2\pi}{3}$ und $\frac{4\pi}{3}$.
 
 uebungen:
+  - level: schwer
+    quelle: Unterricht
+    aufgabe: >-
+      $f(x) = \sin x + \frac{1}{2}x$ im Intervall $[0; 2\pi]$. Bestimme Extrempunkte, Monotonieverhalten, Wendepunkt und
+      Krümmungsverhalten.
+    ansatz: $f'(x) = \cos x + \frac{1}{2}$, $f''(x) = -\sin x$, $f'''(x) = -\cos x$. Bei $\cos x = -\frac{1}{2}$ beide Lösungen in $[0; 2\pi]$ nehmen.
+    rechnung: |
+      $f'(x) = 0 \Rightarrow \cos x = -\frac{1}{2} \Rightarrow x_1 = \frac{2\pi}{3}$, $x_2 = \frac{4\pi}{3}$.
+
+      $f''\left(\frac{2\pi}{3}\right) = -\frac{1}{2}\sqrt{3} < 0$ und $f''\left(\frac{4\pi}{3}\right) = \frac{1}{2}\sqrt{3} > 0$.
+
+      $f\left(\frac{2\pi}{3}\right) = \frac{1}{2}\sqrt{3} + \frac{\pi}{3}$ und $f\left(\frac{4\pi}{3}\right) = -\frac{1}{2}\sqrt{3} + \frac{2\pi}{3}$.
+
+      $f''(x) = -\sin x = 0$ in $]0; 2\pi[$ nur bei $x = \pi$, $f'''(\pi) = 1 \neq 0$, $f(\pi) = \frac{\pi}{2}$.
+
+      $f''(x) = -\sin x < 0$ in $]0; \pi[$ und $> 0$ in $]\pi; 2\pi[$.
+    ergebnis: >-
+      Hochpunkt $\left(\frac{2\pi}{3} \;\middle|\; \frac{1}{2}\sqrt{3} + \frac{\pi}{3}\right)$, Tiefpunkt
+      $\left(\frac{4\pi}{3} \;\middle|\; -\frac{1}{2}\sqrt{3} + \frac{2\pi}{3}\right)$. Streng monoton steigend in
+      $\left[0; \frac{2\pi}{3}\right]$ und $\left[\frac{4\pi}{3}; 2\pi\right]$, fallend in $\left[\frac{2\pi}{3}; \frac{4\pi}{3}\right]$.
+      Wendepunkt $\left(\pi \;\middle|\; \frac{\pi}{2}\right)$, rechtsgekrümmt in $[0; \pi]$, linksgekrümmt in $[\pi; 2\pi]$.
   - level: schwer
     quelle: Buch S. 16/13
     aufgabe: >-

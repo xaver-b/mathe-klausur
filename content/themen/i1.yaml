@@ -124,6 +124,31 @@ quiz:
     loesung: >-
       $f_t'(x) = t^2 - 2tx = 0 \Rightarrow x = \frac{t}{2}$, $f_t''(x) = -2t < 0$, also Hochpunkt
       $\left(\frac{t}{2} \;\middle|\; \frac{t^3}{4}\right)$. Mit $t = 2x$ folgt die Ortskurve $y = 2x^3$.
+  - typ: wahrfalsch
+    frage: Alle Graphen der Schar $f_a(x) = x^3 - 3ax^2$ ($a \neq 0$) haben bei $x = 0$ einen Hochpunkt.
+    wahr: false
+    gruende:
+      - $f_a''(0) = -6a$ ist nur für $a > 0$ negativ. Für $a < 0$ ist $f_a''(0) > 0$, dann liegt bei $(0 \mid 0)$ ein Tiefpunkt.
+      - Bei $x = 0$ ist $f_a'(0) \neq 0$, also gibt es dort gar keinen Extrempunkt.
+      - Die Graphen der Schar haben überhaupt keine Extrempunkte.
+    grund: 0
+    erklaerung: Bei Parametern immer Fälle unterscheiden.
+  - typ: wahrfalsch
+    frage: Alle Graphen der Schar $g_a(x) = ax^3 - x$ gehen durch den Ursprung.
+    wahr: true
+    gruende:
+      - $g_a(0) = a \cdot 0 - 0 = 0$ gilt für jeden Wert von $a$.
+      - Das gilt nur für $a > 0$, weil es sonst keine Nullstellen gibt.
+      - Weil $x^3$ einen ungeraden Exponenten hat, liegt jeder Punkt auf der Winkelhalbierenden.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Bei $f_a(x) = a(x + 3)^2 - 4$ mit $a > 0$ wird die Parabel für größere $a$ schmaler, der Scheitel $(-3 \mid -4)$ bleibt gleich.
+    wahr: true
+    gruende:
+      - $a$ streckt nur in $y$-Richtung. Der Scheitel hängt nur von $+3$ und $-4$ ab und ändert sich nicht.
+      - Mit $a$ verschiebt sich der Scheitel nach rechts.
+      - $a$ bewirkt eine Spiegelung an der $x$-Achse.
+    grund: 0
 
 uebungen:
   - level: schwer

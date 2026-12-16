@@ -13,6 +13,20 @@ schaubilder:
       - { x: "-1", y: "2", color: green, label: "W(−1 | 2)" }
       - { x: "0", y: "0", color: ink, label: "T(0 | 0)" }
     info: Wo f′ (rot) die x-Achse mit Vorzeichenwechsel schneidet, hat f einen Extrempunkt.
+  - titel: Veränderungen $g(x) = a \cdot f(x - c) + d$ mit $f(x) = x^3 - 3x$
+    xr: [-4, 5]
+    yr: [-8, 10]
+    params:
+      - { name: a, min: -2, max: 2, step: 0.5, value: 1 }
+      - { name: c, min: -2, max: 2, step: 0.5, value: 0 }
+      - { name: d, min: -3, max: 3, step: 0.5, value: 0 }
+    fns:
+      - { f: "x^3 - 3*x", color: muted, dash: true, label: $f$ }
+      - { f: "a*((x - c)^3 - 3*(x - c)) + d", color: ink, label: $g$ }
+    pts:
+      - { x: "-1 + c", y: "2*a + d", color: red, label: "aus H(−1 | 2)" }
+      - { x: "1 + c", y: "-2*a + d", color: green, label: "aus T(1 | −2)" }
+    info: Aus (x | y) wird (x + {c} | {a}·y + {d}). Bei negativem a wird an der x-Achse gespiegelt, dann tauschen Hoch- und Tiefpunkt.
 
 karten:
   - frage: $f(x) = -x^4 + 2x^3$. Nullstellen mit Vielfachheit?
@@ -40,6 +54,10 @@ karten:
   - frage: Wendetangente von $f(x) = x^3 + 3x^2$?
     antwort: $W(-1 \mid 2)$, $m = f'(-1) = -3$, $t = -1$. Also $y = -3x - 1$.
     quelle: Schulheft
+  - frage: Wie entsteht $G_g$ mit $g(x) = a \cdot f(x - c) + d$ aus $G_f$, und wohin wandert ein Punkt $(x \mid y)$?
+    antwort: Um $c$ nach rechts, mit Faktor $a$ in $y$-Richtung strecken, um $d$ nach oben. Aus $(x \mid y)$ wird $(x + c \mid a \cdot y + d)$.
+  - frage: Wie beurteilt man eine Aussage als wahr oder falsch?
+    antwort: Wahr allgemein begründen (Rechnung oder Regel für alle Fälle). Für falsch reicht ein Gegenbeispiel.
   - frage: $f(x) = x^3 - 3x$. Extrem- und Wendepunkte?
     antwort: $f'(x) = 3x^2 - 3 = 0 \Rightarrow x = \pm 1$, $f''(x) = 6x$. Hochpunkt $(-1 \mid 2)$, Tiefpunkt $(1 \mid -2)$, Wendepunkt $(0 \mid 0)$.
 
@@ -122,6 +140,51 @@ quiz:
       $f'(x) = 3x^2 - 3 = 0 \Rightarrow x = \pm 1$. $f''(x) = 6x$: $f''(-1) = -6 < 0$, also
       Hochpunkt $(-1 \mid 2)$; $f''(1) = 6 > 0$, also Tiefpunkt $(1 \mid -2)$.
       $f''(x) = 0 \Rightarrow x = 0$, $f'''(0) = 6 \neq 0$, also Wendepunkt $(0 \mid 0)$.
+  - typ: wahrfalsch
+    frage: Ist $f'(x_0) = 0$, so hat $G_f$ bei $x_0$ einen Extrempunkt.
+    wahr: false
+    gruende:
+      - Gegenbeispiel $f(x) = x^3$. Es ist $f'(0) = 0$, aber $f'$ wechselt das Vorzeichen nicht, $(0 \mid 0)$ ist ein Terrassenpunkt.
+      - Extrempunkte gibt es nur dort, wo $f''(x_0) = 0$ ist.
+      - $f'(x_0) = 0$ ist eine hinreichende Bedingung für einen Extrempunkt.
+    grund: 0
+    erklaerung: $f'(x_0) = 0$ ist nur notwendig. Hinreichend ist zusätzlich ein Vorzeichenwechsel von $f'$ oder $f''(x_0) \neq 0$.
+  - typ: wahrfalsch
+    frage: Der Graph von $g(x) = f(x - 2)$ entsteht aus $G_f$ durch Verschiebung um $2$ nach links.
+    wahr: false
+    gruende:
+      - Es ist eine Verschiebung um $2$ nach rechts, denn $g(2) = f(0)$. Was bei $f$ an der Stelle $0$ passiert, passiert bei $g$ an der Stelle $2$.
+      - Das Minus bedeutet eine Verschiebung nach unten.
+      - $f(x - 2)$ ist eine Streckung in $x$-Richtung.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Ist $f''(x) < 0$ für alle $x$ in einem Intervall, so ist $G_f$ dort rechtsgekrümmt und $f'$ streng monoton fallend.
+    wahr: true
+    gruende:
+      - $f''$ ist die Ableitung von $f'$. Ist sie negativ, fällt $f'$, die Tangenten werden flacher, der Graph macht eine Rechtskurve.
+      - $f''(x) < 0$ heißt, dass $f$ dort negativ ist.
+      - Das gilt nur, wenn zusätzlich $f'(x) = 0$ ist.
+    grund: 0
+  - typ: zuordnen
+    frage: Ordne jedem Term die Veränderung von $G_f$ zu.
+    paare:
+      - ['$f(x) + 2$', 'Verschiebung um 2 nach oben']
+      - ['$f(x - 2)$', 'Verschiebung um 2 nach rechts']
+      - ['$2 \cdot f(x)$', 'Streckung in y-Richtung mit Faktor 2']
+      - ['$-f(x)$', 'Spiegelung an der x-Achse']
+      - ['$f(-x)$', 'Spiegelung an der y-Achse']
+  - typ: mc
+    frage: $f$ hat den Hochpunkt $H(1 \mid 3)$. Welchen Hochpunkt hat $g(x) = 2 \cdot f(x - 3) - 1$?
+    optionen: ['$(4 \mid 5)$', '$(-2 \mid 5)$', '$(4 \mid 6)$', '$(1 \mid 5)$']
+    richtig: 0
+    erklaerung: $x$-Koordinate $1 + 3 = 4$, $y$-Koordinate $2 \cdot 3 - 1 = 5$.
+  - typ: aufdecken
+    frage: >-
+      $f(x) = x^3 - 3x$ hat $H(-1 \mid 2)$ und $T(1 \mid -2)$. Beschreibe, wie $G_g$ mit $g(x) = 2 \cdot f(x - 1) + 3$
+      entsteht, gib die Extrempunkte von $G_g$ ohne Rechnung an und beurteile die Aussage „$g$ hat dieselben Nullstellen wie $f$“.
+    loesung: >-
+      Um $1$ nach rechts, Streckung mit Faktor $2$ in $y$-Richtung, um $3$ nach oben. Hochpunkt $(0 \mid 7)$, Tiefpunkt $(2 \mid -1)$.
+      Die Aussage ist falsch: $f(0) = 0$, aber $g(1) = 2f(0) + 3 = 3 \neq 0$.
 
 uebungen:
   - level: schwer
@@ -143,6 +206,21 @@ uebungen:
       $(0 \mid 0)$ ist Schnittpunkt mit der $x$-Achse, Terrassenpunkt und Wendepunkt. $(2 \mid 0)$ ist Schnittpunkt
       mit der $x$-Achse. Hochpunkt $\left(\frac{3}{2} \;\middle|\; \frac{27}{16}\right)$, Wendepunkt $(1 \mid 1)$.
       $f(x) \to -\infty$ für $x \to \pm\infty$.
+  - level: mittel
+    quelle: Unterricht
+    aufgabe: >-
+      $f(x) = x^3 - 3x$. a) Bestimme die Extrempunkte. b) Beschreibe, wie der Graph von $g(x) = 2 \cdot f(x - 1) + 3$ aus $G_f$ hervorgeht,
+      und gib die Extrempunkte von $G_g$ ohne Rechnung an. c) Beurteile die Aussage „$h(x) = f(-x)$ hat denselben Graphen wie $-f(x)$“.
+    ansatz: b) Jeder Punkt $(x \mid y)$ wird zu $(x + 1 \mid 2y + 3)$. c) $f(-x)$ ausrechnen.
+    rechnung: |
+      a) $f'(x) = 3x^2 - 3 = 0 \Rightarrow x = \pm 1$, $f''(x) = 6x$. $f(-1) = 2$, $f(1) = -2$.
+
+      b) $H(-1 \mid 2) \to (0 \mid 7)$ und $T(1 \mid -2) \to (2 \mid -1)$.
+
+      c) $f(-x) = (-x)^3 - 3(-x) = -x^3 + 3x = -f(x)$.
+    ergebnis: >-
+      a) Hochpunkt $(-1 \mid 2)$, Tiefpunkt $(1 \mid -2)$. b) Um $1$ nach rechts, Streckung mit Faktor $2$ in $y$-Richtung, um $3$ nach oben;
+      Hochpunkt $(0 \mid 7)$, Tiefpunkt $(2 \mid -1)$. c) Wahr, denn $f(-x) = -f(x)$: $G_f$ ist punktsymmetrisch zum Ursprung.
   - level: mittel
     quelle: AB Aufgabe 1c
     aufgabe: Beschreibe, wie $G_g$ mit $g(x) = 3 \cdot f(2x)$ aus $G_f$ hervorgeht ($f$ wie oben), und gib den Hochpunkt von $G_g$ an.
