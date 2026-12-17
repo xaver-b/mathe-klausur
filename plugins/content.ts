@@ -70,7 +70,7 @@ type Dict = Record<string, any>;
 
 // Alle Textfelder mit $…$ in HTML umwandeln. Felder, die Rohdaten sind
 // (Ausdrücke für Schaubilder, Antworten für den Vergleich), bleiben unverändert.
-const RAW_KEYS = new Set(['id', 'f', 'expr', 'x', 'y', 'answer', 'accept', 'vars', 'wahr', 'grund', 'info', 'color', 'dash', 'typ', 'type', 'name', 'min', 'max', 'step', 'value', 'xr', 'yr', 'level', 'be', 'minuten', 'themen', 'niveau', 'kind', 'richtig', 'asym', 'domain', 'when', 'sicher']);
+const RAW_KEYS = new Set(['id', 'f', 'expr', 'x', 'y', 'answer', 'accept', 'vars', 'wahr', 'grund', 'info', 'color', 'dash', 'typ', 'type', 'name', 'min', 'max', 'step', 'value', 'xr', 'yr', 'level', 'be', 'minuten', 'themen', 'niveau', 'kind', 'richtig', 'asym', 'domain', 'when', 'gruppe']);
 
 function renderDeep(md: ReturnType<typeof makeMd>, v: any, key = ''): any {
   if (typeof v === 'string') {

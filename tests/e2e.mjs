@@ -27,7 +27,7 @@ const expect = (cond, msg) => {
 const topicIds = yaml.load(fs.readFileSync('content/kapitel.yaml', 'utf8')).kapitel.flatMap((k) => k.themen.map((t) => t.id));
 const quiz = Object.fromEntries(topicIds.map((id) => [id, yaml.load(fs.readFileSync(`content/themen/${id}.yaml`, 'utf8')).quiz]));
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 async function context(opts) {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();

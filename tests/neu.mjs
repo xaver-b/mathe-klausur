@@ -1,4 +1,4 @@
-// Kurztest nur für die Inhalte vom 17.12. (II.1 Spiegelung, II.2 Fieberkurve, II.3 S. 49) und "kommt sicher dran".
+// Kurztest für die Inhalte vom 17.12. (II.1 Spiegelung, II.2 Fieberkurve, II.3 S. 49) und die Gewichtung im Klausurmodus.
 // Aufruf: node tests/neu.mjs [baseUrl]
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -53,24 +53,30 @@ for (const id of ids) {
   console.log(`${id}: ${y.quiz.length} Quiz, ${y.karten.length} Karten, ${n} Übungen geprüft`);
 }
 
-// Klausur: "Ganze Klausur" muss immer eine Fieber- und eine Spiegelungsaufgabe enthalten
+// Klausur: Fieber- und Spiegelungsaufgaben kommen häufiger, aber unmarkiert und höchstens eine pro Gruppe
+const gruppe = Object.fromEntries(yaml.load(fs.readFileSync('content/klausur.yaml', 'utf8')).aufgaben.filter((k) => k.gruppe).map((k) => [k.einleitung.slice(0, 25), k.gruppe]));
 await page.goto(base + '#/klausur');
 await page.waitForSelector('.draw');
-for (const nAuf of ['2', '3', '4']) {
-  await page.click(`[data-opt="n"] [data-v="${nAuf}"]`);
-  for (let r = 0; r < 12; r++) {
-    const t = await page.locator('.draw li').allTextContents();
-    const badges = await page.locator('.draw-sicher').count();
-    if (t.length !== +nAuf || badges !== 2) bad.push(`Ziehung n=${nAuf}: ${t.length} Aufgaben, ${badges} sichere`);
-    await page.click('#reroll');
-  }
+await page.click('[data-opt="n"] [data-v="3"]');
+const hits = { fieber: 0, spiegelung: 0 };
+const ZIEH = 100;
+for (let r = 0; r < ZIEH; r++) {
+  const sel = await page.evaluate(() => JSON.parse(JSON.stringify(window.__lastDraw ?? null)));
+  if (!sel) { bad.push('Ziehung nicht auslesbar'); break; }
+  const g = sel.map((k) => k.gruppe).filter(Boolean);
+  if (new Set(g).size !== g.length) bad.push(`Ziehung ${r}: zwei Aufgaben derselben Gruppe`);
+  g.forEach((x) => hits[x]++);
+  if (sel.length !== 3) bad.push(`Ziehung ${r}: ${sel.length} Aufgaben`);
+  await page.click('#reroll');
 }
+if (/sicher/i.test(await page.locator('main').innerText())) bad.push('Markierung "sicher" sichtbar');
+if (hits.fieber < 70 || hits.fieber > 97) bad.push(`Fieber in ${hits.fieber} von ${ZIEH} Ziehungen`);
+if (hits.spiegelung < 50 || hits.spiegelung > 88) bad.push(`Spiegelung in ${hits.spiegelung} von ${ZIEH} Ziehungen`);
+console.log(`Klausur: ${ZIEH} Ziehungen, Fieber ${hits.fieber}x, Spiegelung ${hits.spiegelung}x`);
 await page.click('[data-opt="level"] [data-v="schwer"]');
-if ((await page.locator('.draw-sicher').count()) !== 2) bad.push('Schwer: sichere Aufgaben fehlen');
 await page.click('#start');
 await page.waitForSelector('.paper .task');
 if (await katexErr()) bad.push('Klausurblatt: KaTeX-Fehler');
-console.log('Klausur: 36 Ziehungen geprüft');
 
 await browser.close();
 console.log(errors.length ? 'Konsolenfehler: ' + errors.slice(0, 3).join(' | ') : 'Keine Konsolenfehler');

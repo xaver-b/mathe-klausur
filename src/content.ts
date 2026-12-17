@@ -35,7 +35,7 @@ export interface Topic {
 export interface Chapter { id: string; title: string }
 
 export interface KlausurTeil { aufgabe: string; be: number; loesung: string }
-export interface KlausurAufgabe { id: string; themen: string[]; niveau: 1 | 2; minuten: number; einleitung: string; teile: KlausurTeil[]; sicher?: string }
+export interface KlausurAufgabe { id: string; themen: string[]; niveau: 1 | 2; minuten: number; einleitung: string; teile: KlausurTeil[]; gruppe?: string }
 
 const data = raw as { chapters: Chapter[]; topics: Topic[]; klausur: KlausurAufgabe[] };
 export const chapters = data.chapters;

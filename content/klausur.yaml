@@ -415,7 +415,7 @@ aufgaben:
 
   # Sicher in der Klausur: Aufgabe wie Buch S. 50/16 (Fieberkurve). Feld `sicher: fieber`.
   - id: K24
-    sicher: fieber
+    gruppe: fieber
     themen: [ii2]
     niveau: 2
     minuten: 25
@@ -479,7 +479,7 @@ aufgaben:
           $g(t) = 2t \cdot e^{-t+1} + 37$ mit Maximum $39$ °C nach $1$ Tag.
 
   - id: K25
-    sicher: fieber
+    gruppe: fieber
     themen: [ii2]
     niveau: 2
     minuten: 27
@@ -536,7 +536,7 @@ aufgaben:
           $k(t) = 2{,}5 \cdot t \cdot e^{-\frac{1}{6}t+1}$. Das $b$ wird kleiner (Maximum später), $a$ bleibt gleich.
 
   - id: K26
-    sicher: fieber
+    gruppe: fieber
     themen: [ii2]
     niveau: 2
     minuten: 25
@@ -594,7 +594,7 @@ aufgaben:
           $N(t) = 1{,}25 \cdot t \cdot e^{-0{,}125t} + 1$.
 
   - id: K27
-    sicher: spiegelung
+    gruppe: spiegelung
     themen: [ii1]
     niveau: 1
     minuten: 14
@@ -627,7 +627,7 @@ aufgaben:
           Probe $k(-1) = -2e + 4$.
 
   - id: K28
-    sicher: spiegelung
+    gruppe: spiegelung
     themen: [ii1, ii2]
     niveau: 2
     minuten: 20
