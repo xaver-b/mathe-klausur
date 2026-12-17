@@ -77,6 +77,16 @@
 .draw-n {
   font-weight: 700;
 }
+.draw-sicher {
+  display: table;
+  margin-top: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.85em;
+  font-weight: 700;
+}
 .draw-be {
   color: var(--muted);
   font-variant-numeric: tabular-nums;

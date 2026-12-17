@@ -26,6 +26,25 @@ schaubilder:
       - { x: "u - 1", y: "0", color: green, label: "Q" }
     info: Die Tangente schneidet die x-Achse immer bei x = u − 1 = {u - 1}, genau eine Einheit links vom Berührpunkt.
 
+  - titel: Spiegelung von $f(x) = e^{x - c} + d$ an den Koordinatenachsen
+    xr: [-4, 4]
+    yr: [-6, 6]
+    params:
+      - { name: c, min: -2, max: 2, step: 0.5, value: 0 }
+      - { name: d, min: -3, max: 3, step: 0.5, value: -2 }
+    asym: d
+    fns:
+      - { f: "e^(x - c) + d", color: ink, label: '$f(x)$' }
+      - { f: "-(e^(x - c) + d)", color: red, label: '$-f(x)$: an der $x$-Achse' }
+      - { f: "e^(-x - c) + d", color: green, label: '$f(-x)$: an der $y$-Achse' }
+      - { f: "-(e^(-x - c) + d)", color: marker, dash: true, label: '$-f(-x)$: am Ursprung' }
+    pts:
+      - { x: "1", y: "e^(1 - c) + d", color: ink, label: "P" }
+      - { x: "1", y: "-(e^(1 - c) + d)", color: red, label: "P₁" }
+      - { x: "-1", y: "e^(1 - c) + d", color: green, label: "P₂" }
+      - { x: "-1", y: "-(e^(1 - c) + d)", color: marker, label: "P₃" }
+    info: "P(1 | {e^(1 - c) + d}) wird an der x-Achse zu P₁(1 | {-(e^(1 - c) + d)}), an der y-Achse zu P₂(−1 | {e^(1 - c) + d}) und am Ursprung zu P₃(−1 | {-(e^(1 - c) + d)}). Asymptoten: G_f und f(−x) y = {d} (gestrichelte Linie), −f(x) und −f(−x) y = {-d}. Bei f(−x) und −f(−x) liegt die Asymptote rechts (x → +∞)."
+
 karten:
   - frage: $e^{0{,}25}$, $e^{-3}$ und $e^{\sqrt{2}}$ auf vier Dezimalen?
     antwort: $1{,}2840$; $0{,}0498$; $4{,}1133$
@@ -73,6 +92,28 @@ karten:
     quelle: Buch S. 40/16
   - frage: Normale an $f(x) = e^x$ im Punkt $(1 \mid e)$?
     antwort: $m_N = -\frac{1}{e}$ und $t = e + \frac{1}{e}$, also $y = -\frac{1}{e}x + e + \frac{1}{e}$.
+
+  - frage: Spiegelung von $G_f$ an der $x$-Achse. Neuer Term und was passiert mit einem Punkt?
+    antwort: $g(x) = -f(x)$. Aus $(x \mid y)$ wird $(x \mid -y)$. Hochpunkt wird Tiefpunkt, Nullstellen bleiben.
+  - frage: Spiegelung von $G_f$ an der $y$-Achse. Neuer Term und was passiert mit einem Punkt?
+    antwort: $g(x) = f(-x)$. Aus $(x \mid y)$ wird $(-x \mid y)$. Hochpunkt bleibt Hochpunkt, die Grenzwerte für $x \to +\infty$ und $x \to -\infty$ tauschen.
+  - frage: Spiegelung von $G_f$ am Ursprung. Neuer Term und was passiert mit einem Punkt?
+    antwort: $g(x) = -f(-x)$. Aus $(x \mid y)$ wird $(-x \mid -y)$. Das ist Spiegelung an der $x$-Achse und an der $y$-Achse.
+  - frage: $G_f$ hat den Tiefpunkt $T(2 \mid -1)$. Extrempunkt nach Spiegelung an der $x$-Achse, an der $y$-Achse und am Ursprung?
+    antwort: $x$-Achse $H(2 \mid 1)$, $y$-Achse $T(-2 \mid -1)$, Ursprung $H(-2 \mid 1)$.
+  - frage: $f(x) = e^x - 2$ wird an der $y$-Achse gespiegelt. Term, Asymptote und Grenzwerte?
+    antwort: >-
+      $g(x) = e^{-x} - 2$, Asymptote $y = -2$ für $x \to +\infty$.
+      $\lim\limits_{x \to +\infty} \big(\underbrace{e^{-x}}_{\to 0^+} - 2\big) = -2$ (von oben, weil $e^{-x} > 0$) und
+      $\lim\limits_{x \to -\infty} \big(\underbrace{e^{-x}}_{\to +\infty} - 2\big) = +\infty$.
+  - frage: Unterschied zwischen $g(x) = -e^x + 3$ und $h(x) = -(e^x + 3)$?
+    antwort: >-
+      $g$: erst an der $x$-Achse spiegeln, dann $3$ nach oben, Asymptote $y = 3$, $W = \left]-\infty; 3\right[$.
+      $h(x) = -e^x - 3$: erst $3$ nach oben, dann spiegeln, Asymptote $y = -3$, $W = \left]-\infty; -3\right[$.
+  - frage: $G_{e^x}$ wird an der $y$-Achse gespiegelt und dann um $2$ nach rechts verschoben. Term?
+    antwort: $g(x) = e^{-(x - 2)} = e^{-x + 2}$. Probe mit dem Punkt $(0 \mid 1)$, er wird zu $(2 \mid 1)$, und $g(2) = e^0 = 1$.
+  - frage: Wie geht $G_g$ mit $g(x) = -e^{-x}$ aus $G_{e^x}$ hervor? Asymptote und Wertemenge?
+    antwort: Spiegelung am Ursprung. Asymptote $y = 0$ für $x \to +\infty$, $W = \left]-\infty; 0\right[$, streng monoton steigend, rechtsgekrümmt.
 
 quiz:
   - typ: mc
@@ -203,6 +244,98 @@ quiz:
     frage: $f(x) = \frac{1}{2}e^x + 2$. Bestimme Tangente und Normale im Punkt $P(0 \mid f(0))$.
     loesung: $f(0) = \frac{5}{2}$, $m = \frac{1}{2}$. Tangente $y = \frac{1}{2}x + \frac{5}{2}$, Normale $y = -2x + \frac{5}{2}$.
 
+  - typ: zuordnen
+    frage: $f(x) = e^x - 2$. Ordne jedem Term zu, wie sein Graph aus $G_f$ hervorgeht.
+    paare:
+      - ['$-e^x + 2$', 'Spiegelung an der $x$-Achse']
+      - ['$e^{-x} - 2$', 'Spiegelung an der $y$-Achse']
+      - ['$-e^{-x} + 2$', 'Spiegelung am Ursprung']
+      - ['$e^x + 2$', 'Verschiebung um $4$ nach oben']
+  - typ: zuordnen
+    frage: Ordne jeder Spiegelung zu, was aus dem Punkt $(x \mid y)$ wird.
+    paare:
+      - ['an der $x$-Achse', '$(x \mid -y)$']
+      - ['an der $y$-Achse', '$(-x \mid y)$']
+      - ['am Ursprung', '$(-x \mid -y)$']
+  - typ: eingabe
+    frage: $f(x) = 2e^{-x} + 1$. Gib den Term der Funktion $g$ an, deren Graph aus $G_f$ durch Spiegelung an der $y$-Achse entsteht.
+    prefix: $g(x) =$
+    answer: 2e^{x}+1
+    vars: [x]
+    loesung: $g(x) = f(-x) = 2e^{x} + 1$
+    erklaerung: Jedes $x$ durch $(-x)$ ersetzen, $-(-x) = x$.
+  - typ: eingabe
+    frage: $f(x) = e^x - 2$. Gib den Term der Funktion $g$ an, deren Graph aus $G_f$ durch Spiegelung an der $x$-Achse entsteht.
+    prefix: $g(x) =$
+    answer: -e^{x}+2
+    vars: [x]
+    loesung: $g(x) = -f(x) = -e^x + 2$
+    erklaerung: Der ganze Term wird mit $-1$ multipliziert, auch die $-2$.
+  - typ: eingabe
+    frage: $f(x) = 3e^{x-1} + 2$. Gib den Term der Funktion $g$ an, deren Graph aus $G_f$ durch Spiegelung am Ursprung entsteht.
+    prefix: $g(x) =$
+    answer: -3e^{-x-1}-2
+    vars: [x]
+    loesung: $g(x) = -f(-x) = -\left(3e^{-x-1} + 2\right) = -3e^{-x-1} - 2$
+    erklaerung: Erst $x$ durch $(-x)$ ersetzen, dann den ganzen Term mal $(-1)$.
+  - typ: wahrfalsch
+    frage: Spiegelt man $G_f$ an der $y$-Achse, wird aus einem Hochpunkt ein Tiefpunkt.
+    wahr: false
+    gruende:
+      - Die $y$-Werte bleiben gleich, nur die $x$-Koordinate wechselt das Vorzeichen. Aus $H(x_0 \mid y_0)$ wird der Hochpunkt $H(-x_0 \mid y_0)$.
+      - Bei jeder Spiegelung werden Hoch- und Tiefpunkte vertauscht.
+      - Ein Hochpunkt wird bei der Spiegelung an der $y$-Achse zu einem Wendepunkt.
+    grund: 0
+    erklaerung: Hoch- und Tiefpunkt tauschen nur bei der Spiegelung an der $x$-Achse und am Ursprung.
+  - typ: wahrfalsch
+    kontext: $f(x) = e^x - 2$ hat die Asymptote $y = -2$.
+    frage: Der an der $x$-Achse gespiegelte Graph hat die Asymptote $y = 2$.
+    wahr: true
+    gruende:
+      - $-f(x) = -e^x + 2$ und $\lim\limits_{x \to -\infty} \big(\underbrace{-e^x}_{\to 0^-} + 2\big) = 2$, jeder $y$-Wert wechselt das Vorzeichen.
+      - Die Asymptote bleibt bei einer Spiegelung immer gleich.
+      - Weil $-f(x) = -e^x - 2$ gilt.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Die Graphen von $g(x) = e^{-x}$ und $h(x) = -e^x$ sind gleich.
+    wahr: false
+    gruende:
+      - $e^{-x} > 0$, aber $-e^x < 0$. $G_g$ ist die Spiegelung an der $y$-Achse, $G_h$ die an der $x$-Achse.
+      - Beide entstehen aus $e^x$ durch dasselbe Minuszeichen, also sind sie gleich.
+      - Sie unterscheiden sich nur um eine Verschiebung.
+    grund: 0
+  - typ: wahrfalsch
+    frage: Bei der Spiegelung an der $y$-Achse tauschen die Grenzwerte für $x \to +\infty$ und $x \to -\infty$.
+    wahr: true
+    gruende:
+      - Aus $g(x) = f(-x)$ folgt, dass $g$ für $x \to +\infty$ das tut, was $f$ für $x \to -\infty$ tut, und umgekehrt.
+      - Die Grenzwerte wechseln nur das Vorzeichen.
+      - Bei der Spiegelung an der $y$-Achse ändert sich an den Grenzwerten nichts.
+    grund: 0
+    erklaerung: Beispiel $e^x$ und $e^{-x}$, die Asymptote $y = 0$ wandert von links ($x \to -\infty$) nach rechts ($x \to +\infty$).
+  - typ: fehler
+    frage: $f(x) = e^{x-2} + 1$ soll an der $y$-Achse gespiegelt werden. Wo ist der Fehler?
+    schritte:
+      - $g(x) = f(-x)$
+      - $g(x) = e^{-(x-2)} + 1 = e^{-x+2} + 1$
+      - Asymptote $y = 1$ für $x \to +\infty$
+      - $S_y(0 \mid e^2 + 1)$
+    fehler: 1
+    erklaerung: Nur das $x$ wird durch $(-x)$ ersetzt, also $g(x) = e^{-x-2} + 1$ und $S_y\left(0 \;\middle|\; e^{-2} + 1\right)$.
+  - typ: mc
+    frage: Wertemenge von $h(x) = -(e^x + 3)$?
+    optionen: ['$\left]-\infty; -3\right[$', '$\left]-\infty; 3\right[$', '$\left]-3; \infty\right[$', '$\left]3; \infty\right[$']
+    richtig: 0
+    erklaerung: $h(x) = -e^x - 3$, und $-e^x < 0$, also $h(x) < -3$.
+  - typ: luecke
+    frage: Ergänze, was sich bei den Spiegelungen ändert.
+    text: Bei der Spiegelung an der $x$-Achse wird aus einem Hochpunkt ein {0}, aus steigend wird {1}. Bei der Spiegelung an der $y$-Achse bleibt die {2} gleich, und die Nullstelle $x_0$ wird zu {3}.
+    luecken:
+      - { optionen: [Tiefpunkt, Hochpunkt, Wendepunkt], richtig: 0 }
+      - { optionen: [fallend, steigend], richtig: 0 }
+      - { optionen: [Krümmung, Monotonie], richtig: 0 }
+      - { optionen: ['$-x_0$', '$x_0$', '$\frac{1}{x_0}$'], richtig: 0 }
+
 uebungen:
   - level: schwer
     quelle: Buch S. 39/13
@@ -224,7 +357,7 @@ uebungen:
     rechnung: >-
       a) $f_a'(x) = -a \cdot e^{-x}$, also $f_a'(0) = -a$.
       b) Tangente $y = -a x + a + 3$, Nullstelle $x = \frac{a + 3}{a} = 1 + \frac{3}{a}$.
-      $1 + \frac{3}{a} > \frac{1}{2} \Rightarrow \frac{3}{a} > -\frac{1}{2}$. Mal $a$ mit $a < 0$ dreht das Zeichen: $3 < -\frac{1}{2}a$.
+      $1 + \frac{3}{a} > \frac{1}{2}$ $\Rightarrow \frac{3}{a} > -\frac{1}{2}$. Mal $a$ mit $a < 0$ dreht das Zeichen: $3 < -\frac{1}{2}a$.
     ergebnis: b) $a < -6$
   - level: mittel
     quelle: Buch S. 39/11
@@ -252,3 +385,37 @@ uebungen:
     ansatz: $f(0) = 1$ und $f'(0) = 2$.
     rechnung: $a + b = 1$ und $a = 2$.
     ergebnis: $a = 2$, $b = -1$, also $f(x) = 2e^x - 1$.
+  - level: mittel
+    aufgabe: >-
+      $f(x) = 2e^{-x} + 1$. a) Gib die Terme von $g$, $h$ und $k$ an, deren Graphen aus $G_f$ durch Spiegelung an der $x$-Achse,
+      an der $y$-Achse und am Ursprung entstehen. b) Gib für $f$, $g$ und $h$ Asymptote, Wertemenge, Schnittpunkt mit der $y$-Achse,
+      Monotonie und die Grenzwerte an.
+    ansatz: $g(x) = -f(x)$, $h(x) = f(-x)$, $k(x) = -f(-x)$. Erst $f$ untersuchen, dann die Regeln für die Spiegelung anwenden.
+    rechnung: |
+      a) $g(x) = -2e^{-x} - 1$, $h(x) = 2e^{x} + 1$, $k(x) = -2e^{x} - 1$.
+
+      b) $f$: $\lim\limits_{x \to +\infty} \big(2 \cdot \underbrace{e^{-x}}_{\to 0^+} + 1\big) = 1$ (von oben, weil $e^{-x} > 0$) und $\lim\limits_{x \to -\infty} \big(2 \cdot \underbrace{e^{-x}}_{\to +\infty} + 1\big) = +\infty$. $f(0) = 3$, $f'(x) = -2e^{-x} < 0$.
+
+      $g$: $\lim\limits_{x \to +\infty} \big(\underbrace{-2e^{-x}}_{\to 0^-} - 1\big) = -1$ (von unten) und $\lim\limits_{x \to -\infty} \big(\underbrace{-2e^{-x}}_{\to -\infty} - 1\big) = -\infty$. $g(0) = -3$.
+
+      $h$: $\lim\limits_{x \to -\infty} \big(2 \cdot \underbrace{e^{x}}_{\to 0^+} + 1\big) = 1$ (von oben) und $\lim\limits_{x \to +\infty} \big(2 \cdot \underbrace{e^{x}}_{\to +\infty} + 1\big) = +\infty$. $h(0) = 3$.
+    ergebnis: >-
+      $f$: Asymptote $y = 1$ für $x \to +\infty$, $W = \left]1; \infty\right[$, $S_y(0 \mid 3)$, streng monoton fallend, keine Nullstelle.
+      $g$: Asymptote $y = -1$ für $x \to +\infty$, $W = \left]-\infty; -1\right[$, $S_y(0 \mid -3)$, streng monoton steigend.
+      $h$: Asymptote $y = 1$ für $x \to -\infty$, $W = \left]1; \infty\right[$, $S_y(0 \mid 3)$, streng monoton steigend.
+  - level: schwer
+    aufgabe: >-
+      Der Graph von $g(x) = a \cdot e^{-x} + d$ entsteht aus $G_{e^x}$ durch Spiegelung, Streckung und Verschiebung. $G_g$ hat die
+      waagrechte Asymptote $y = 3$ und schneidet die $y$-Achse in $S(0 \mid 1)$. a) Bestimme $a$ und $d$. b) Beschreibe, wie $G_g$
+      aus $G_{e^x}$ hervorgeht. c) Gib Wertemenge, Nullstelle und Monotonie von $g$ an.
+    ansatz: Die Asymptote liefert $d$ über den Grenzwert für $x \to +\infty$, der Punkt $S$ liefert $a$.
+    rechnung: |
+      a) $\lim\limits_{x \to +\infty} \big(a \cdot \underbrace{e^{-x}}_{\to 0^+} + d\big) = d$, also $d = 3$. $g(0) = a + 3 = 1$, also $a = -2$.
+
+      b) $e^{-x}$: Spiegelung an der $y$-Achse. $2e^{-x}$: Streckung mit Faktor $2$ in $y$-Richtung. $-2e^{-x}$: Spiegelung an der $x$-Achse. $+3$: Verschiebung um $3$ nach oben.
+
+      c) $-2e^{-x} < 0$, also $g(x) < 3$. $-2e^{-x} + 3 = 0$ $\Rightarrow e^{-x} = \frac{3}{2}$ $\Rightarrow x = -\ln\frac{3}{2}$. $g'(x) = 2e^{-x} > 0$. $\lim\limits_{x \to +\infty} \big(\underbrace{-2e^{-x}}_{\to 0^-} + 3\big) = 3$ (von unten) und $\lim\limits_{x \to -\infty} \big(\underbrace{-2e^{-x}}_{\to -\infty} + 3\big) = -\infty$.
+    ergebnis: >-
+      a) $g(x) = -2e^{-x} + 3$. b) Spiegelung an der $y$-Achse und an der $x$-Achse (also am Ursprung), Streckung mit Faktor $2$,
+      Verschiebung um $3$ nach oben. c) $W = \left]-\infty; 3\right[$, Nullstelle $x = -\ln\frac{3}{2} = \ln\frac{2}{3} \approx -0{,}41$,
+      streng monoton steigend.

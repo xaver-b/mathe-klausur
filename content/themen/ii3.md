@@ -55,7 +55,16 @@ $$\begin{aligned} 4x - 1 &= \ln\frac{1}{2} = -\ln 2 \\ \Rightarrow\; x &= \frac{
 Mit $u = e^x$: $u^2 - 11u + 30 = 0$, also $(u - 5)(u - 6) = 0$ und $u = 5$ oder $u = 6$. Beide sind positiv, also $x = \ln 5$ oder $x = \ln 6$.
 :::
 
+::: regel Kurvendiskussion von e-Funktionen
+1. **Ausklammern.** Den e-Faktor ausklammern, z. B. $f(x) = e^{2x} - 2e^x = e^x\left(e^x - 2\right)$.
+2. **Satz vom Nullprodukt.** Da $e^x > 0$ für alle $x$, wird dieser Faktor nie null. Nur der andere Faktor liefert Nullstellen: $e^x - 2 = 0 \Rightarrow x = \ln 2$.
+3. **Vorzeichen.** Das Vorzeichen von $f'$ bzw. $f''$ bestimmt nur der Faktor ohne $e$. Daraus eine Monotonie- bzw. Krümmungstabelle aufstellen.
+4. **Grenzwerte.** Unter jeden Faktor schreiben, wogegen er geht, z. B. $\lim\limits_{x \to -\infty} \big(\underbrace{e^x}_{\to 0^+} \cdot \underbrace{(e^x - 2)}_{\to -2}\big) = 0^-$.
+5. **Wertemenge.** Aus globalem Extremum und Grenzwerten ablesen. Werte, die nur angenähert werden, gehören nicht dazu, z. B. $W = ]0; 1]$ für $e^{-x^2}$.
+:::
+
 ::: fehler
+- Nicht durch $x^2$ oder $x$ teilen, sondern ausklammern. Sonst geht die Nullstelle $x = 0$ verloren.
 - $\ln(u + v) \neq \ln u + \ln v$. Für Summen gibt es keine Regel.
 - $\ln 0$ und $\ln$ von negativen Zahlen gibt es nicht.
 - Erst die e-Potenz isolieren, dann logarithmieren.

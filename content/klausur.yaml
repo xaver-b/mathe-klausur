@@ -412,3 +412,253 @@ aufgaben:
       - aufgabe: Löse $2e^{7x-3} = \sqrt{4e}$ und $e^{2b-5} = \sqrt[3]{e}$.
         be: 4
         loesung: $x = \frac{1}{2}$ und $b = \frac{8}{3}$.
+
+  # Sicher in der Klausur: Aufgabe wie Buch S. 50/16 (Fieberkurve). Feld `sicher: fieber`.
+  - id: K24
+    sicher: fieber
+    themen: [ii2]
+    niveau: 2
+    minuten: 25
+    einleitung: >-
+      Buch S. 50/16. Sophie bekommt eine Erkältung mit Fieber. Der Verlauf ihrer Fieberkurve wird durch die Funktion $f$ mit
+      $f(t) = 1{,}5 \cdot t \cdot e^{-0{,}5t+1} + 37$ ($t$ in Tagen seit Ausbruch des Fiebers, $f(t)$ in °C) beschrieben.
+      Bearbeite die Teilaufgaben a) bis d) rechnerisch und kontrolliere deine Ergebnisse mithilfe des Graphen
+      (Maximum bei $t = 2$ mit $40$ °C, danach Abfall gegen $37$ °C).
+    teile:
+      - aufgabe: Ermittle die maximale Temperatur.
+        be: 4
+        loesung: >-
+          $f'(t) = 1{,}5 \cdot e^{-0{,}5t+1} + 1{,}5t \cdot e^{-0{,}5t+1} \cdot (-0{,}5) = 1{,}5 \cdot e^{-0{,}5t+1}(1 - 0{,}5t)$.
+          Notwendig $f'(t) = 0$: Weil $e^{-0{,}5t+1} > 0$, gilt $1 - 0{,}5t = 0$, also $t = 2$.
+          $f''(t) = 1{,}5 \cdot e^{-0{,}5t+1}(0{,}25t - 1)$ und $f''(2) = 1{,}5 \cdot e^0 \cdot (0{,}5 - 1) = -0{,}75 < 0$, also Hochpunkt.
+          $f(2) = 1{,}5 \cdot 2 \cdot e^0 + 37 = 40$. Am Rand ist $f(0) = 37$ und für $t \to \infty$ geht $f$ gegen $37$, also ist das Maximum global.
+          Die maximale Temperatur beträgt $40$ °C nach $2$ Tagen.
+      - aufgabe: Bestimme den Zeitpunkt, an dem das Fieber am stärksten abnimmt.
+        be: 4
+        loesung: >-
+          Stärkste Abnahme heißt: $f'$ ist minimal, also Wendepunkt von $G_f$.
+          $f''(t) = 1{,}5 \cdot e^{-0{,}5t+1}(0{,}25t - 1) = 0 \Rightarrow 0{,}25t - 1 = 0 \Rightarrow t = 4$.
+          $f''$ wechselt bei $t = 4$ das Vorzeichen von $-$ nach $+$, also hat $f'$ dort ein Minimum.
+          $f'(4) = 1{,}5 \cdot e^{-1} \cdot (1 - 2) = -\frac{1{,}5}{e} \approx -0{,}55$.
+          Nach $4$ Tagen nimmt das Fieber am stärksten ab, nämlich um etwa $0{,}55$ °C pro Tag.
+      - aufgabe: Gib die Temperatur an, die sich langfristig bei Sophie einstellen wird.
+        be: 2
+        loesung: >-
+          $\lim\limits_{t \to +\infty} \big(\underbrace{1{,}5t}_{\to +\infty} \cdot \underbrace{e^{-0{,}5t+1}}_{\to 0^+}\big) = 0^+$, weil die e-Funktion dominiert und beide Faktoren positiv sind.
+          Also $\lim\limits_{t \to +\infty} \big(\underbrace{1{,}5t \cdot e^{-0{,}5t+1}}_{\to 0^+} + 37\big) = 37$.
+          Langfristig stellt sich wieder die normale Temperatur von $37$ °C ein (von oben).
+      - aufgabe: >-
+          Würde Sophie nach vier Tagen ein fiebersenkendes Medikament einnehmen, dann ginge ihre Fieberkurve dadurch ohne Knick in eine Gerade über.
+          Bestimme für diesen Fall, nach wie vielen Tagen Sophie wieder ihre Ausgangstemperatur erreichen würde.
+        be: 4
+        loesung: >-
+          Ohne Knick heißt: Die Gerade ist die Tangente an $G_f$ in $t = 4$.
+          $f(4) = 6 \cdot e^{-1} + 37 = \frac{6}{e} + 37 \approx 39{,}21$ und $f'(4) = -\frac{1{,}5}{e}$.
+          $g(t) = -\frac{1{,}5}{e}(t - 4) + \frac{6}{e} + 37$. Ausgangstemperatur $f(0) = 37$.
+          $g(t) = 37 \Leftrightarrow \frac{1{,}5}{e}(t - 4) = \frac{6}{e} \Leftrightarrow t - 4 = 4 \Leftrightarrow t = 8$.
+          Nach $8$ Tagen hätte Sophie wieder ihre Ausgangstemperatur von $37$ °C.
+      - aufgabe: Zeige, dass die Temperatur nach Erreichen des Maximums ständig abnimmt.
+        be: 2
+        loesung: >-
+          Zu zeigen: $f'(t) < 0$ für $t > 2$. $f'(t) = \underbrace{1{,}5 \cdot e^{-0{,}5t+1}}_{> 0} \cdot \underbrace{(1 - 0{,}5t)}_{< 0 \text{ für } t > 2} < 0$.
+          Also ist $f$ für $t \geq 2$ streng monoton fallend, die Temperatur nimmt nach dem Maximum ständig ab.
+      - aufgabe: Für einen bestimmten Zeitpunkt gilt $f(t + 1) = f(t) - 0{,}2$. Interpretiere diese Gleichung im Sachzusammenhang.
+        be: 2
+        loesung: >-
+          Zu diesem Zeitpunkt $t$ ist die Temperatur einen Tag später (also $24$ Stunden später) um $0{,}2$ °C niedriger als zum Zeitpunkt $t$.
+          Das Fieber sinkt innerhalb dieses Tages um $0{,}2$ °C.
+      - aufgabe: >-
+          Bei Max verläuft die Fieberkurve ganz ähnlich wie bei Sophie. Allerdings ist seine höchste Körpertemperatur niedriger als bei Sophie
+          und er erreicht sie früher. Erläutere, wie man den Funktionsterm verändern könnte, um damit den Fieberverlauf von Max zu beschreiben.
+        be: 4
+        loesung: >-
+          Ansatz $g(t) = a \cdot t \cdot e^{-bt+1} + 37$ mit $a, b > 0$. $g'(t) = a \cdot e^{-bt+1}(1 - bt) = 0 \Rightarrow t = \frac{1}{b}$,
+          $g\left(\frac{1}{b}\right) = \frac{a}{b} \cdot e^0 + 37 = \frac{a}{b} + 37$.
+          (1) Früher: $\frac{1}{b} < 2$, also $b > \frac{1}{2}$. (2) Niedriger: $\frac{a}{b} + 37 < 40$, also $\frac{a}{b} < 3$.
+          Man vergrößert also $b$ über $0{,}5$ und wählt $a$ so, dass $\frac{a}{b} < 3$ ist, z. B. $b = 1$ und $a = 2$:
+          $g(t) = 2t \cdot e^{-t+1} + 37$ mit Maximum $39$ °C nach $1$ Tag.
+
+  - id: K25
+    sicher: fieber
+    themen: [ii2]
+    niveau: 2
+    minuten: 27
+    einleitung: >-
+      Nach der Einnahme eines Medikaments wird seine Konzentration im Blut durch $c(t) = 2{,}5 \cdot t \cdot e^{-0{,}25t+1}$
+      beschrieben ($t \geq 0$ in Stunden nach der Einnahme, $c(t)$ in mg/l).
+    teile:
+      - aufgabe: Ermittle die maximale Konzentration und den Zeitpunkt, zu dem sie erreicht wird.
+        be: 4
+        loesung: >-
+          $c'(t) = 2{,}5 \cdot e^{-0{,}25t+1} + 2{,}5t \cdot e^{-0{,}25t+1} \cdot (-0{,}25) = 2{,}5 \cdot e^{-0{,}25t+1}(1 - 0{,}25t)$.
+          Weil $e^{-0{,}25t+1} > 0$: $1 - 0{,}25t = 0 \Rightarrow t = 4$.
+          $c''(t) = 0{,}625 \cdot e^{-0{,}25t+1}(0{,}25t - 2)$ und $c''(4) = 0{,}625 \cdot e^0 \cdot (1 - 2) = -0{,}625 < 0$, also Hochpunkt.
+          $c(4) = 2{,}5 \cdot 4 \cdot e^0 = 10$. Die maximale Konzentration beträgt $10$ mg/l nach $4$ Stunden.
+      - aufgabe: Bestimme den Zeitpunkt, zu dem die Konzentration am stärksten abnimmt, und gib die Abnahmerate zu diesem Zeitpunkt an.
+        be: 5
+        loesung: >-
+          Stärkste Abnahme im Wendepunkt (Minimum von $c'$). $c''(t) = 0 \Rightarrow 0{,}25t - 2 = 0 \Rightarrow t = 8$.
+          $c''$ wechselt bei $t = 8$ von $-$ nach $+$, also hat $c'$ dort ein Minimum.
+          $c'(8) = 2{,}5 \cdot e^{-1} \cdot (1 - 2) = -\frac{2{,}5}{e} \approx -0{,}92$.
+          Nach $8$ Stunden nimmt die Konzentration am stärksten ab, um etwa $0{,}92$ mg/l pro Stunde.
+      - aufgabe: Beschreibe, wie sich die Konzentration langfristig entwickelt.
+        be: 2
+        loesung: >-
+          $\lim\limits_{t \to +\infty} \big(\underbrace{2{,}5t}_{\to +\infty} \cdot \underbrace{e^{-0{,}25t+1}}_{\to 0^+}\big) = 0^+$, weil die e-Funktion dominiert und beide Faktoren positiv sind.
+          Langfristig wird das Medikament vollständig abgebaut, die Konzentration geht gegen $0$ mg/l (bleibt aber positiv).
+      - aufgabe: >-
+          Vereinfachend nimmt man an, dass die Konzentration ab dem Zeitpunkt der stärksten Abnahme ohne Knick in eine Gerade übergeht.
+          Bestimme, nach wie vielen Stunden das Medikament dann vollständig abgebaut wäre.
+        be: 4
+        loesung: >-
+          Ohne Knick heißt: Tangente in $t = 8$. $c(8) = 20 \cdot e^{-1} = \frac{20}{e} \approx 7{,}36$ und $c'(8) = -\frac{2{,}5}{e}$.
+          $g(t) = -\frac{2{,}5}{e}(t - 8) + \frac{20}{e}$.
+          $g(t) = 0 \Leftrightarrow \frac{2{,}5}{e}(t - 8) = \frac{20}{e} \Leftrightarrow t - 8 = 8 \Leftrightarrow t = 16$.
+          Nach $16$ Stunden wäre das Medikament vollständig abgebaut.
+      - aufgabe: Zeige, dass die Konzentration in den ersten vier Stunden ständig zunimmt und danach ständig abnimmt.
+        be: 3
+        loesung: >-
+          $c'(t) = \underbrace{2{,}5 \cdot e^{-0{,}25t+1}}_{> 0} \cdot (1 - 0{,}25t)$. Für $0 \leq t < 4$ ist $1 - 0{,}25t > 0$, also $c'(t) > 0$.
+          Für $t > 4$ ist $1 - 0{,}25t < 0$, also $c'(t) < 0$. Damit ist $c$ in $[0; 4]$ streng monoton steigend und in $[4; \infty[$ streng monoton fallend.
+      - aufgabe: Für einen bestimmten Zeitpunkt gilt $c(t + 2) = c(t)$. Interpretiere diese Gleichung im Sachzusammenhang und begründe, dass $2 < t < 4$ gelten muss.
+        be: 3
+        loesung: >-
+          Zum Zeitpunkt $t$ und zwei Stunden später ist die Konzentration gleich hoch.
+          Weil $c$ bis $t = 4$ steigt und danach fällt, kann derselbe Wert nur einmal vor und einmal nach dem Maximum vorkommen: $t < 4 < t + 2$, also $2 < t < 4$.
+          (Rechnerisch: $(t + 2) \cdot e^{-0{,}5} = t$, also $t = \frac{2}{\sqrt{e} - 1} \approx 3{,}08$.)
+      - aufgabe: >-
+          Ein anderes Medikament wird durch $k(t) = a \cdot t \cdot e^{-bt+1}$ mit $a, b > 0$ beschrieben. Seine maximale Konzentration ist höher
+          und wird später erreicht, nämlich $15$ mg/l nach $6$ Stunden. Bestimme $a$ und $b$.
+        be: 4
+        loesung: >-
+          $k'(t) = a \cdot e^{-bt+1}(1 - bt) = 0 \Rightarrow t = \frac{1}{b}$, $k\left(\frac{1}{b}\right) = \frac{a}{b} \cdot e^0 = \frac{a}{b}$.
+          Später: $\frac{1}{b} = 6$, also $b = \frac{1}{6}$. Höher: $\frac{a}{b} = 15$, also $a = 15 \cdot \frac{1}{6} = 2{,}5$.
+          $k(t) = 2{,}5 \cdot t \cdot e^{-\frac{1}{6}t+1}$. Das $b$ wird kleiner (Maximum später), $a$ bleibt gleich.
+
+  - id: K26
+    sicher: fieber
+    themen: [ii2]
+    niveau: 2
+    minuten: 25
+    einleitung: >-
+      Während einer Grippewelle wird die Anzahl der Erkrankten in einer Stadt durch $E(t) = 2t \cdot e^{-0{,}2t} + 1$ beschrieben
+      ($t \geq 0$ in Wochen seit Beginn der Grippewelle, $E(t)$ in Tausend Personen).
+    teile:
+      - aufgabe: Ermittle, wann die meisten Personen erkrankt sind, und gib ihre Anzahl an.
+        be: 4
+        loesung: >-
+          $E'(t) = 2 \cdot e^{-0{,}2t} + 2t \cdot e^{-0{,}2t} \cdot (-0{,}2) = 2 \cdot e^{-0{,}2t}(1 - 0{,}2t)$.
+          Weil $e^{-0{,}2t} > 0$: $1 - 0{,}2t = 0 \Rightarrow t = 5$.
+          $E''(t) = 0{,}4 \cdot e^{-0{,}2t}(0{,}2t - 2)$ und $E''(5) = 0{,}4 \cdot e^{-1} \cdot (-1) < 0$, also Hochpunkt.
+          $E(5) = 10 \cdot e^{-1} + 1 = \frac{10}{e} + 1 \approx 4{,}679$.
+          Nach $5$ Wochen sind die meisten Personen erkrankt, etwa $4679$.
+      - aufgabe: Bestimme den Zeitpunkt, zu dem die Zahl der Erkrankten am stärksten abnimmt, und gib an, um wie viele Personen pro Woche sie dann abnimmt.
+        be: 5
+        loesung: >-
+          Stärkste Abnahme im Wendepunkt (Minimum von $E'$). $E''(t) = 0 \Rightarrow 0{,}2t - 2 = 0 \Rightarrow t = 10$.
+          $E''$ wechselt bei $t = 10$ von $-$ nach $+$, also hat $E'$ dort ein Minimum.
+          $E'(10) = 2 \cdot e^{-2} \cdot (1 - 2) = -\frac{2}{e^2} \approx -0{,}271$.
+          Nach $10$ Wochen nimmt die Zahl der Erkrankten am stärksten ab, um etwa $271$ Personen pro Woche.
+      - aufgabe: Gib an, mit wie vielen Erkrankten langfristig zu rechnen ist.
+        be: 2
+        loesung: >-
+          $\lim\limits_{t \to +\infty} \big(\underbrace{2t}_{\to +\infty} \cdot \underbrace{e^{-0{,}2t}}_{\to 0^+}\big) = 0^+$, weil die e-Funktion dominiert und beide Faktoren positiv sind.
+          Also $\lim\limits_{t \to +\infty} \big(\underbrace{2t \cdot e^{-0{,}2t}}_{\to 0^+} + 1\big) = 1$.
+          Langfristig sind wieder etwa $1000$ Personen erkrankt, so viele wie zu Beginn ($E(0) = 1$).
+      - aufgabe: >-
+          Durch eine Impfaktion geht der Graph nach $10$ Wochen ohne Knick in eine Gerade über.
+          Bestimme, nach wie vielen Wochen dann wieder die Anfangszahl von $1000$ Erkrankten erreicht wäre.
+        be: 4
+        loesung: >-
+          Ohne Knick heißt: Tangente in $t = 10$. $E(10) = 20 \cdot e^{-2} + 1 = \frac{20}{e^2} + 1 \approx 3{,}707$ und $E'(10) = -\frac{2}{e^2}$.
+          $g(t) = -\frac{2}{e^2}(t - 10) + \frac{20}{e^2} + 1$.
+          $g(t) = 1 \Leftrightarrow \frac{2}{e^2}(t - 10) = \frac{20}{e^2} \Leftrightarrow t - 10 = 10 \Leftrightarrow t = 20$.
+          Nach $20$ Wochen wären wieder $1000$ Personen erkrankt.
+      - aufgabe: Zeige, dass die Zahl der Erkrankten nach dem Höhepunkt der Grippewelle ständig abnimmt.
+        be: 2
+        loesung: >-
+          $E'(t) = \underbrace{2 \cdot e^{-0{,}2t}}_{> 0} \cdot \underbrace{(1 - 0{,}2t)}_{< 0 \text{ für } t > 5} < 0$ für $t > 5$.
+          Also ist $E$ für $t \geq 5$ streng monoton fallend.
+      - aufgabe: Interpretiere die Ungleichung $E(t + 1) > E(t) + 0{,}5$ im Sachzusammenhang.
+        be: 2
+        loesung: >-
+          Innerhalb der Woche nach dem Zeitpunkt $t$ steigt die Zahl der Erkrankten um mehr als $500$ Personen.
+          Das ist nur in der Anfangsphase vor dem Höhepunkt möglich, z. B. für $t = 0$.
+      - aufgabe: >-
+          In einer Nachbarstadt verläuft die Grippewelle ähnlich, es gilt $N(t) = a \cdot t \cdot e^{-bt} + 1$ mit $a, b > 0$. Der Höhepunkt ist dort
+          genauso hoch, wird aber erst nach $8$ Wochen erreicht. Bestimme $a$ und $b$.
+        be: 4
+        loesung: >-
+          $N'(t) = a \cdot e^{-bt}(1 - bt) = 0 \Rightarrow t = \frac{1}{b}$, $N\left(\frac{1}{b}\right) = \frac{a}{b} \cdot e^{-1} + 1 = \frac{a}{be} + 1$.
+          Später: $\frac{1}{b} = 8$, also $b = 0{,}125$. Gleich hoch: $\frac{a}{be} + 1 = \frac{10}{e} + 1$, also $\frac{a}{b} = 10$ und $a = 1{,}25$.
+          $N(t) = 1{,}25 \cdot t \cdot e^{-0{,}125t} + 1$.
+
+  - id: K27
+    sicher: spiegelung
+    themen: [ii1]
+    niveau: 1
+    minuten: 14
+    einleitung: Gegeben ist die Funktion $f$ mit $f(x) = 2e^x - 4$, $x \in \mathbb{R}$.
+    teile:
+      - aufgabe: Gib die waagrechte Asymptote, die Wertemenge und die Schnittpunkte von $G_f$ mit den Koordinatenachsen an. Bestimme die Grenzwerte von $f$ für $x \to \pm\infty$.
+        be: 4
+        loesung: >-
+          $\lim\limits_{x \to +\infty} \big(2 \cdot \underbrace{e^x}_{\to +\infty} - 4\big) = +\infty$ und
+          $\lim\limits_{x \to -\infty} \big(2 \cdot \underbrace{e^x}_{\to 0^+} - 4\big) = -4$ (von oben, weil $e^x > 0$).
+          Asymptote $y = -4$ für $x \to -\infty$, $W = \left]-4; \infty\right[$. $f(0) = -2$, also $S_y(0 \mid -2)$.
+          $2e^x - 4 = 0 \Rightarrow e^x = 2 \Rightarrow x = \ln 2$, also $N(\ln 2 \mid 0)$.
+      - aufgabe: Der Graph der Funktion $g$ entsteht aus $G_f$ durch Spiegelung an der $x$-Achse. Gib $g(x)$ an sowie Asymptote, Wertemenge und die Schnittpunkte von $G_g$ mit den Koordinatenachsen.
+        be: 3
+        loesung: >-
+          $g(x) = -f(x) = -2e^x + 4$. Asymptote $y = 4$ für $x \to -\infty$, $W = \left]-\infty; 4\right[$,
+          $S_y(0 \mid 2)$, Nullstelle unverändert $N(\ln 2 \mid 0)$.
+      - aufgabe: Der Graph der Funktion $h$ entsteht aus $G_f$ durch Spiegelung an der $y$-Achse. Gib $h(x)$ und die Grenzwerte von $h$ für $x \to \pm\infty$ an. Beschreibe das Monotonieverhalten von $G_h$.
+        be: 3
+        loesung: >-
+          $h(x) = f(-x) = 2e^{-x} - 4$.
+          $\lim\limits_{x \to +\infty} \big(2 \cdot \underbrace{e^{-x}}_{\to 0^+} - 4\big) = -4$ (von oben) und
+          $\lim\limits_{x \to -\infty} \big(2 \cdot \underbrace{e^{-x}}_{\to +\infty} - 4\big) = +\infty$.
+          Asymptote $y = -4$ jetzt für $x \to +\infty$. $h'(x) = -2e^{-x} < 0$, also ist $G_h$ streng monoton fallend.
+          Nullstelle $x = -\ln 2$.
+      - aufgabe: Beschreibe, wie der Graph von $k(x) = -2e^{-x} + 4$ aus $G_f$ hervorgeht, und gib an, auf welchen Punkt von $G_k$ der Punkt $P(1 \mid 2e - 4)$ von $G_f$ abgebildet wird.
+        be: 2
+        loesung: >-
+          $k(x) = -f(-x)$: Spiegelung am Ursprung (an der $x$-Achse und an der $y$-Achse). $P$ wird zu $P'(-1 \mid 4 - 2e)$,
+          Probe $k(-1) = -2e + 4$.
+
+  - id: K28
+    sicher: spiegelung
+    themen: [ii1, ii2]
+    niveau: 2
+    minuten: 20
+    einleitung: Gegeben ist die Funktion $f$ mit $f(x) = x \cdot e^x$, $x \in \mathbb{R}$.
+    teile:
+      - aufgabe: Bestimme Lage und Art des Extrempunkts von $G_f$ sowie die Grenzwerte von $f$ für $x \to \pm\infty$.
+        be: 5
+        loesung: >-
+          $f'(x) = e^x + x e^x = (x + 1)e^x = 0 \Rightarrow x = -1$, da $e^x > 0$. $f''(x) = (x + 2)e^x$, $f''(-1) = e^{-1} > 0$,
+          also Tiefpunkt $T\left(-1 \;\middle|\; -\frac{1}{e}\right)$.
+          $\lim\limits_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^x}_{\to +\infty}\big) = +\infty$ und
+          $\lim\limits_{x \to -\infty} \big(\underbrace{x}_{\to -\infty} \cdot \underbrace{e^x}_{\to 0^+}\big) = 0^-$,
+          weil $e^x$ dominiert und $x < 0$, $e^x > 0$ ist.
+      - aufgabe: Der Graph von $g$ entsteht aus $G_f$ durch Spiegelung an der $y$-Achse. Gib $g(x)$ an. Gib ohne weitere Rechnung den Extrempunkt von $G_g$ und die Grenzwerte von $g$ für $x \to \pm\infty$ an.
+        be: 4
+        loesung: >-
+          $g(x) = f(-x) = -x \cdot e^{-x}$. Die $x$-Koordinate wechselt das Vorzeichen, der Tiefpunkt bleibt Tiefpunkt:
+          $T\left(1 \;\middle|\; -\frac{1}{e}\right)$. Die Grenzwerte tauschen:
+          $\lim\limits_{x \to +\infty} \big(\underbrace{-x}_{\to -\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^-$ und
+          $\lim\limits_{x \to -\infty} \big(\underbrace{-x}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = +\infty$.
+      - aufgabe: Der Graph von $h$ entsteht aus $G_f$ durch Spiegelung am Ursprung und anschließende Verschiebung um $2$ in positive $y$-Richtung. Gib $h(x)$, den Extrempunkt, die Asymptote und die Wertemenge von $G_h$ an.
+        be: 5
+        loesung: >-
+          $h(x) = -f(-x) + 2 = x \cdot e^{-x} + 2$. Aus $T(-1 \mid -\frac{1}{e})$ wird bei der Spiegelung am Ursprung der Hochpunkt
+          $\left(1 \;\middle|\; \frac{1}{e}\right)$, nach der Verschiebung $H\left(1 \;\middle|\; \frac{1}{e} + 2\right)$.
+          $\lim\limits_{x \to +\infty} \big(\underbrace{x}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+} + 2\big) = 2$, weil $x \cdot e^{-x} \to 0^+$
+          ($e^{-x}$ dominiert, beide Faktoren positiv), also Asymptote $y = 2$ für $x \to +\infty$, $G_h$ nähert sich von oben.
+          $\lim\limits_{x \to -\infty} \big(\underbrace{x}_{\to -\infty} \cdot \underbrace{e^{-x}}_{\to +\infty} + 2\big) = -\infty$.
+          $W = \left]-\infty; 2 + \frac{1}{e}\right]$.
+      - aufgabe: Beurteile die Aussage „Spiegelt man $G_f$ an der $x$-Achse und verschiebt dann um $2$ nach oben, erhält man denselben Graphen, wie wenn man zuerst um $2$ nach oben verschiebt und dann an der $x$-Achse spiegelt.“
+        be: 2
+        loesung: >-
+          Falsch. Erst spiegeln, dann verschieben ergibt $-f(x) + 2$. Erst verschieben, dann spiegeln ergibt $-(f(x) + 2) = -f(x) - 2$.
+          Die Graphen unterscheiden sich um $4$ in $y$-Richtung, z. B. ist die Asymptote $y = 2$ bzw. $y = -2$.

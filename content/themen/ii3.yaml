@@ -23,6 +23,16 @@ schaubilder:
       - { x: "0", y: "1", color: ink, label: "(0 | 1)" }
       - { x: "1", y: "0", color: red, label: "(1 | 0)" }
     info: ln x ist nur für x > 0 definiert und hat bei x = 1 seine Nullstelle.
+  - titel: $f(x) = e^{2x} - 2e^x$ mit Nullstelle, Tiefpunkt und Wendepunkt
+    xr: [-5, 2]
+    yr: [-1.5, 4]
+    fns:
+      - { f: "e^(2*x) - 2*e^x", color: ink, label: $f$ }
+    pts:
+      - { x: "ln(2)", y: "0", color: green, label: "N(ln 2 | 0)" }
+      - { x: "0", y: "-1", color: red, label: "T(0 | −1)" }
+      - { x: "-ln(2)", y: "-0.75", color: red, label: "W(−ln 2 | −0,75)" }
+    info: Für x → −∞ nähert sich der Graph von unten der x-Achse (0⁻), für x → +∞ geht er gegen +∞.
 
 karten:
   - frage: $\ln e$, $\ln\left(e^3\right)$, $\ln 1$ und $\ln\frac{1}{e^2}$?
@@ -62,19 +72,54 @@ karten:
     antwort: $e^{3-4a} = 3$, also $a = \frac{3 - \ln 3}{4} \approx 0{,}475$.
     quelle: Buch S. 48/4
   - frage: Extrempunkt von $f(x) = e^{3x} - 6x$?
-    antwort: $f'(x) = 3e^{3x} - 6 = 0 \Rightarrow x = \frac{1}{3}\ln 2$, $f'' > 0$, Tiefpunkt $\left(\frac{1}{3}\ln 2 \;\middle|\; 2 - 2\ln 2\right)$.
+    antwort: $f'(x) = 3e^{3x} - 6 = 0$ $\Rightarrow x = \frac{1}{3}\ln 2$, $f'' > 0$, Tiefpunkt $\left(\frac{1}{3}\ln 2 \;\middle|\; 2 - 2\ln 2\right)$.
     quelle: Buch S. 48/6
   - frage: Extrempunkt von $f(x) = \frac{1}{2}e^{2x} - 2e^x$?
     antwort: $f'(x) = e^x(e^x - 2) = 0 \Rightarrow x = \ln 2$. Tiefpunkt $(\ln 2 \mid -2)$.
     quelle: Buch S. 48/6
   - frage: Löse $e^{2x} - 11e^x = -30$.
     antwort: Mit $u = e^x$ ist $u^2 - 11u + 30 = 0$, also $u = 5$ oder $u = 6$ und $x = \ln 5$ oder $x = \ln 6$.
-    quelle: Buch S. 48/11
+    quelle: Buch S. 49/11
   - frage: Löse $e^x - 9e^{-x} = 0$.
     antwort: Mal $e^x$ ergibt $e^{2x} = 9$, also $x = \ln 3$.
-    quelle: Buch S. 48/11
+    quelle: Buch S. 49/11
   - frage: Wie lautet die Ableitung von $a^x$?
     antwort: $\left(a^x\right)' = a^x \cdot \ln a$, denn $a^x = e^{x \ln a}$.
+  - frage: Nullstellen von $f(x) = e^x \cdot 2 - e^x \cdot e^x$ und von $g(x) = e^{2x} - 2 \cdot e^x$?
+    antwort: $f(x) = e^x(2 - e^x)$ und $g(x) = e^x(e^x - 2)$. Da $e^x > 0$ für alle $x$, muss $e^x = 2$ gelten. Beide haben die Nullstelle $x = \ln 2 \approx 0{,}69$.
+    quelle: Buch S. 49/10
+  - frage: Nullstellen von $f(x) = e^{-x} \cdot 9 - x^2 \cdot e^{-x}$?
+    antwort: $f(x) = e^{-x}(9 - x^2) = 0$. Da $e^{-x} > 0$ für alle $x$, folgt $x^2 = 9$, also $x = 3$ und $x = -3$.
+    quelle: Buch S. 49/10
+  - frage: Nullstellen von $f(x) = e^{3x} - 9 \cdot e^x$?
+    antwort: $f(x) = e^x\left(e^{2x} - 9\right) = 0$. Da $e^x > 0$, folgt $e^{2x} = 9$, also $2x = \ln 9$ und $x = \frac{\ln 9}{2} = \ln 3 \approx 1{,}10$.
+    quelle: Buch S. 49/10
+  - frage: Nullstellen von $f(x) = x^2 \cdot e^{5x} - 5x^2$?
+    antwort: $f(x) = x^2\left(e^{5x} - 5\right) = 0$. Satz vom Nullprodukt, $x^2 = 0$ ergibt $x = 0$ (doppelte Nullstelle), $e^{5x} = 5$ ergibt $x = \frac{\ln 5}{5} \approx 0{,}32$.
+    quelle: Buch S. 49/10
+  - frage: Nullstellen von $f(x) = 9x \cdot e^{-5x} - 45e^{-5x}$?
+    antwort: $f(x) = 9e^{-5x}(x - 5) = 0$. Da $9e^{-5x} > 0$ für alle $x$, folgt $x = 5$.
+    quelle: Buch S. 49/10
+  - frage: Nullstellen von $f(x) = 12e^{2x} - e^{2x} \cdot 2x^2$?
+    antwort: $f(x) = 2e^{2x}\left(6 - x^2\right) = 0$. Da $2e^{2x} > 0$, folgt $x^2 = 6$, also $x = \pm\sqrt{6} \approx \pm 2{,}45$.
+    quelle: Buch S. 49/10
+  - frage: Nullstellen von $f(x) = e^{2x} - e^{x+2}$?
+    antwort: $e^{2x} = e^{x+2}$. Exponentenvergleich $2x = x + 2$, also $x = 2$.
+    quelle: Buch S. 49/10
+  - frage: Nullstellen von $f(x) = x^2 e^{3x} + (x - 6)e^{3x}$?
+    antwort: $f(x) = e^{3x}\left(x^2 + x - 6\right)$ $= e^{3x}(x + 3)(x - 2)$ $= 0$. Da $e^{3x} > 0$, folgt $x = 2$ und $x = -3$.
+    quelle: Buch S. 49/10
+  - frage: Warum darf man bei $e^x \cdot (e^x - 2) = 0$ einfach $e^x - 2 = 0$ setzen?
+    antwort: Satz vom Nullprodukt. Ein Produkt ist null, wenn ein Faktor null ist. $e^x > 0$ für alle $x$, also wird dieser Faktor nie null. Nur $e^x - 2 = 0$ liefert die Nullstelle $x = \ln 2$.
+  - frage: Löse $e^{2x^2} - e^{x^2} - 6 = 0$ durch Substitution.
+    antwort: Mit $u = e^{x^2}$ ist $u^2 - u - 6 = 0$, also $u = 3$ ($u = -2$ entfällt, da $u > 0$). Aus $x^2 = \ln 3$ folgt $x = \pm\sqrt{\ln 3} \approx \pm 1{,}048$.
+    quelle: Buch S. 49/11
+  - frage: Löse $\frac{15}{e^x} - 1 = 2 \cdot e^x$ durch Substitution.
+    antwort: Mit $u = e^x$ und mal $u$ ist $15 - u = 2u^2$, also $2u^2 + u - 15 = 0$ und $u = 2{,}5$ ($u = -3$ entfällt). $x = \ln 2{,}5 \approx 0{,}916$.
+    quelle: Buch S. 49/11
+  - frage: Wertemenge von $f(x) = e^{-x^2}$?
+    antwort: $W_f = ]0; 1]$. Der Hochpunkt $H(0 \mid 1)$ ist das globale Maximum. Es gilt $e^{-x^2} > 0$, und für $x \to \pm\infty$ geht $f(x)$ gegen $0^+$, erreicht $0$ aber nie.
+    quelle: Buch S. 49/13
 
 quiz:
   - typ: eingabe
@@ -173,6 +218,109 @@ quiz:
       - Quadratische Gleichungen haben immer zwei Lösungen.
       - Es gibt gar keine Lösung, weil $e^x$ nie negativ ist.
     grund: 0
+  - typ: eingabe
+    kontext: Buch S. 49/10
+    frage: Bestimme die Nullstelle von $f(x) = e^{3x} - 9 \cdot e^x$ exakt.
+    prefix: $x =$
+    answer: \ln 3
+    loesung: $x = \ln 3 \approx 1{,}10$
+    erklaerung: $e^x\left(e^{2x} - 9\right) = 0$ und $e^x > 0$, also $e^{2x} = 9$ und $x = \frac{1}{2}\ln 9 = \ln 3$.
+  - typ: eingabe
+    kontext: Buch S. 49/10
+    frage: Bestimme die Nullstelle von $f(x) = 9x \cdot e^{-5x} - 45e^{-5x}$.
+    prefix: $x =$
+    answer: '5'
+    loesung: $x = 5$
+    erklaerung: $f(x) = 9e^{-5x}(x - 5)$ und $9e^{-5x} > 0$ für alle $x$.
+  - typ: eingabe
+    kontext: Buch S. 49/10
+    frage: Bestimme die Nullstelle von $f(x) = e^{2x} - e^{x+2}$.
+    prefix: $x =$
+    answer: '2'
+    loesung: $x = 2$
+    erklaerung: $e^{2x} = e^{x+2}$, Exponentenvergleich $2x = x + 2$.
+  - typ: mc
+    kontext: Buch S. 49/10
+    frage: Welche Nullstellen hat $f(x) = x^2 e^{3x} + (x - 6)e^{3x}$?
+    optionen: ['$x = 2$ und $x = -3$', '$x = -2$ und $x = 3$', '$x = 0$, $x = 2$ und $x = -3$', '$x = 6$']
+    richtig: 0
+    erklaerung: $f(x) = e^{3x}\left(x^2 + x - 6\right) = e^{3x}(x + 3)(x - 2)$, und $e^{3x}$ wird nie null.
+  - typ: fehler
+    kontext: Buch S. 49/10
+    frage: Nullstellen von $f(x) = x^2 \cdot e^{5x} - 5x^2$. Wo ist der Fehler?
+    schritte:
+      - $x^2 \cdot e^{5x} - 5x^2 = 0$
+      - '$e^{5x} - 5 = 0 \quad \mid : x^2$'
+      - $e^{5x} = 5$
+      - $x = \frac{\ln 5}{5} \approx 0{,}32$
+    fehler: 1
+    erklaerung: Durch $x^2$ darf man nur teilen, wenn $x \neq 0$ ist. Dabei geht die Nullstelle $x = 0$ verloren. Richtig ist Ausklammern, $x^2\left(e^{5x} - 5\right) = 0$, also $x = 0$ und $x = \frac{\ln 5}{5}$.
+  - typ: reihenfolge
+    frage: So bestimmst du die Nullstellen von $f(x) = 12e^{2x} - e^{2x} \cdot 2x^2$. Bringe die Schritte in die richtige Reihenfolge.
+    schritte:
+      - Den e-Faktor ausklammern, $f(x) = 2e^{2x}\left(6 - x^2\right)$
+      - Begründen, dass $2e^{2x} > 0$ für alle $x$ ist
+      - Satz vom Nullprodukt, $6 - x^2 = 0$
+      - Auflösen, $x = \pm\sqrt{6}$
+  - typ: eingabe
+    kontext: Buch S. 49/12 (Abitur 2017)
+    frage: Bestimme die Nullstelle von $f(x) = 2 \cdot e^{\frac{1}{2}x} - 1$ exakt.
+    prefix: $x =$
+    answer: -2\ln 2
+    loesung: $x = -2\ln 2 \approx -1{,}39$
+    erklaerung: $e^{\frac{1}{2}x} = \frac{1}{2}$, also $\frac{1}{2}x = \ln\frac{1}{2} = -\ln 2$.
+  - typ: zuordnen
+    kontext: Buch S. 49/13, $f(x) = e^{-x^2}$
+    frage: Ordne jeder Eigenschaft den passenden Nachweis zu.
+    paare:
+      - ['A $f(x) \to 0$ für $x \to \pm\infty$', '$\underbrace{-x^2}_{\to -\infty}$, also $e^{-x^2} \to 0^+$']
+      - ['B Hochpunkt $H(0 \mid 1)$', '$f''(0) = 0$ und $f''''(0) = -2 < 0$']
+      - ['C Wertemenge $W_f = ]0; 1]$', '$f(0) = 1$ ist globales Maximum und $e^{-x^2} > 0$']
+      - ['D Wendepunkte $W_{1,2}\left(\pm\sqrt{0{,}5} \;\middle|\; e^{-0{,}5}\right)$', '$e^{-x^2}\left(4x^2 - 2\right) = 0$ mit Vorzeichenwechsel']
+      - ['E Symmetrie zur $y$-Achse', '$f(-x) = e^{-(-x)^2} = e^{-x^2} = f(x)$']
+  - typ: wahrfalsch
+    kontext: Buch S. 49/13. Die Abbildung zeigt den Graphen von $f(x) = e^{-x^2}$.
+    schaubild: &s4913
+      titel: $f(x) = e^{-x^2}$
+      xr: [-3, 3]
+      yr: [-0.3, 1.3]
+      fns:
+        - { f: "e^(-x^2)", color: ink, label: '$G_f$' }
+    frage: Die Wertemenge von $f$ ist $W_f = [0; 1]$.
+    wahr: false
+    gruende:
+      - Es gilt $e^{-x^2} > 0$ für alle $x$. Für $x \to \pm\infty$ geht $f(x)$ nur gegen $0^+$, der Wert $0$ wird nie angenommen. Richtig ist $W_f = ]0; 1]$.
+      - Der größte Funktionswert ist nicht $1$, sondern $e$.
+      - $f$ nimmt auch negative Werte an.
+    grund: 0
+  - typ: wahrfalsch
+    kontext: Buch S. 49/13. Die Abbildung zeigt den Graphen von $f(x) = e^{-x^2}$.
+    schaubild: *s4913
+    frage: $G_f$ hat die Wendepunkte $W_{1,2}\left(\pm\sqrt{0{,}5} \;\middle|\; e^{-0{,}5}\right)$.
+    wahr: true
+    gruende:
+      - $f''(x) = e^{-x^2}\left(4x^2 - 2\right)$. Da $e^{-x^2} > 0$, ist $f''(x) = 0$ genau für $x^2 = 0{,}5$, und $f''$ wechselt dort das Vorzeichen. $f\left(\pm\sqrt{0{,}5}\right) = e^{-0{,}5}$.
+      - Wendepunkte liegen immer bei $f(x) = \frac{1}{2}$.
+      - $f'(x) = 0$ für $x = \pm\sqrt{0{,}5}$.
+    grund: 0
+  - typ: mc
+    kontext: Buch S. 49/15
+    frage: Wie verhält sich $f(x) = e^{2x} - 2e^x$ für $x \to -\infty$?
+    optionen: ['$0^-$', '$0^+$', '$-\infty$', '$-2$']
+    richtig: 0
+    erklaerung: >-
+      $\lim\limits_{x \to -\infty} \big(\underbrace{e^x}_{\to 0^+} \cdot \underbrace{(e^x - 2)}_{\to -2}\big) = 0^-$,
+      weil ein positiver Faktor gegen $0$ geht und der andere Faktor negativ ist.
+  - typ: luecke
+    kontext: Buch S. 49/15
+    frage: Ergänze zur Kurvendiskussion von $f(x) = e^{2x} - 2e^x$.
+    text: >-
+      $f'(x) = 2e^x\left(e^x - 1\right)$. Weil $2e^x$ {0} ist, hat $f'$ nur die Nullstelle $x =$ {1}.
+      Wegen $f''(x) = 4e^x\left(e^x - 0{,}5\right)$ ist $G_f$ für $x < -\ln 2$ {2}.
+    luecken:
+      - { optionen: [immer positiv, manchmal null, immer negativ], richtig: 0 }
+      - { optionen: ['$0$', '$1$', '$\ln 2$'], richtig: 0 }
+      - { optionen: [rechtsgekrümmt, linksgekrümmt], richtig: 0 }
 
 uebungen:
   - level: schwer
@@ -180,19 +328,19 @@ uebungen:
     aufgabe: Bestimme die Extrempunkte von $f(x) = -e^{-3x} + e^{-x}$.
     ansatz: $e^{-x}$ ausklammern, dann logarithmieren.
     rechnung: |
-      $f'(x) = 3e^{-3x} - e^{-x} = e^{-x}\left(3e^{-2x} - 1\right) = 0 \Rightarrow e^{-2x} = \frac{1}{3} \Rightarrow -2x = -\ln 3 \Rightarrow x = \frac{1}{2}\ln 3$.
+      $f'(x) = 3e^{-3x} - e^{-x}$ $= e^{-x}\left(3e^{-2x} - 1\right)$ $= 0$ $\Rightarrow e^{-2x} = \frac{1}{3}$ $\Rightarrow -2x = -\ln 3$ $\Rightarrow x = \frac{1}{2}\ln 3$.
 
-      $f''(x) = -9e^{-3x} + e^{-x}$ und $f''\left(\frac{1}{2}\ln 3\right) = -9 \cdot 3^{-\frac{3}{2}} + 3^{-\frac{1}{2}} = -2 \cdot 3^{-\frac{1}{2}} < 0$.
+      $f''(x) = -9e^{-3x} + e^{-x}$ und $f''\left(\frac{1}{2}\ln 3\right) = -9 \cdot 3^{-\frac{3}{2}} + 3^{-\frac{1}{2}}$ $= -2 \cdot 3^{-\frac{1}{2}} < 0$.
 
-      $f\left(\frac{1}{2}\ln 3\right) = -3^{-\frac{3}{2}} + 3^{-\frac{1}{2}} = \frac{2}{3} \cdot 3^{-\frac{1}{2}}$.
+      $f\left(\frac{1}{2}\ln 3\right) = -3^{-\frac{3}{2}} + 3^{-\frac{1}{2}}$ $= \frac{2}{3} \cdot 3^{-\frac{1}{2}}$.
     ergebnis: Hochpunkt $\left(\frac{1}{2}\ln 3 \;\middle|\; \frac{2}{3\sqrt{3}}\right)$
   - level: schwer
-    quelle: Buch S. 48/11
+    quelle: Buch S. 49/11
     aufgabe: Löse durch Substitution. a) $e^{2x^2} - e^{x^2} - 6 = 0$, b) $\frac{15}{e^x} - 1 = 2e^x$.
     ansatz: a) $u = e^{x^2}$. b) $u = e^x$ und mit $u$ multiplizieren.
     rechnung: >-
       a) $u^2 - u - 6 = 0 \Rightarrow u = 3$ ($u = -2$ entfällt), also $x^2 = \ln 3$.
-      b) $\frac{15}{u} - 1 = 2u \Rightarrow 2u^2 + u - 15 = 0 \Rightarrow u = 2{,}5$ ($u = -3$ entfällt).
+      b) $\frac{15}{u} - 1 = 2u$ $\Rightarrow 2u^2 + u - 15 = 0$ $\Rightarrow u = 2{,}5$ ($u = -3$ entfällt).
     ergebnis: a) $x = \pm\sqrt{\ln 3} \approx \pm 1{,}048$. b) $x = \ln 2{,}5 \approx 0{,}916$.
   - level: mittel
     quelle: Buch S. 48/6
@@ -220,3 +368,95 @@ uebungen:
     ansatz: $\ln$ und $e$ heben sich auf.
     rechnung: $e^{4\ln 2} = e^{\ln 16}$ und $\ln\left(e^{1+x}\right) = 1 + x$.
     ergebnis: $3$; $-2$; $4$; $16$; $x + 1$
+  - level: schwer
+    quelle: Buch S. 49/15
+    aufgabe: >-
+      Gegeben ist $f(x) = e^{2x} - 2e^x$. a) Stelle $f(x)$ als Produkt dar und bestimme die Nullstellen.
+      b) Untersuche $G_f$ auf Extrem- und Wendepunkte. c) Ermittle das Verhalten von $f$ für $x \to \pm\infty$ und skizziere $G_f$.
+    ansatz: >-
+      $e^x$ ausklammern. Weil $e^x > 0$ für alle $x$ ist, entscheidet nur der andere Faktor über Nullstellen und Vorzeichen.
+      Für die Grenzwerte unter jeden Faktor schreiben, wogegen er geht.
+    rechnung: |
+      a) $f(x) = e^x \cdot e^x - 2e^x = e^x\left(e^x - 2\right) = 0$. Da $e^x > 0$ für alle $x$, folgt $e^x = 2$, also $x = \ln 2$.
+
+      b) $f'(x) = 2e^{2x} - 2e^x = 2e^x\left(e^x - 1\right) = 0$ $\Rightarrow e^x = 1$ $\Rightarrow x = 0$.
+
+      | $x$ | $x < 0$ | $x = 0$ | $x > 0$ |
+      |---|---|---|---|
+      | $f'(x)$ | $< 0$ | $0$ | $> 0$ |
+      | $G_f$ | streng monoton fallend | Tiefpunkt | streng monoton steigend |
+
+      $f(0) = 1 - 2 = -1$. Alternativ $f''(0) = 4 - 2 = 2 > 0$.
+
+      $f''(x) = 4e^{2x} - 2e^x = 4e^x\left(e^x - 0{,}5\right) = 0$ $\Rightarrow e^x = 0{,}5$ $\Rightarrow x = \ln 0{,}5 = -\ln 2$.
+
+      | $x$ | $x < -\ln 2$ | $x = -\ln 2$ | $x > -\ln 2$ |
+      |---|---|---|---|
+      | $f''(x)$ | $< 0$ | $0$ | $> 0$ |
+      | $G_f$ | rechtsgekrümmt | Wendepunkt | linksgekrümmt |
+
+      $f(-\ln 2) = e^{-\ln 2}\left(e^{-\ln 2} - 2\right)$ $= \frac{1}{2} \cdot \left(\frac{1}{2} - 2\right)$ $= -\frac{3}{4}$.
+
+      c)
+
+      $$\lim_{x \to +\infty} \big(\underbrace{e^x}_{\to +\infty} \cdot \underbrace{(e^x - 2)}_{\to +\infty}\big) = +\infty$$
+
+      $$\lim_{x \to -\infty} \big(\underbrace{e^x}_{\to 0^+} \cdot \underbrace{(e^x - 2)}_{\to -2}\big) = 0^-$$
+
+      Der erste Faktor ist positiv und geht gegen $0$, der zweite ist negativ. Also nähert sich $G_f$ für $x \to -\infty$ von unten der $x$-Achse.
+    ergebnis: >-
+      a) $f(x) = e^x\left(e^x - 2\right)$, Nullstelle $x = \ln 2 \approx 0{,}69$.
+      b) Tiefpunkt $T(0 \mid -1)$, Wendepunkt $W\left(-\ln 2 \;\middle|\; -\frac{3}{4}\right) \approx (-0{,}69 \mid -0{,}75)$.
+      c) Für $x \to +\infty$ gegen $+\infty$, für $x \to -\infty$ gegen $0^-$ (Asymptote $y = 0$). Wertemenge $W_f = [-1; +\infty[$.
+  - level: schwer
+    quelle: Buch S. 49/13
+    aufgabe: >-
+      $f(x) = e^{-x^2}$. Weise nach. A) $f(x) \to 0$ für $x \to \pm\infty$. B) Hochpunkt $H(0 \mid 1)$. C) Wertemenge $W_f = ]0; 1]$.
+      D) Wendepunkte $W_{1,2}\left(\pm\sqrt{0{,}5} \;\middle|\; e^{-0{,}5}\right)$. E) $G_f$ ist symmetrisch zur $y$-Achse.
+    ansatz: Kettenregel mit innerer Ableitung $-2x$, für $f''$ zusätzlich Produktregel. $e^{-x^2} > 0$ für alle $x$.
+    rechnung: |
+      A) Im Exponenten gilt $\underbrace{-x^2}_{\to -\infty}$ für $x \to \pm\infty$, also
+
+      $$\lim_{x \to \pm\infty} e^{\overbrace{-x^2}^{\to -\infty}} = 0^+$$
+
+      denn eine e-Potenz ist immer positiv.
+
+      B) $f'(x) = -2x \cdot e^{-x^2} = 0$. Da $e^{-x^2} > 0$, folgt $x = 0$.
+
+      $f''(x) = -2e^{-x^2} + (-2x) \cdot e^{-x^2} \cdot (-2x)$ $= e^{-x^2}\left(4x^2 - 2\right)$, $f''(0) = -2 < 0$, $f(0) = e^0 = 1$.
+
+      C) $f'(x) > 0$ für $x < 0$ und $f'(x) < 0$ für $x > 0$. $G_f$ steigt bis $H(0 \mid 1)$ und fällt danach, also ist $1$ der größte Wert. Wegen $e^{-x^2} > 0$ und A) kommen alle Werte zwischen $0$ und $1$ vor, aber nie $0$.
+
+      D) $f''(x) = 0 \Leftrightarrow 4x^2 - 2$ $= 0 \Leftrightarrow x^2$ $= 0{,}5 \Leftrightarrow x$ $= \pm\sqrt{0{,}5}$.
+
+      | $x$ | $x < -\sqrt{0{,}5}$ | $-\sqrt{0{,}5} < x < \sqrt{0{,}5}$ | $x > \sqrt{0{,}5}$ |
+      |---|---|---|---|
+      | $f''(x)$ | $> 0$ | $< 0$ | $> 0$ |
+      | $G_f$ | linksgekrümmt | rechtsgekrümmt | linksgekrümmt |
+
+      $f\left(\pm\sqrt{0{,}5}\right) = e^{-0{,}5}$.
+
+      E) $f(-x) = e^{-(-x)^2} = e^{-x^2} = f(x)$.
+    ergebnis: >-
+      Alle Eigenschaften gelten. Hochpunkt $H(0 \mid 1)$, Wendepunkte $W_{1,2}\left(\pm\sqrt{0{,}5} \;\middle|\; e^{-0{,}5}\right) \approx (\pm 0{,}71 \mid 0{,}61)$,
+      $W_f = ]0; 1]$, Asymptote $y = 0$, Achsensymmetrie zur $y$-Achse.
+  - level: mittel
+    quelle: Buch S. 49/12 (Abitur 2017)
+    aufgabe: >-
+      $f(x) = 2 \cdot e^{\frac{1}{2}x} - 1$ mit $x \in \mathbb{R}$. a) Ermittle die Nullstellen von $f$.
+      b) Die Tangente an $G_f$ im Punkt $S(0 \mid 1)$ begrenzt mit den Koordinatenachsen ein Dreieck. Weise nach, dass es gleichschenklig ist.
+    ansatz: a) e-Potenz isolieren und logarithmieren. b) Tangente $y = mx + t$ mit $m = f'(0)$, dann die Achsenschnittpunkte.
+    rechnung: >-
+      a) $2e^{\frac{1}{2}x} = 1$ $\Rightarrow e^{\frac{1}{2}x} = \frac{1}{2}$ $\Rightarrow \frac{1}{2}x = \ln\frac{1}{2} = -\ln 2$ $\Rightarrow x = -2\ln 2$.
+      b) $f'(x) = 2 \cdot \frac{1}{2}e^{\frac{1}{2}x}$ $= e^{\frac{1}{2}x}$, $m = f'(0) = 1$. $S(0 \mid 1)$ einsetzen ergibt $t = 1$, Tangente $y = x + 1$.
+      Schnittpunkt mit der $y$-Achse $S(0 \mid 1)$, mit der $x$-Achse $x + 1 = 0$, also $P(-1 \mid 0)$.
+      Die Katheten $\overline{OS}$ und $\overline{OP}$ sind beide $1$ lang.
+    ergebnis: a) $x = -2\ln 2 \approx -1{,}39$. b) Tangente $y = x + 1$, $\overline{OS} = \overline{OP} = 1$, also ist das Dreieck $OPS$ gleichschenklig (und rechtwinklig).
+  - level: leicht
+    quelle: Buch S. 49/10
+    aufgabe: Bestimme die Nullstellen. a) $f(x) = 9x e^{-5x} - 45e^{-5x}$, b) $f(x) = 12e^{2x} - e^{2x} \cdot 2x^2$, c) $f(x) = x^2 \cdot e^{5x} - 5x^2$.
+    ansatz: Gemeinsamen Faktor ausklammern, dann Satz vom Nullprodukt. Ein Faktor $e^{\ldots}$ ist immer positiv und liefert keine Nullstelle.
+    rechnung: >-
+      a) $9e^{-5x}(x - 5) = 0$. b) $2e^{2x}\left(6 - x^2\right) = 0$.
+      c) $x^2\left(e^{5x} - 5\right) = 0$, also $x^2 = 0$ oder $e^{5x} = 5 \Rightarrow 5x = \ln 5$.
+    ergebnis: a) $x = 5$. b) $x = \pm\sqrt{6} \approx \pm 2{,}45$. c) $x = 0$ und $x = \frac{\ln 5}{5} \approx 0{,}32$.

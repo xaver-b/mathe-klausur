@@ -81,7 +81,7 @@ karten:
     antwort: >-
       Unter jeden Teil (Faktor, Zähler, Nenner, Summand), wogegen er geht. Dann das Ergebnis mit Begründung, welcher Teil dominiert.
       Bei $0$ immer $0^+$ oder $0^-$ angeben und über das Vorzeichen begründen. „$\frac{\infty}{\infty}$“, „$0 \cdot \infty$“ und „$\infty - \infty$“ sind keine Ergebnisse.
-  - frage: Buch S. 44/8. Was ist falsch an $\lim\limits_{x \to +\infty} \frac{x^3}{e^x} = \text{„}\tfrac{\infty}{\infty}\text{“} = 1$?
+  - frage: Buch S. 44/8. Was ist falsch an $\lim\limits_{x \to +\infty} \frac{x^3}{e^x} = \text{„}\tfrac{\infty}{\infty}\text{“}$ $= 1$?
     antwort: >-
       „$\frac{\infty}{\infty}$“ ist unbestimmt und nicht $1$. Richtig: $\lim\limits_{x \to +\infty} \dfrac{\overbrace{x^3}^{\to +\infty}}{\underbrace{e^x}_{\to +\infty}} = 0^+$,
       weil $e^x$ schneller wächst als $x^3$ und Zähler und Nenner positiv sind.
@@ -91,11 +91,31 @@ karten:
       Die e-Funktion dominiert auch hier. Richtig: $\lim\limits_{x \to -\infty} \big(\underbrace{4x^6}_{\to +\infty} \cdot \underbrace{e^x}_{\to 0^+}\big) = 0^+$,
       denn $e^x$ geht schneller gegen $0$, als $4x^6$ wächst, und beide Faktoren sind positiv.
     quelle: Buch S. 44/8
-  - frage: Buch S. 44/8. Was ist falsch an $\lim\limits_{x \to +\infty} \left(3x^2 - e^x\right) = \text{„}\infty - \infty\text{“} = 0$?
+  - frage: Buch S. 44/8. Was ist falsch an $\lim\limits_{x \to +\infty} \left(3x^2 - e^x\right) = \text{„}\infty - \infty\text{“}$ $= 0$?
     antwort: >-
       „$\infty - \infty$“ ist unbestimmt und nicht $0$. Richtig: $\lim\limits_{x \to +\infty} \big(\underbrace{3x^2}_{\to +\infty} \underbrace{- e^x}_{\to -\infty}\big) = -\infty$,
       weil $e^x$ schneller wächst als $3x^2$.
     quelle: Buch S. 44/8
+  - frage: Sachaufgabe mit $f(t)$. Wann nimmt die Größe am stärksten ab (bzw. zu)?
+    antwort: >-
+      Im Wendepunkt: Dort ist $f'$ minimal (stärkste Abnahme) bzw. maximal (stärkste Zunahme). Ansatz $f''(t) = 0$ mit Vorzeichenwechsel von $f''$,
+      die Rate ist $f'(t_W)$. Fieberkurve $f(t) = 1{,}5t \cdot e^{-0{,}5t+1} + 37$: $t = 4$, $f'(4) = -\frac{1{,}5}{e} \approx -0{,}55$ °C pro Tag.
+    quelle: Buch S. 50/16
+  - frage: Was bedeutet „langfristig“ in einer Sachaufgabe?
+    antwort: >-
+      Grenzwert für $t \to +\infty$. Fieberkurve: $\lim\limits_{t \to +\infty} \big(\underbrace{1{,}5t}_{\to +\infty} \cdot \underbrace{e^{-0{,}5t+1}}_{\to 0^+}\big) = 0^+$,
+      weil die e-Funktion dominiert und beide Faktoren positiv sind. Also geht $f(t)$ gegen $37$, langfristig $37$ °C.
+    quelle: Buch S. 50/16
+  - frage: „Die Kurve geht bei $t_0$ ohne Knick in eine Gerade über.“ Was rechnet man?
+    antwort: >-
+      Ohne Knick heißt gleiche Steigung, die Gerade ist die Tangente $g(t) = f'(t_0)(t - t_0) + f(t_0)$. Dann $g(t) = $ Zielwert lösen.
+      Fieberkurve mit $t_0 = 4$: $g(t) = -\frac{1{,}5}{e}(t - 4) + \frac{6}{e} + 37 = 37$ ergibt $t = 8$ Tage.
+    quelle: Buch S. 50/16
+  - frage: Fieberkurve. Was bedeutet $f(t + 1) = f(t) - 0{,}2$?
+    antwort: >-
+      Einen Tag nach dem Zeitpunkt $t$ ist die Temperatur um $0{,}2$ °C niedriger als zum Zeitpunkt $t$, das Fieber sinkt an diesem Tag um $0{,}2$ °C.
+      „Nimmt ständig ab“ zeigt man dagegen mit $f'(t) < 0$.
+    quelle: Buch S. 50/16
 
 quiz:
   - typ: mc
@@ -307,7 +327,7 @@ uebungen:
     aufgabe: Bestimme die Wendestellen von $f(x) = x^2 \cdot e^{-x}$ und das Krümmungsverhalten.
     ansatz: $f'(x) = e^{-x}(2x - x^2)$ noch einmal mit Produkt- und Kettenregel ableiten.
     rechnung: >-
-      $f''(x) = -e^{-x}(2x - x^2) + e^{-x}(2 - 2x) = e^{-x}(x^2 - 4x + 2)$. $x^2 - 4x + 2 = 0 \Rightarrow x = 2 \pm \sqrt{2}$.
+      $f''(x) = -e^{-x}(2x - x^2) + e^{-x}(2 - 2x)$ $= e^{-x}(x^2 - 4x + 2)$. $x^2 - 4x + 2 = 0 \Rightarrow x = 2 \pm \sqrt{2}$.
     ergebnis: >-
       Wendestellen $x = 2 - \sqrt{2} \approx 0{,}59$ und $x = 2 + \sqrt{2} \approx 3{,}41$. Linksgekrümmt für $x \leq 2 - \sqrt{2}$
       und $x \geq 2 + \sqrt{2}$, rechtsgekrümmt dazwischen.
@@ -316,7 +336,7 @@ uebungen:
     aufgabe: $f(x) = x^2 \cdot e^{-x}$. Bestimme die Extrempunkte und das Verhalten für $x \to \pm\infty$ und skizziere den Graphen.
     ansatz: Produkt- und Kettenregel, $e^{-x}$ ausklammern.
     rechnung: >-
-      $f'(x) = 2x \cdot e^{-x} - x^2 \cdot e^{-x} = x \cdot e^{-x}(2 - x)$. Nullstellen $x = 0$, $x = 2$.
+      $f'(x) = 2x \cdot e^{-x} - x^2 \cdot e^{-x}$ $= x \cdot e^{-x}(2 - x)$. Nullstellen $x = 0$, $x = 2$.
       Vorzeichen von $f'$: $-\,|\,+\,|\,-$.
       $\lim\limits_{x \to +\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to 0^+}\big) = 0^+$, weil $e^{-x}$ dominiert und beide Faktoren positiv sind.
       $\lim\limits_{x \to -\infty} \big(\underbrace{x^2}_{\to +\infty} \cdot \underbrace{e^{-x}}_{\to +\infty}\big) = +\infty$.
@@ -356,9 +376,9 @@ uebungen:
     quelle: Buch S. 44/8
     aufgabe: >-
       Beim Bestimmen der Grenzwerte sind Fehler passiert. Beschreibe die Fehler und gib die richtigen Grenzwerte an.
-      (1) $\lim\limits_{x \to +\infty} \frac{x^3}{e^x} = \text{„}\tfrac{\infty}{\infty}\text{“} = 1$
+      (1) $\lim\limits_{x \to +\infty} \frac{x^3}{e^x} = \text{„}\tfrac{\infty}{\infty}\text{“}$ $= 1$
       (2) $\lim\limits_{x \to -\infty} \left(4x^6 \cdot e^x\right) = +\infty$
-      (3) $\lim\limits_{x \to +\infty} \left(3x^2 - e^x\right) = \text{„}\infty - \infty\text{“} = 0$
+      (3) $\lim\limits_{x \to +\infty} \left(3x^2 - e^x\right) = \text{„}\infty - \infty\text{“}$ $= 0$
     ansatz: Für jeden Teil aufschreiben, wogegen er geht. Dann entscheiden, welcher Teil dominiert, und das Vorzeichen begründen.
     rechnung: |
       (1) „$\frac{\infty}{\infty}$“ ist unbestimmt, nicht $1$.
@@ -385,3 +405,32 @@ uebungen:
     ansatz: Kettenregel, $t$ ist eine Konstante.
     rechnung: a) $g_t'(x) = 2t \cdot e^{2tx}$. b) $g_t'(x) = -3e^{-3x}$.
     ergebnis: a) $g_t''(x) = 4t^2 \cdot e^{2tx}$. b) $g_t''(x) = 9e^{-3x}$.
+  - level: schwer
+    quelle: Buch S. 50/16
+    aufgabe: >-
+      Fieberkurve. $f(t) = 1{,}5 \cdot t \cdot e^{-0{,}5t+1} + 37$ ($t$ in Tagen seit Ausbruch des Fiebers, $f(t)$ in °C).
+      a) Ermittle die maximale Temperatur. b) Bestimme den Zeitpunkt, an dem das Fieber am stärksten abnimmt.
+      c) Gib die Temperatur an, die sich langfristig einstellt. d) Nach vier Tagen geht die Fieberkurve durch ein Medikament ohne Knick in eine Gerade über.
+      Nach wie vielen Tagen wäre die Ausgangstemperatur wieder erreicht? e) Zeige, dass die Temperatur nach dem Maximum ständig abnimmt.
+      f) Interpretiere $f(t + 1) = f(t) - 0{,}2$. g) Bei Max ist die höchste Temperatur niedriger und wird früher erreicht. Wie kann man den Term verändern?
+    ansatz: >-
+      a) $f'(t) = 0$. b) Stärkste Abnahme = Wendepunkt, $f''(t) = 0$. c) Grenzwert $t \to +\infty$. d) Tangente in $t = 4$.
+      e) $f'(t) < 0$ für $t > 2$. g) Ansatz $g(t) = a \cdot t \cdot e^{-bt+1} + 37$.
+    rechnung: |
+      a) $f'(t) = 1{,}5 \cdot e^{-0{,}5t+1}(1 - 0{,}5t) = 0$ $\Rightarrow t = 2$. $f''(t) = 1{,}5 \cdot e^{-0{,}5t+1}(0{,}25t - 1)$, $f''(2) = -0{,}75 < 0$. $f(2) = 3 \cdot e^0 + 37 = 40$.
+
+      b) $f''(t) = 0 \Rightarrow t = 4$, Vorzeichenwechsel von $-$ nach $+$, also Minimum von $f'$. $f'(4) = -\frac{1{,}5}{e} \approx -0{,}55$.
+
+      c) $\lim\limits_{t \to +\infty} \big(\underbrace{1{,}5t}_{\to +\infty} \cdot \underbrace{e^{-0{,}5t+1}}_{\to 0^+}\big) = 0^+$, weil die e-Funktion dominiert und beide Faktoren positiv sind. Also $\lim\limits_{t \to +\infty} \big(\underbrace{1{,}5t \cdot e^{-0{,}5t+1}}_{\to 0^+} + 37\big) = 37$.
+
+      d) $f(4) = \frac{6}{e} + 37 \approx 39{,}21$, $g(t) = -\frac{1{,}5}{e}(t - 4) + \frac{6}{e} + 37$. $g(t) = 37 \Leftrightarrow t - 4 = 4 \Leftrightarrow t = 8$.
+
+      e) $f'(t) = \underbrace{1{,}5 \cdot e^{-0{,}5t+1}}_{> 0} \cdot \underbrace{(1 - 0{,}5t)}_{< 0} < 0$ für $t > 2$.
+
+      f) Einen Tag nach dem Zeitpunkt $t$ ist die Temperatur um $0{,}2$ °C niedriger.
+
+      g) $g'(t) = a \cdot e^{-bt+1}(1 - bt) = 0$ $\Rightarrow t = \frac{1}{b}$, $g\left(\frac{1}{b}\right) = \frac{a}{b} + 37$. Früher: $\frac{1}{b} < 2$, also $b > \frac{1}{2}$. Niedriger: $\frac{a}{b} + 37 < 40$, also $\frac{a}{b} < 3$.
+    ergebnis: >-
+      a) $40$ °C nach $2$ Tagen. b) Nach $4$ Tagen, etwa $-0{,}55$ °C pro Tag. c) $37$ °C. d) Nach $8$ Tagen.
+      e) $f$ ist für $t \geq 2$ streng monoton fallend. f) Das Fieber sinkt an diesem Tag um $0{,}2$ °C.
+      g) $b > 0{,}5$ und $\frac{a}{b} < 3$, z. B. $g(t) = 2t \cdot e^{-t+1} + 37$ mit Maximum $39$ °C nach $1$ Tag.

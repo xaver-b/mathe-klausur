@@ -43,7 +43,12 @@ export function pickExam(scope: string, n: number, level: string): KlausurAufgab
   } else pool = shuffle(pool);
   const out: KlausurAufgabe[] = [];
   const used = new Set<string>();
-  for (const k of pool) if (out.length < n && !k.themen.some((t) => used.has(t))) (out.push(k), k.themen.forEach((t) => used.add(t)));
+  // Aufgabentypen, die laut Lehrkraft sicher drankommen: aus jeder Gruppe immer eine Aufgabe ziehen.
+  for (const g of [...new Set(pool.map((k) => k.sicher).filter(Boolean))]) {
+    const k = pool.find((k) => k.sicher === g);
+    if (k && out.length < n) (out.push(k), k.themen.forEach((t) => used.add(t)));
+  }
+  for (const k of pool) if (out.length < n && !out.includes(k) && !k.themen.some((t) => used.has(t))) (out.push(k), k.themen.forEach((t) => used.add(t)));
   for (const k of pool) if (out.length < n && !out.includes(k)) out.push(k);
   return out.sort((a, b) => topicOrder(a) - topicOrder(b));
 }
@@ -60,7 +65,7 @@ export function viewKlausur(root: HTMLElement, sub?: string) {
 // ===== Einstellungen =====
 function renderSetup(root: HTMLElement) {
   const ex = state.exam;
-  const opts = { scope: 'test', n: 3, level: 'gemischt' };
+  const opts = { scope: 'alle', n: 3, level: 'gemischt' };
   let sel: KlausurAufgabe[] = [];
   let minutes = 30;
 
@@ -96,7 +101,7 @@ function renderSetup(root: HTMLElement) {
   const paintPreview = () => {
     const be = sel.reduce((s, k) => s + beOf(k), 0);
     preview.innerHTML = `
-      <ol class="draw">${sel.map((k, i) => `<li><span class="draw-n">Aufgabe ${i + 1}</span><span class="draw-t">${topicNames(k).join(', ')}</span><span class="draw-be">${beOf(k)} BE</span></li>`).join('')}</ol>
+      <ol class="draw">${sel.map((k, i) => `<li><span class="draw-n">Aufgabe ${i + 1}</span><span class="draw-t">${topicNames(k).join(', ')}${k.sicher ? '<span class="draw-sicher">kommt sicher dran</span>' : ''}</span><span class="draw-be">${beOf(k)} BE</span></li>`).join('')}</ol>
       <div class="draw-sum"><span>${be} BE insgesamt</span>
         <span class="stepper"><button type="button" class="icon-btn" data-m="-5" aria-label="5 Minuten weniger">−</button><b>${minutes} min</b><button type="button" class="icon-btn" data-m="5" aria-label="5 Minuten mehr">+</button></span></div>
       <p class="block-note">Die Zeit ist aus den Aufgaben vorgeschlagen. Du kannst sie anpassen und während der Klausur verlängern.</p>
